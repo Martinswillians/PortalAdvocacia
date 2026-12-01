@@ -221,7 +221,7 @@ a.stat:hover{border-color:var(--gold)}
 .site .fo .ln{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
 .site .fo .ln a,.site .fo .ln button{background:none;border:none;color:var(--st);font:inherit;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;opacity:.85}
 .site .fab{position:fixed;right:1.4rem;bottom:1.4rem;z-index:60;width:48px;height:48px;border-radius:50%;background:var(--sa);color:var(--sb);border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.45);cursor:pointer;transition:transform .2s}
-.site .fab:hover{transform:translateY(-3px)}.site .fab svg{width:20px;height:20px}
+.site .wafab{right:4.6rem;background:#25d366;color:#fff;text-decoration:none}.site .agl{display:flex;flex-direction:column;gap:.3rem;font-size:.7rem;color:var(--sm)}.site .fab:hover{transform:translateY(-3px)}.site .fab svg{width:20px;height:20px}
 .site .shov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(5,10,15,.8);backdrop-filter:blur(6px);padding:1rem}
 .site .shbox{background:var(--sb2);border:1px solid var(--sl);border-radius:8px;padding:2rem;width:min(360px,92vw);text-align:center;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 .site .shx{position:absolute;top:.8rem;right:.9rem;background:none;border:none;color:var(--sm);cursor:pointer;font-size:1.1rem}
@@ -290,6 +290,10 @@ a.stat:hover{border-color:var(--gold)}
 .cal-g button i{position:absolute;left:50%;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--info);transform:translateX(-50%)}.cal-g button.sel i{background:var(--on-gold)}
 .fchips{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.1rem}.fchips button{background:none;border:1px solid var(--border);color:var(--muted);padding:.6rem 1.1rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}.fchips button.on{border-color:var(--gold);color:var(--gold)}
 .cal-day{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;font-size:.8rem;color:var(--muted)}.cal-day b{color:var(--cream)}
+.tb-bell{position:relative;background:var(--navy2);border:1px solid var(--border);border-radius:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:var(--cream)}.tb-bell svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tb-bell b{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;font-size:.6rem;font-weight:700;border-radius:10px;min-width:18px;padding:1px 4px;text-align:center}
+.mini a[data-no]{cursor:pointer}
+.doc-box{white-space:pre-wrap;max-height:300px;overflow:auto;border:1px solid var(--border);background:var(--navy);padding:1rem;font:.85rem/1.7 Georgia,serif;color:var(--cream)}.evid{margin-top:.9rem;border:1px solid var(--border);padding:.8rem 1rem;font-size:.76rem;line-height:1.7}.evid code{font-size:.64rem;word-break:break-all;color:var(--muted)}.sigpad{width:100%;height:150px;background:#fff;border:1px dashed var(--border);touch-action:none;cursor:crosshair;display:block}
 /* ===== aparencia ===== */
 .apar{display:flex;align-items:center;gap:.45rem;padding:.55rem .6rem .35rem}
 .apar .pd{width:18px;height:18px;border-radius:50%;border:2px solid transparent;padding:0;outline:1px solid rgba(255,255,255,.3)}
@@ -358,6 +362,22 @@ body.light[data-mode=dark] .check input:checked::after{color:var(--on-gold)}
   body.menu-open .side-ov{display:block;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:55}
   .topbar .burger{display:flex}.topbar .tb-d{display:none}
 }
+.expl{margin:.55rem 0 0;padding:.6rem .8rem;border-left:3px solid var(--gold);background:rgba(201,168,76,.08);font-size:.8rem;line-height:1.6}
+.expl small{display:block;letter-spacing:.12em;text-transform:uppercase;font-size:.58rem;color:var(--gold);margin-bottom:.15rem}
+.pend{border:1px solid var(--gold);background:rgba(201,168,76,.07);padding:1rem 1.1rem;margin-bottom:1.4rem}
+.pend h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;display:flex;gap:.5rem;align-items:center}
+.pend .it{display:flex;gap:.8rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--border);text-decoration:none;color:inherit;flex-wrap:wrap}
+.pend h3+.it{border-top:0}.pend .it>div{flex:1;min-width:140px}.pend .it b{display:block;font-size:.86rem}.pend .it small{color:var(--muted);font-size:.74rem}.pend .it .ic{font-size:1.3rem}
+.pbar{height:6px;background:var(--border)}.pbar i{display:block;height:100%;background:var(--gold)}
+.parcs{margin-top:.8rem;display:flex;flex-direction:column}.parc{display:flex;gap:.7rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--border);flex-wrap:wrap}.parc>div{flex:1;min-width:150px;font-size:.84rem}.parc small{color:var(--muted)}
+.dia-sl{padding:.7rem 0;border-top:1px solid var(--border)}.dia-sl>b{display:block;font-size:.8rem;margin-bottom:.45rem;text-transform:capitalize}
+.slots{display:flex;flex-wrap:wrap;gap:.4rem}.slots button{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:.45rem .8rem;font:inherit;font-size:.8rem;cursor:pointer}.slots button:hover{background:var(--gold);color:var(--on-gold,#0a0a0a)}
+.dias{display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+.stars{display:flex;gap:.1rem;margin:.2rem 0 .8rem}.stars button{background:none;border:0;font-size:2rem;line-height:1;color:var(--border);cursor:pointer;padding:.1rem .15rem}.stars button.on{color:var(--gold)}
+.arqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem}.arq{background:var(--navy2);border:1px solid var(--border);padding:.4rem;cursor:pointer;color:inherit;font:inherit;text-align:center}.arq img{width:100%;height:90px;object-fit:cover;display:block}.arq .pdf{display:flex;height:90px;align-items:center;justify-content:center;font-weight:700;color:var(--gold)}.arq small{display:block;font-size:.62rem;margin-top:.3rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.instbar{position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:90;max-width:460px;margin:auto;display:flex;gap:.7rem;align-items:center;background:var(--navy2);border:1px solid var(--gold);padding:.7rem .8rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.instbar img{width:40px;height:40px;border-radius:8px}.instbar>div{flex:1;font-size:.8rem;line-height:1.4}.instbar small{display:block;color:var(--muted);font-size:.7rem}.instbar .x{background:none;border:0;color:var(--muted);font-size:1rem;cursor:pointer}
+.nota-site{display:inline-block;margin:.2rem 0 .9rem;padding:.3rem .8rem;border:1px solid var(--sa);color:var(--sa);font-size:.78rem;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -409,7 +429,15 @@ const dayKey = (m = Date.now()) => { const d = new Date(m); return d.getFullYear
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 const slugify = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 const initials = n => String(n || '?').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase();
-const online = a => Date.now() - ms(a.visto) < 10 * 60e3;
+const online = a => a.online !== false && Date.now() - ms(a.visto) < 2 * 60e3;
+const presenca = on => (S.admin || !S.user || !S.assoc) ? Promise.resolve() : updateDoc(doc(db, 'associados', S.user.uid), { visto: serverTimestamp(), online: on }).catch(() => {});
+async function sair() {
+  const u = S.user, nome = S.assoc?.nome || S.cliente?.nome || u?.displayName || u?.email || '';
+  if (u && !S.admin) await Promise.race([Promise.all([presenca(false), addDoc(collection(db, 'logins'), { uid: u.uid, nome: nome.slice(0, 150), email: (u.email || '').toLowerCase(), tipo: 'saida', em: serverTimestamp() }).catch(() => {})]), new Promise(r => setTimeout(r, 1500))]);
+  await signOut(auth); location.hash = '#/';
+}
+document.addEventListener('visibilitychange', () => { presenca(document.visibilityState === 'visible'); });
+window.addEventListener('pagehide', () => { presenca(false); });
 const siteUrl = slug => location.origin + location.pathname + '#/a/' + slug;
 const withTimeout = (p, ms = 8000) => Promise.race([p, new Promise((_, rj) => setTimeout(() => rj(new Error('timeout')), ms))]);
 let toastT;
@@ -439,7 +467,7 @@ const errMsg = e => ({
 const docs = snap => snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
 
 /* ---------- estado ---------- */
-const S = { user: null, admin: false, assoc: null, site: null, config: { ...DEF }, com: [], dirSites: [], associados: [], logins: [], sites: [], msgs: [], arts: [], insc: [], cli: [], proc: [], ev: [], tar: [], dc: [], chats: [], chat: null, cliente: null, roleLoading: false, unsubs: [], pubUnsub: null, view: null, pending: null, popupPending: false, hb: 0, comLoaded: false };
+const S = { user: null, admin: false, assoc: null, site: null, config: { ...DEF }, com: [], dirSites: [], associados: [], logins: [], sites: [], msgs: [], arts: [], insc: [], cli: [], proc: [], ev: [], tar: [], prz: [], asn: [], hon: [], hor: [], mod: [], nts: [], fic: [], aju: {}, reu: [], avl: [], agl: null, dc: [], chats: [], chat: null, cliente: null, roleLoading: false, unsubs: [], pubUnsub: null, view: null, pending: null, popupPending: false, hb: 0, comLoaded: false };
 const listen = (q, fn) => { const u = onSnapshot(q, fn, e => console.warn('listen', e.code)); S.unsubs.push(u); return u; };
 function stopAll() { S.unsubs.forEach(u => u()); S.unsubs = []; clearInterval(S.hb); S.comLoaded = false; }
 
@@ -508,6 +536,12 @@ const ICO = {
   dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+  timer:'<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  sign:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   menu:'<path d="M3 6h18M3 12h18M3 18h18"/>'
 };
 const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
@@ -527,14 +561,15 @@ function sideItems() {
     ['Portal', [['#/admin/comunicados', 'Comunicados', 'megaphone', 'comunicados'], ['#/admin/acessos', 'Acessos', 'activity', 'acessos'], ['#/admin/config', 'Configurações', 'settings', 'config']]]];
   return [
     ['Painel', [['#/painel', 'Visão geral', 'grid', '']]],
-    ['Gestão', [['#/painel/clientes', 'Clientes', 'users', 'clientes'], ['#/painel/processos', 'Processos', 'scale', 'processo'], ['#/painel/conversas', 'Conversas', 'chat', 'conversas', S.chats.filter(advUnread).length], ['#/painel/agenda', 'Agenda', 'cal', 'agenda'], ['#/painel/tarefas', 'Tarefas', 'check', 'tarefas']]],
+    ['Gestão', [['#/painel/clientes', 'Clientes', 'users', 'clientes'], ['#/painel/processos', 'Processos', 'scale', 'processo'], ['#/painel/prazos', 'Prazos', 'clock', 'prazos', S.prz.filter(p => p.status !== 'cumprido' && diasAte(p.venc) <= 7).length], ['#/painel/conversas', 'Conversas', 'chat', 'conversas', S.chats.filter(advUnread).length], ['#/painel/agenda', 'Agenda', 'cal', 'agenda', S.reu.filter(r => r.status === 'pendente').length], ['#/painel/tarefas', 'Tarefas', 'check', 'tarefas']]],
+    ['Escritório', [['#/painel/financeiro', 'Financeiro', 'cash', 'financeiro', S.hon.flatMap(x => x.parcelas || []).filter(p => parcStatus(p) === 'atraso').length], ['#/painel/horas', 'Horas', 'timer', 'horas'], ['#/painel/modelos', 'Modelos', 'file', 'modelos'], ['#/painel/assinaturas', 'Assinaturas', 'sign', 'assinaturas', S.asn.filter(a => a.status === 'pendente').length], ['#/painel/relatorios', 'Relatórios', 'chart', 'relatorios']]],
     ['Site pessoal', [['#/painel/site', 'Meu site', 'globe', 'site'], ['#/painel/artigos', 'Artigos', 'file', 'artigos'], ['#/painel/mensagens', 'Mensagens', 'mail', 'mensagens', un]]],
     ['Conta', [['#/painel/perfil', 'Meu perfil', 'user', 'perfil']]]];
 }
 function renderSide() {
   const sd = $('#side'); if (!sd) return;
   const p = location.hash.replace(/^#\/?/, '').split('/');
-  const act = (k) => (p[1] || '') === k || (k === 'processo' && p[1] === 'processos');
+  const act = (k) => (p[1] || '') === k || (k === 'clientes' && p[1] === 'ficha') || (k === 'processo' && p[1] === 'processos');
   const nome = S.admin ? 'Administrador' : (S.assoc?.nome || S.user.displayName || S.user.email);
   const sub = S.admin ? S.user.email : ({ ativo: 'Advogado(a) · ativo', pendente: 'Cadastro em análise', suspenso: 'Acesso suspenso', recusado: 'Cadastro recusado' }[S.assoc?.status] || 'Advogado(a)');
   let title = '';
@@ -543,8 +578,10 @@ function renderSide() {
   sd.innerHTML = `<div class="sb-top"><a class="brand" href="${S.cliente ? '#/cliente' : '#/'}"><img src="icons/icon-192.png" alt="PAB"><div><b>Portal dos</b><small>Advogados do Brasil</small></div></a>
     <div class="ucard">${avatarH(S.admin ? '' : S.assoc?.foto, nome, 'sm')}<div><b>${esc(nome)}</b><small>${esc(sub)}</small></div></div><nav>${groups}</nav></div>
   <div class="sb-bot"><div class="apar" role="group" aria-label="Aparência">${Object.keys(PALS).map(k => `<button class="pd ${themeGet().pal === k ? 'on' : ''}" data-pal="${k}" title="Paleta ${k}" aria-label="Paleta ${k}" style="background:${PALS[k]}"></button>`).join('')}<button class="md" id="modeBtn" title="Alternar claro/escuro">${ic(themeGet().mode === 'dark' ? 'sun' : 'moon')}${themeGet().mode === 'dark' ? 'Claro' : 'Escuro'}</button></div>${slug && !S.admin ? `<a href="#/a/${esc(slug)}" target="_blank" rel="noopener">${ic('ext')}Ver meu site</a>` : ''}<a href="#/">${ic('globe')}Página inicial do PAB</a><button id="instBtn" hidden>${ic('dl')}Instalar app</button><button id="contaBtn">${ic('key')}Minha conta</button><button id="outBtn" class="out">${ic('out')}Sair</button></div>`;
+  const bd = $('#tbBadge'); if (bd && !S.admin) { const n = alertas().length; bd.textContent = n > 9 ? '9+' : n; bd.hidden = !n; }
+  const tb = $('#tbBell'); if (tb) tb.onclick = abreAlertas;
   const tt = $('#tbTitle'); if (tt) tt.textContent = title || (S.admin ? 'Administração' : 'Meu painel');
-  $('#outBtn').onclick = () => { signOut(auth).then(() => { location.hash = '#/'; }); };
+  $('#outBtn').onclick = sair;
   $('#contaBtn').onclick = formConta;
   sd.querySelectorAll('.pd').forEach(b => b.onclick = () => themeSet({ pal: b.dataset.pal }));
   $('#modeBtn').onclick = () => themeSet({ mode: themeGet().mode === 'dark' ? 'light' : 'dark' });
@@ -555,7 +592,7 @@ function renderSide() {
 function renderAppShell() {
   document.body.classList.add('light'); themeApply();
   const hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('#root').innerHTML = `<div class="app"><aside class="side" id="side"></aside><div class="side-ov" id="sideOv"></div><div class="appmain"><div class="topbar"><button class="burger" id="burger" aria-label="Menu">${ic('menu').replace('<svg','<svg')}</button><h4 id="tbTitle"></h4><span class="sp"></span><span class="tb-d">${esc(hoje)}</span></div><main id="main"></main>
+  $('#root').innerHTML = `<div class="app"><aside class="side" id="side"></aside><div class="side-ov" id="sideOv"></div><div class="appmain"><div class="topbar"><button class="burger" id="burger" aria-label="Menu">${ic('menu').replace('<svg','<svg')}</button><h4 id="tbTitle"></h4><span class="sp"></span><span class="tb-d">${esc(hoje)}</span>${S.admin ? '' : `<button class="tb-bell" id="tbBell" aria-label="Alertas">${ic('bell')}<b id="tbBadge" hidden></b></button>`}</div><main id="main"></main>
   <footer class="ft">PAB · Portal dos Advogados do Brasil · Dúvidas: <a href="mailto:${esc(S.config.suporteEmail)}">${esc(S.config.suporteEmail)}</a></footer></div></div>`;
   $('#burger').onclick = () => document.body.classList.toggle('menu-open');
   $('#sideOv').onclick = () => document.body.classList.remove('menu-open');
@@ -577,13 +614,13 @@ const nvKey = () => 'aab_nv_' + (S.user?.uid || '');
 const nvSeen = () => { try { return JSON.parse(localStorage.getItem(nvKey()) || '{}'); } catch { return {}; } };
 const nvMark = pid => { try { const o = nvSeen(); o[pid] = Date.now(); localStorage.setItem(nvKey(), JSON.stringify(o)); } catch { /* ok */ } };
 const novidades = () => { const o = nvSeen(); return S.proc.filter(p => !p.arquivado && p.ultimoVisivelAt && ms(p.ultimoVisivelAt) > (o[p.id] || 0)); };
-const notifCli = () => novidades().length + (cliUnread() ? 1 : 0) + S.dc.filter(d => d.status === 'pedido').length;
+const notifCli = () => novidades().length + (cliUnread() ? 1 : 0) + S.dc.filter(d => d.status === 'pedido').length + S.asn.filter(a => a.status === 'pendente').length + S.hon.flatMap(x => x.parcelas || []).filter(pc => !pc.pago && diasAte(pc.venc) <= 3).length + S.proc.filter(x => x.status === 'encerrado' && !S.avl.some(a => a.id === x.id)).length;
 function clienteNav() {
   const c = S.cliente, n = notifCli();
   return `<div class="who">${avatarH(c.foto, c.nome, 'sm')}<div><b>${esc(c.nome)}</b><small>Cliente · ${esc(c.email)}</small></div></div><button id="bell" class="bell" aria-label="Notificações">🔔${n ? `<span class="badge">${n}</span>` : ''}</button>${c.siteSlug ? `<a href="#/a/${esc(c.siteSlug)}">Site</a>` : ''}<button id="contaBtn">Conta</button><button id="outBtn">Sair</button>`;
 }
 function abreSino() {
-  const itens = [...novidades().map(p => ['⚖️', 'Novo andamento: ' + p.titulo, '#/cliente/processo/' + p.id]), ...(cliUnread() ? [['💬', 'Mensagem nova do advogado', '#/cliente/mensagens']] : []), ...S.dc.filter(d => d.status === 'pedido').map(d => ['📄', 'Documento pedido: ' + d.titulo, '#/cliente/documentos'])];
+  const itens = [...novidades().map(p => ['⚖️', 'Novo andamento: ' + p.titulo, '#/cliente/processo/' + p.id]), ...(cliUnread() ? [['💬', 'Mensagem nova do advogado', '#/cliente/mensagens']] : []), ...S.dc.filter(d => d.status === 'pedido').map(d => ['📄', 'Documento pedido: ' + d.titulo, '#/cliente/documentos']), ...S.asn.filter(a => a.status === 'pendente').map(a => ['✍️', 'Assinar: ' + a.titulo, '#/cliente/assinaturas']), ...S.hon.flatMap(x => (x.parcelas || []).filter(pc => !pc.pago && diasAte(pc.venc) <= 3).map(pc => ['💰', `Parcela ${brl(pc.valor)} — ${diasAte(pc.venc) < 0 ? 'vencida' : 'vence ' + fmtDia(pc.venc)}`, '#/cliente/pagamentos'])), ...S.reu.filter(r => r.status === 'confirmada' && r.data >= dayKey()).map(r => ['🤝', `Reunião confirmada: ${fmtDia(r.data)} às ${r.hora}`, '#/cliente/agenda']), ...S.proc.filter(x => x.status === 'encerrado' && !S.avl.some(a => a.id === x.id)).map(x => ['⭐', 'Avalie o atendimento: ' + x.titulo, '#/cliente/processo/' + x.id])];
   openModal(`<h2>Notificações</h2>${itens.length ? `<div class="mini">${itens.map(i => `<a href="${i[2]}"><span>${i[0]} ${esc(i[1])}</span><small>abrir →</small></a>`).join('')}</div>` : '<p class="hint">Nada de novo por enquanto.</p>'}<div class="acts"><button class="btn ghost sm" data-ok>Fechar</button></div>`,
     (m, c) => { m.querySelector('[data-ok]').onclick = c; m.querySelectorAll('a').forEach(a => a.addEventListener('click', c)); });
 }
@@ -596,13 +633,13 @@ function renderHeader() {
   <nav>${S.cliente ? clienteNav() : `${l('#/', 'Início', '')}${l('#/advogados', 'Advogados', 'advogados')}${S.user
     ? `${S.admin ? l('#/admin', 'Administração', 'admin') : S.cliente ? l('#/cliente', 'Área do cliente', 'cliente') : l('#/painel', 'Meu painel', 'painel')}<button id="contaBtn">Conta</button><button id="outBtn">Sair</button>`
     : `${l('#/entrar', 'Entrar', 'entrar')}${l('#/cadastro', 'Cadastrar-se', 'cadastro', 'cta')}`}`}</nav>`;
-  $('#outBtn') && ($('#outBtn').onclick = () => { signOut(auth).then(() => { location.hash = '#/'; }); });
+  $('#outBtn') && ($('#outBtn').onclick = sair);
   $('#contaBtn') && ($('#contaBtn').onclick = formConta);
   $('#bell') && ($('#bell').onclick = abreSino);
   const sn = $('#subnav'); if (!sn) return;
   const p = location.hash.replace(/^#\/?/, '').split('/');
   const un = S.msgs.filter(m => !m.lida).length;
-  if (S.cliente && p[0] === 'cliente') sn.innerHTML = `<div class="sub-nav">${[['#/cliente', 'Meus processos', ''], ['#/cliente/agenda', 'Agenda', 'agenda'], ['#/cliente/mensagens', 'Mensagens', 'mensagens'], ['#/cliente/documentos', 'Documentos', 'documentos'], ['#/cliente/perfil', 'Meu perfil', 'perfil']].map(([hr, t, k]) => `<a class="${(p[1] || '') === k || (k === '' && p[1] === 'processo') ? 'on' : ''}" href="${hr}">${t}${k === 'mensagens' && cliUnread() ? '<span class="dot"></span>' : ''}${k === 'documentos' && S.dc.some(d => d.status === 'pedido') ? '<span class="dot"></span>' : ''}</a>`).join('')}</div>`;
+  if (S.cliente && p[0] === 'cliente') sn.innerHTML = `<div class="sub-nav">${[['#/cliente', 'Meus processos', ''], ['#/cliente/agenda', 'Agenda', 'agenda'], ['#/cliente/mensagens', 'Mensagens', 'mensagens'], ['#/cliente/documentos', 'Documentos', 'documentos'], ['#/cliente/assinaturas', 'Assinar', 'assinaturas'], ['#/cliente/pagamentos', 'Pagamentos', 'pagamentos'], ['#/cliente/perfil', 'Meu perfil', 'perfil']].map(([hr, t, k]) => `<a class="${(p[1] || '') === k || (k === '' && p[1] === 'processo') || (k === 'agenda' && p[1] === 'agendar') ? 'on' : ''}" href="${hr}">${t}${k === 'mensagens' && cliUnread() ? '<span class="dot"></span>' : ''}${k === 'documentos' && S.dc.some(d => d.status === 'pedido') ? '<span class="dot"></span>' : ''}${k === 'assinaturas' && S.asn.some(a => a.status === 'pendente') ? '<span class="dot"></span>' : ''}${k === 'pagamentos' && S.hon.some(x => (x.parcelas || []).some(pc => !pc.pago && diasAte(pc.venc) <= 3)) ? '<span class="dot"></span>' : ''}</a>`).join('')}</div>`;
   else if (S.user && !S.admin && !S.cliente && p[0] === 'painel') sn.innerHTML = `<div class="sub-nav">${[['#/painel', 'Início', ''], ['#/painel/clientes', 'Clientes', 'clientes'], ['#/painel/processos', 'Processos', 'processo'], ['#/painel/conversas', 'Conversas', 'conversas'], ['#/painel/agenda', 'Agenda', 'agenda'], ['#/painel/tarefas', 'Tarefas', 'tarefas'], ['#/painel/site', 'Meu site', 'site'], ['#/painel/artigos', 'Artigos', 'artigos'], ['#/painel/mensagens', 'Mensagens', 'mensagens'], ['#/painel/perfil', 'Meu perfil', 'perfil']].map(([hr, t, k]) => `<a class="${((p[1] || '') === k || (k === 'processo' && p[1] === 'processos')) ? 'on' : ''}" href="${hr}">${t}${k === 'mensagens' && un ? '<span class="dot"></span>' : ''}${k === 'conversas' && S.chats.some(advUnread) ? '<span class="dot"></span>' : ''}</a>`).join('')}</div>`;
   else if (S.admin && p[0] === 'admin') sn.innerHTML = `<div class="sub-nav">${[['#/admin', 'Resumo', ''], ['#/admin/associados', 'Advogados', 'associados'], ['#/admin/comunicados', 'Comunicados', 'comunicados'], ['#/admin/acessos', 'Acessos', 'acessos'], ['#/admin/config', 'Configurações', 'config']].map(([hr, t, k]) => `<a class="${(p[1] || '') === k ? 'on' : ''}" href="${hr}">${t}${k === 'associados' && S.associados.some(a => a.status === 'pendente') ? '<span class="dot"></span>' : ''}</a>`).join('')}</div>`;
   else sn.innerHTML = '';
@@ -715,6 +752,7 @@ function viewSite(slug) {
       <ul>${links.map(l => `<li><a href="#/a/${esc(slug)}" data-go="${l[0]}">${l[1]}</a></li>`).join('')}</ul><button class="tg" aria-label="Abrir menu"><i></i><i></i><i></i></button></nav>
     <header class="hero2 ${capa ? 'cv' : ''}" id="s-topo" ${capa ? `style="background-image:url(${capa})"` : ''}>${capa ? '<div class="dim"></div>' : `<div class="deco">${SCALE_SVG}</div>`}
       <div class="in"><div class="pre">${esc(s.pretitulo || 'Advocacia e consultoria jurídica')}</div><h1>${esc(n1)}${n2 ? `<em>${esc(n2)}</em>` : ''}</h1>
+      ${s.notaQtd >= 3 ? `<div class="nota-site">★ ${String(s.notaMedia).replace('.', ',')} · ${s.notaQtd} avaliações de clientes</div>` : ''}
       ${s.tagline || s.titulo ? `<p class="tag">${esc(s.tagline || s.titulo)}</p>` : ''}
       <div class="ctas"><a class="b1" href="#/a/${esc(slug)}" data-go="${areas.length ? 'areas' : 'sobre'}">${esc(s.btn1 || (areas.length ? 'Áreas de atuação' : 'Sobre mim'))}</a><a class="b2" href="#/a/${esc(slug)}" data-go="contato">${esc(s.btn2 || 'Fale comigo')}</a></div></div></header>
     ${temSobre ? `<section class="intro" id="s-sobre"><div class="ph2">${foto ? `<img src="${esc(foto)}" alt="${esc(s.nome)}">` : `<div class="ini">${esc(ini)}</div>`}<div class="cap"><h3>${esc(s.nome)}</h3><p>${esc(s.titulo || '')}</p></div></div>
@@ -732,10 +770,10 @@ function viewSite(slug) {
       ${ct.instagram ? `<div><small>Instagram</small><a target="_blank" rel="noopener" href="https://instagram.com/${esc(String(ct.instagram).replace(/^@/, ''))}">${esc(ct.instagram)}</a></div>` : ''}
       ${safeUrl(ct.linkedin) ? `<div><small>LinkedIn</small><a target="_blank" rel="noopener" href="${esc(ct.linkedin)}">Ver perfil</a></div>` : ''}${ct.endereco ? `<div><small>Localização</small>${esc(ct.endereco)}</div>` : ''}</div>
       ${s.formContato !== false && aberto ? `<form class="fi" id="sf"><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><div class="two"><input name="nome" placeholder="Seu nome" required maxlength="150"><input name="tel" type="tel" placeholder="Telefone" maxlength="40"></div><input name="email" type="email" placeholder="Seu e-mail" required maxlength="150">
-        <select name="area"><option value="">Área de interesse</option>${areas.map(a => `<option>${esc(a.nome)}</option>`).join('')}<option>Outro assunto</option></select><textarea name="msg" placeholder="Descreva brevemente o seu caso" required maxlength="3000"></textarea><button>Enviar consulta →</button><p id="sm" style="font-size:.78rem"></p></form>` : ''}</div></div></section>
+        <select name="area"><option value="">Área de interesse</option>${areas.map(a => `<option>${esc(a.nome)}</option>`).join('')}<option>Outro assunto</option></select><textarea name="msg" placeholder="Descreva brevemente o seu caso" required maxlength="2800"></textarea><div class="two"><label class="agl">Prefere agendar? Data<input type="date" name="agd" min="${dayKey()}"></label><label class="agl">Horário<input type="time" name="agh"></label></div><button>Enviar consulta →</button><p id="sm" style="font-size:.78rem"></p></form>` : ''}</div></div></section>
     <footer class="fo"><div class="ln">${ct.email ? `<a href="mailto:${esc(ct.email)}">E-mail</a>` : ''}${ct.instagram ? `<a target="_blank" rel="noopener" href="https://instagram.com/${esc(String(ct.instagram).replace(/^@/, ''))}">Instagram</a>` : ''}<button data-share>Compartilhar</button><a href="#/">Portal PAB</a></div>
       © ${new Date().getFullYear()} ${esc(s.nome)} · Advogado(a) no PAB – Portal dos Advogados do Brasil</footer>
-    <button class="fab" data-share aria-label="Compartilhar o site" title="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></div>`;
+    ${wa.length >= 10 ? `<a class="fab wafab" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="Falar no WhatsApp" href="https://wa.me/${wa.startsWith('55') ? wa : '55' + wa}?text=${encodeURIComponent('Olá, vim pelo seu site e gostaria de atendimento.')}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.8 7.8 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9.9 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg></a>` : ''}<button class="fab" data-share aria-label="Compartilhar o site" title="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button></div>`;
     const site = $('.site');
     const drawAreas = g => { $('#ag', site).innerHTML = areas.filter(a => (a.grupo | 0) === g).map(a => `<div class="ac"><div class="ic">${esc(a.icone || '⚖️')}</div><h3>${esc(a.nome)}</h3><p>${esc(a.desc || '')}</p></div>`).join(''); };
     if (areas.length) drawAreas(usados[0] ?? 0);
@@ -777,7 +815,7 @@ function viewSite(slug) {
     });
     const f = $('#sf'); if (f) f.onsubmit = async e => {
       e.preventDefault(); if (f.website.value) return; const b = $('button', f), m = $('#sm'); b.disabled = true;
-      try { await addDoc(collection(db, 'sites', slug, 'mensagens'), { nome: f.nome.value.trim(), email: f.email.value.trim(), telefone: f.tel.value.trim(), areaInteresse: f.area.value, mensagem: f.msg.value.trim(), criadoAt: serverTimestamp(), lida: false }); m.textContent = 'Mensagem enviada! Retornarei em breve.'; f.reset(); }
+      try { await addDoc(collection(db, 'sites', slug, 'mensagens'), { nome: f.nome.value.trim(), email: f.email.value.trim(), telefone: f.tel.value.trim(), areaInteresse: f.area.value, mensagem: (f.msg.value.trim() + (f.agd.value ? `\n\nPreferência de atendimento: ${fmtDia(f.agd.value)}${f.agh.value ? ' às ' + f.agh.value : ''}` : '')).slice(0, 3000), criadoAt: serverTimestamp(), lida: false }); m.textContent = 'Mensagem enviada! Retornarei em breve.'; f.reset(); }
       catch { m.textContent = 'Não foi possível enviar agora. Tente novamente.'; } b.disabled = false;
     };
     const nf = $('#nf'); if (nf) nf.onsubmit = async e => {
@@ -1007,8 +1045,9 @@ const optProc = (sel, vazio) => `<option value="">${vazio}</option>` + [...S.pro
 /* --- resumo no início do painel --- */
 function resumoAdv() {
   if (S.assoc?.status !== 'ativo') return '';
+  const hoje = hojeAdv();
   const h = dayKey(), ev = S.ev.filter(e => e.data >= h).sort(cmpEv), tk = S.tar.filter(t => t.status !== 'feita').sort((a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999'));
-  return `<div class="sec-t">Área do cliente</div><div class="cards"><a class="stat" href="#/painel/clientes"><b>${S.cli.filter(c => c.ativo !== false).length}</b><span>Clientes</span></a><a class="stat" href="#/painel/processos"><b>${S.proc.filter(p => !p.arquivado && p.status !== 'encerrado').length}</b><span>Processos ativos</span></a><a class="stat" href="#/painel/agenda"><b>${ev.filter(e => e.data <= addDias(7)).length}</b><span>Compromissos em 7 dias</span></a><a class="stat" href="#/painel/tarefas"><b>${tk.length}</b><span>Tarefas abertas</span></a><a class="stat" href="#/painel/conversas"><b>${S.chats.filter(advUnread).length}</b><span>Conversas novas</span></a><a class="stat" href="#/painel/processos"><b>${S.dc.filter(d => d.status === 'enviado').length}</b><span>Documentos p/ conferir</span></a></div>
+  return hoje + `<div class="sec-t">Área do cliente</div><div class="cards"><a class="stat" href="#/painel/clientes"><b>${S.cli.filter(c => c.ativo !== false).length}</b><span>Clientes</span></a><a class="stat" href="#/painel/processos"><b>${S.proc.filter(p => !p.arquivado && p.status !== 'encerrado').length}</b><span>Processos ativos</span></a><a class="stat" href="#/painel/agenda"><b>${ev.filter(e => e.data <= addDias(7)).length}</b><span>Compromissos em 7 dias</span></a><a class="stat" href="#/painel/tarefas"><b>${tk.length}</b><span>Tarefas abertas</span></a><a class="stat" href="#/painel/conversas"><b>${S.chats.filter(advUnread).length}</b><span>Conversas novas</span></a><a class="stat" href="#/painel/processos"><b>${S.dc.filter(d => d.status === 'enviado').length}</b><span>Documentos p/ conferir</span></a></div>
   <div class="dgrid"><div class="pnl"><h3>Próximos compromissos</h3><div class="mini">${ev.slice(0, 5).map(e => `<a href="#/painel/agenda"><span>${ETIPOS[e.tipo]?.[0] || '📌'} ${esc(e.titulo)}</span><small>${fmtDia(e.data)}${e.hora ? ' ' + esc(e.hora) : ''}</small></a>`).join('') || '<div class="none">Nenhum compromisso futuro.</div>'}</div></div>
   <div class="pnl"><h3>Tarefas pendentes</h3><div class="mini">${tk.slice(0, 5).map(t => `<a href="#/painel/tarefas"><span>${esc(t.titulo)}</span><small class="${t.prazo && t.prazo < h ? 'late' : ''}">${t.prazo ? fmtDia(t.prazo) : 'sem prazo'}</small></a>`).join('') || '<div class="none">Nenhuma tarefa aberta.</div>'}</div></div></div>`;
 }
@@ -1045,7 +1084,7 @@ function mountClientes(main) {
   let q = '';
   const draw = () => { const t = q.toLowerCase(), l = S.cli.filter(c => !t || (c.nome + ' ' + c.email).toLowerCase().includes(t)).sort((a, b) => a.nome.localeCompare(b.nome));
     $('#ls', main).innerHTML = l.length ? l.map(c => `<div class="item"><div class="main"><h3>${esc(c.nome)} <span class="chip ${c.ativo === false ? 's-mute' : 's-ok'}">${c.ativo === false ? 'acesso desativado' : 'ativo'}</span></h3><p>${esc(c.email)}${c.telefone ? ' · ' + esc(c.telefone) : ''} · ${S.proc.filter(p => p.clienteUid === c.id && !p.arquivado).length} processo(s) ativo(s)</p></div>
-      <div class="acts" data-u="${c.id}"><a class="btn sm" href="#/painel/conversas/${c.id}">💬 Conversar</a><button class="btn ghost sm" data-a="np">Novo processo</button><button class="btn ghost sm" data-a="ed">Editar</button><button class="btn ghost sm" data-a="pw">Link de senha</button><button class="btn ghost sm" data-a="at">${c.ativo === false ? 'Reativar' : 'Desativar'}</button><button class="btn danger sm" data-a="del">Excluir</button></div></div>`).join('')
+      <div class="acts" data-u="${c.id}"><a class="btn sm" href="#/painel/ficha/${c.id}">Ficha</a><a class="btn ghost sm" href="#/painel/conversas/${c.id}">💬 Conversar</a><button class="btn ghost sm" data-a="np">Novo processo</button><button class="btn ghost sm" data-a="ed">Editar</button><button class="btn ghost sm" data-a="pw">Link de senha</button><button class="btn ghost sm" data-a="at">${c.ativo === false ? 'Reativar' : 'Desativar'}</button><button class="btn danger sm" data-a="del">Excluir</button></div></div>`).join('')
       : '<div class="empty"><b>Nenhum cliente ainda</b>Clique em “Novo cliente” para criar o primeiro acesso.</div>'; };
   $('#q', main).oninput = e => { q = e.target.value; draw(); }; $('#nv', main).onclick = () => formCliente(null);
   main.onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; const c = S.cli.find(x => x.id === b.closest('[data-u]').dataset.u); if (!c) return;
@@ -1095,28 +1134,30 @@ function mountProcesso(main, id) {
   const draw = () => {
     const p = S.proc.find(x => x.id === id), w = $('#pw', main); if (!p) { w.innerHTML = '<div class="empty"><b>Processo não encontrado</b><a href="#/painel/processos">Voltar aos processos</a></div>'; return; }
     const s = PSTATUS[p.status] || PSTATUS.andamento, evs = S.ev.filter(e => e.processoId === id).sort(cmpEv), tks = S.tar.filter(t => t.processoId === id);
-    const keep = unlocked ? { d: $('#ad', w)?.value, t: $('#at', w)?.value, l: $('#al', w)?.value, v: $('#av', w)?.checked } : null;
+    const keep = unlocked ? { d: $('#ad', w)?.value, t: $('#at', w)?.value, l: $('#al', w)?.value, v: $('#av', w)?.checked, x: $('#ax', w)?.value } : null;
     w.innerHTML = `<p style="margin-bottom:1rem"><a href="#/painel/processos" style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase">← Processos</a></p><div class="page-h"><div><div class="eyebrow">${esc(p.numero || 'Processo')}</div><h1>${esc(p.titulo)}</h1><p><span class="chip ${s[1]}">${s[0]}</span> ${p.arquivado ? '<span class="chip s-mute">arquivado</span>' : ''}</p></div>
       <div class="acts" style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="btn ghost sm" data-a="ed">Editar</button><button class="btn ghost sm" data-a="arq">${p.arquivado ? 'Desarquivar' : 'Arquivar'}</button><button class="btn danger sm" data-a="del">Excluir</button></div></div>
     <div class="card"><div class="kv"><div><small>Cliente</small>${esc(cliNome(p.clienteUid) || '—')}</div><div><small>Área</small>${esc(p.area || '—')}</div><div><small>Vara / tribunal</small>${esc(p.orgao || '—')}</div></div>
       ${p.resumoCliente ? `<small class="hint">Resumo visível ao cliente</small><p style="font-size:.86rem;line-height:1.7;margin:.2rem 0 1rem;white-space:pre-wrap">${esc(p.resumoCliente)}</p>` : ''}${p.notas ? `<small class="hint">Anotações internas</small><p style="font-size:.84rem;line-height:1.7;color:var(--muted);white-space:pre-wrap">${esc(p.notas)}</p>` : ''}</div>
     <div class="sec-t">Novo andamento</div><form class="card" id="af"><div class="row2"><div class="field"><label>Data</label><input type="date" id="ad" required value="${keep?.d || dayKey()}"></div><div class="field"><label>Link de documento (opcional)</label><input id="al" maxlength="300" placeholder="https://… (Drive, Dropbox)" value="${esc(keep?.l)}"></div></div>
       <div class="field"><label>O que aconteceu</label><textarea id="at" required maxlength="3000" style="min-height:90px">${esc(keep?.t)}</textarea></div>
+      <div class="field"><label>Em linguagem simples, para o cliente (opcional) <button type="button" class="btn ghost sm" id="asg" style="margin-left:.4rem">Sugerir</button></label><textarea id="ax" maxlength="600" style="min-height:60px" placeholder="Ex.: A outra parte foi avisada e tem 15 dias para responder. Use - para não mostrar explicação.">${esc(keep?.x)}</textarea></div>
       <label class="check"><input type="checkbox" id="av" ${keep?.v ? 'checked' : ''}><span>Mostrar este andamento ao cliente</span></label><p class="msg-err" id="ae"></p><button class="btn sm">Registrar andamento</button></form>
-    <div class="sec-t">Andamentos (${and.length})</div>${and.length ? `<div class="tl">${[...and].sort((a, b) => String(b.data).localeCompare(String(a.data)) || ms(b.criadoAt) - ms(a.criadoAt)).map(a => `<div class="e ${a.visivelCliente ? '' : 'int'}"><div class="d"><span>${fmtDia(a.data)}</span><span class="chip ${a.visivelCliente ? 's-ok' : 's-mute'}">${a.visivelCliente ? 'visível ao cliente' : 'interno'}</span><button class="btn danger sm" style="margin-left:auto;padding:.25rem .6rem" data-da="${a.id}">Excluir</button></div><p>${esc(a.texto)}</p>${safeUrl(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener" style="font-size:.7rem">📎 Abrir documento</a>` : ''}</div>`).join('')}</div>` : '<div class="empty">Nenhum andamento registrado.</div>'}
+    <div class="sec-t">Andamentos (${and.length})</div>${and.length ? `<div class="tl">${[...and].sort((a, b) => String(b.data).localeCompare(String(a.data)) || ms(b.criadoAt) - ms(a.criadoAt)).map(a => `<div class="e ${a.visivelCliente ? '' : 'int'}"><div class="d"><span>${fmtDia(a.data)}</span><span class="chip ${a.visivelCliente ? 's-ok' : 's-mute'}">${a.visivelCliente ? 'visível ao cliente' : 'interno'}</span><button class="btn danger sm" style="margin-left:auto;padding:.25rem .6rem" data-da="${a.id}">Excluir</button></div><p>${esc(a.texto)}</p>${a.visivelCliente && explicaAnd(a).t ? `<div class="expl"><small>O cliente vê${explicaAnd(a).auto ? ' (explicação geral automática)' : ''}</small>${esc(explicaAnd(a).t)}</div>` : ''}${safeUrl(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener" style="font-size:.7rem">📎 Abrir documento</a>` : ''}</div>`).join('')}</div>` : '<div class="empty">Nenhum andamento registrado.</div>'}
     ${docsProcessoHtml(p)}
     <div class="sec-t">Agenda e tarefas deste processo</div><div class="dgrid"><div class="pnl"><h3>Compromissos <a href="#/painel/agenda" style="float:right;font-size:.6rem">abrir agenda</a></h3><div class="mini">${evs.map(e => `<div><span>${ETIPOS[e.tipo]?.[0] || '📌'} ${esc(e.titulo)}</span><small>${fmtDia(e.data)}</small></div>`).join('') || '<div class="none">Nenhum.</div>'}</div></div><div class="pnl"><h3>Tarefas <a href="#/painel/tarefas" style="float:right;font-size:.6rem">abrir tarefas</a></h3><div class="mini">${tks.map(t => `<div><span>${esc(t.titulo)}</span><small>${esc((TCOLS.find(c => c[0] === t.status) || [])[1] || '')}</small></div>`).join('') || '<div class="none">Nenhuma.</div>'}</div></div></div>`;
     unlocked = true;
     const df = $('#df', w); if (df) df.onsubmit = async e => { e.preventDefault(); try { await addDoc(collection(db, 'documentos'), { advogadoUid: S.user.uid, clienteUid: p.clienteUid, processoId: id, titulo: $('#dt', w).value.trim(), descricao: $('#dd', w).value.trim(), status: 'pedido', criadoAt: serverTimestamp() }); toast('Documento solicitado ao cliente.'); } catch (x) { toast(errMsg(x), true); } };
+    $('#asg', w).onclick = () => { const t = sugereExplica($('#at', w).value); if (!t) return toast('Sem sugestão para este texto. Escreva com as suas palavras.', true); $('#ax', w).value = t; };
     $('#af', w).onsubmit = async e => { e.preventDefault(); const er = $('#ae', w);
-      try { const d = { texto: $('#at', w).value.trim(), data: $('#ad', w).value, link: $('#al', w).value.trim(), visivelCliente: $('#av', w).checked, autor: S.assoc.nome, criadoAt: serverTimestamp() };
+      try { const d = { texto: $('#at', w).value.trim(), explica: $('#ax', w).value.trim(), data: $('#ad', w).value, link: $('#al', w).value.trim(), visivelCliente: $('#av', w).checked, autor: S.assoc.nome, criadoAt: serverTimestamp() };
         if (d.link && !safeUrl(d.link)) throw new Error('O link precisa começar com https://');
-        await addDoc(collection(db, 'processos', id, 'andamentos'), d); await updateDoc(doc(db, 'processos', id), { ultimoAndamento: d.data, atualizadoAt: serverTimestamp(), ...(d.visivelCliente ? { ultimoVisivel: d.data, ultimoVisivelAt: serverTimestamp() } : {}) }); unlocked = false; toast('Andamento registrado.');
+        await addDoc(collection(db, 'processos', id, 'andamentos'), d); await updateDoc(doc(db, 'processos', id), { ultimoAndamento: d.data, atualizadoAt: serverTimestamp(), ...(d.visivelCliente ? { ultimoVisivel: d.data, ultimoVisivelAt: serverTimestamp() } : {}) }); unlocked = false; toast('Andamento registrado.'); if (d.visivelCliente && p.clienteUid) oferecerWA(p.clienteUid, `Olá! Há uma novidade no seu processo “${p.titulo}”. ${d.explica && d.explica !== '-' ? d.explica + ' ' : ''}Veja os detalhes na sua área do cliente: ${linkPortal('#/cliente/processo/' + id)}`);
       } catch (x) { er.textContent = errMsg(x); } };
   };
   main.onclick = async e => { const b = e.target.closest('[data-a],[data-da],[data-x]'); if (!b) return; const p = S.proc.find(x => x.id === id); if (!p) return;
     try {
-      if (b.dataset.x) { const dId = b.closest('[data-dc]').dataset.dc; if (b.dataset.x === 'ok') await updateDoc(doc(db, 'documentos', dId), { status: 'recebido' }); else if (b.dataset.x === 're') await updateDoc(doc(db, 'documentos', dId), { status: 'pedido' }); else if (await confirmBox('Excluir este pedido de documento?', 'Excluir')) await deleteDoc(doc(db, 'documentos', dId)); return; }
+      if (b.dataset.x) { const dId = b.closest('[data-dc]').dataset.dc; if (b.dataset.x === 'arq') { const dd = S.dc.find(x => x.id === dId); if (dd) verArquivos(dd); return; } if (b.dataset.x === 'ok') await updateDoc(doc(db, 'documentos', dId), { status: 'recebido' }); else if (b.dataset.x === 're') await updateDoc(doc(db, 'documentos', dId), { status: 'pedido' }); else if (await confirmBox('Excluir este pedido de documento?', 'Excluir')) await deleteDoc(doc(db, 'documentos', dId)); return; }
       if (b.dataset.da) { if (await confirmBox('Excluir este andamento?', 'Excluir')) await deleteDoc(doc(db, 'processos', id, 'andamentos', b.dataset.da)); }
       else if (b.dataset.a === 'ed') formProcesso(p); else if (b.dataset.a === 'arq') { await updateDoc(doc(db, 'processos', id), { arquivado: !p.arquivado, atualizadoAt: serverTimestamp() }); toast(p.arquivado ? 'Processo desarquivado.' : 'Processo arquivado.'); }
       else if (b.dataset.a === 'del' && await confirmBox(`Excluir o processo <b>${esc(p.titulo)}</b> e todos os andamentos? Esta ação não pode ser desfeita.`, 'Excluir')) { for (const d of (await getDocs(collection(db, 'processos', id, 'andamentos'))).docs) await deleteDoc(d.ref); await deleteDoc(doc(db, 'processos', id)); toast('Processo excluído.'); location.hash = '#/painel/processos'; }
@@ -1150,17 +1191,17 @@ function formEvento(e, pre = {}) {
       try { const d = { titulo: f.t.value.trim(), tipo: f.k.value, data: f.d.value, hora: f.h.value, local: f.l.value.trim(), clienteUid: f.c.value, processoId: f.p.value, notas: f.x.value.trim(), visivelCliente: f.v.checked && !!f.c.value, atualizadoAt: serverTimestamp() };
         if (!d.titulo || !d.data) throw new Error('Informe título e data.');
         if (n) await addDoc(collection(db, 'eventos'), { ...d, advogadoUid: S.user.uid, criadoAt: serverTimestamp() }); else await updateDoc(doc(db, 'eventos', e.id), d);
-        close(); toast('Compromisso salvo.'); } catch (x) { $('#ee', m).textContent = errMsg(x); } };
+        close(); toast('Compromisso salvo.'); if (d.visivelCliente && d.clienteUid) oferecerWA(d.clienteUid, `Olá! Foi marcado: ${d.titulo}, em ${fmtDia(d.data)}${d.hora ? ' às ' + d.hora : ''}${d.local ? ' (' + d.local + ')' : ''}. Veja na sua agenda: ${linkPortal('#/cliente/agenda')}`); } catch (x) { $('#ee', m).textContent = errMsg(x); } };
   });
 }
 function mountAgenda(main) {
-  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1>Audiências e <em>reuniões</em></h1><p>Agende e confirme compromissos. Os marcados como visíveis aparecem para o cliente.</p></div><button class="btn" id="nv">＋ Novo compromisso</button></div><div class="cal" id="cal"></div><div id="fl"></div><div class="list" id="ls"></div></div>`;
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1>Audiências e <em>reuniões</em></h1><p>Agende e confirme compromissos. Os marcados como visíveis aparecem para o cliente.</p></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn ghost" id="hr">🕘 Horários para clientes</button><button class="btn" id="nv">＋ Novo compromisso</button></div></div><div id="rq"></div><div class="cal" id="cal"></div><div id="fl"></div><div class="list" id="ls"></div></div>`;
   const st = calState();
-  const draw = () => { const l = calFilter(S.ev, st).sort((a, b) => st.f === 'pass' && !st.sel ? cmpEv(b, a) : cmpEv(a, b));
+  const draw = () => { const l = calFilter(S.ev, st).sort((a, b) => st.f === 'pass' && !st.sel ? cmpEv(b, a) : cmpEv(a, b)); $('#rq', main).innerHTML = reunioesHtml();
     $('#cal', main).innerHTML = calHtml(st, S.ev); $('#fl', main).innerHTML = calChips(st);
     $('#ls', main).innerHTML = l.length ? l.map(e => evHtml(e, true)).join('') : '<div class="empty"><b>Nenhum compromisso</b>Use “Novo compromisso” para cadastrar.</div>'; };
-  $('#nv', main).onclick = () => formEvento(null);
-  main.onclick = async e => { if (calClick(e, st, draw)) return; const b = e.target.closest('[data-a]'); if (!b) return; const ev = S.ev.find(x => x.id === b.closest('[data-u]').dataset.u); if (!ev) return;
+  $('#nv', main).onclick = () => formEvento(null); $('#hr', main).onclick = formHorarios;
+  main.onclick = async e => { if (calClick(e, st, draw)) return; const q = e.target.closest('[data-q]'); if (q) { const r = S.reu.find(x => x.id === q.closest('[data-r]').dataset.r); if (r) try { await reuniaoAcao(q.dataset.q, r); } catch (x) { toast(errMsg(x), true); } return; } const b = e.target.closest('[data-a]'); if (!b) return; const ev = S.ev.find(x => x.id === b.closest('[data-u]').dataset.u); if (!ev) return;
     try { if (b.dataset.a === 'ics') baixaIcs(ev); else if (b.dataset.a === 'ed') formEvento(ev); else if (b.dataset.a === 'del' && await confirmBox(`Excluir “${esc(ev.titulo)}”?`, 'Excluir')) { await deleteDoc(doc(db, 'eventos', ev.id)); toast('Excluído.'); } } catch (x) { toast(errMsg(x), true); } };
   draw(); return { refresh: draw };
 }
@@ -1213,6 +1254,448 @@ function mountTarefas(main) {
   draw(); return { refresh: draw };
 }
 
+
+/* ===================== Etapa 1: prazos, financeiro, horas, relatórios, ficha, modelos ===================== */
+const brl = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const num = s => { s = String(s ?? '').trim(); if (!s) return 0; if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); const n = Number(s); return isFinite(n) ? n : 0; };
+const pd = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const ds = d => dayKey(d.getTime());
+const diasAte = s => Math.round((pd(s) - pd(dayKey())) / 864e5);
+const somaDias = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ds(d); };
+const somaMeses = (s, n) => { const d = pd(s), dia = d.getDate(), x = new Date(d.getFullYear(), d.getMonth() + n, 1); x.setDate(Math.min(dia, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return ds(x); };
+const diaSem = s => pd(s).toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+const dataExtenso = (d = new Date()) => `${d.getDate()} de ${MESES_L[d.getMonth()]} de ${d.getFullYear()}`;
+
+/* --- dias úteis (sábados, domingos, feriados nacionais, recesso forense 20/12–20/01) --- */
+function pascoa(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mes - 1, dia); }
+const _fer = {};
+function feriados(y) { if (_fer[y]) return _fer[y]; const s = new Set(['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'].map(x => y + '-' + x)); const p = pascoa(y); [-2, 60].forEach(n => { const d = new Date(p); d.setDate(d.getDate() + n); s.add(ds(d)); }); return (_fer[y] = s); }
+const emRecesso = d => { const m = d.getMonth() + 1, dia = d.getDate(); return (m === 12 && dia >= 20) || (m === 1 && dia <= 20); };
+const diaUtil = (d, recesso, ex) => { const w = d.getDay(); if (w === 0 || w === 6) return false; const k = ds(d); if (feriados(d.getFullYear()).has(k) || ex.has(k)) return false; return !(recesso && emRecesso(d)); };
+function parseExtras(t) { return String(t || '').split(/[\s,;]+/).map(x => { const m = x.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : ''; }).filter(Boolean); }
+function calcVenc(inicio, dias, uteis, recesso, extras) {
+  if (!inicio || !(dias > 0)) return ''; const ex = new Set(extras || []), d = pd(inicio);
+  if (uteis) { let n = 0; while (n < dias) { d.setDate(d.getDate() + 1); if (diaUtil(d, recesso, ex)) n++; } return ds(d); }
+  d.setDate(d.getDate() + dias); while (!diaUtil(d, false, ex)) d.setDate(d.getDate() + 1); return ds(d);
+}
+
+/* --- alertas (sino do advogado) --- */
+const PRZ = { fatal: ['Fatal', 's-bad'], interno: ['Interno', 's-info'], audiencia: ['Audiência', 's-warn'] };
+function nivelPrazo(venc) { const d = diasAte(venc); return d < 0 ? { d, cls: 's-bad', t: `vencido há ${-d} dia${d === -1 ? '' : 's'}` } : d === 0 ? { d, cls: 's-bad', t: 'vence hoje' } : d === 1 ? { d, cls: 's-bad', t: 'vence amanhã' } : { d, cls: d <= 3 ? 's-warn' : d <= 7 ? 's-info' : 's-mute', t: `vence em ${d} dias` }; }
+const parcStatus = pc => pc.pago ? 'pago' : pc.venc < dayKey() ? 'atraso' : 'aberto';
+function alertas() {
+  const a = [], al = a, h = dayKey();
+  S.prz.filter(p => p.status !== 'cumprido').forEach(p => { const n = nivelPrazo(p.venc); if (n.d <= 7) a.push({ o: n.d, ico: '⏰', t: `Prazo: ${p.titulo}`, s: `${fmtDia(p.venc)} · ${n.t}`, cls: n.cls, h: '#/painel/prazos' }); });
+  S.hon.forEach(x => (x.parcelas || []).forEach(pc => { if (pc.pago) return; const d = diasAte(pc.venc); if (d < 0) a.push({ o: d + 100, ico: '💰', t: `Parcela em atraso — ${x.clienteNome || 'cliente'}`, s: `${brl(pc.valor)} · venceu em ${fmtDia(pc.venc)}`, cls: 's-bad', h: '#/painel/financeiro' }); else if (d <= 3) a.push({ o: d + 100, ico: '💰', t: `Parcela a vencer — ${x.clienteNome || 'cliente'}`, s: `${brl(pc.valor)} · ${fmtDia(pc.venc)}`, cls: 's-warn', h: '#/painel/financeiro' }); }));
+  S.ev.filter(e => e.data >= h && e.data <= addDias(3) && (e.tipo === 'audiencia' || e.tipo === 'prazo')).forEach(e => a.push({ o: diasAte(e.data) + 50, ico: ETIPOS[e.tipo]?.[0] || '📌', t: e.titulo, s: `${fmtDia(e.data)}${e.hora ? ' ' + e.hora : ''}`, cls: 's-warn', h: '#/painel/agenda' }));
+  S.asn.filter(a => a.status === 'assinado' && Date.now() - (ms(a.assinadoAt) || Date.now()) < 3 * 864e5).forEach(a => al.push({ o: 150, ico: '✍️', t: `${a.clienteNome || 'Cliente'} assinou: ${a.titulo}`, s: fmtDT(a.assinadoAt), cls: 's-ok', h: '#/painel/assinaturas' }));
+  S.reu.filter(r => r.status === 'pendente').forEach(r => a.push({ o: 120, ico: '🤝', t: `Reunião solicitada — ${r.clienteNome || 'cliente'}`, s: `${fmtDia(r.data)} ${r.hora}`, cls: 's-info', h: '#/painel/agenda' }));
+  const cv = S.chats.filter(advUnread).length; if (cv) a.push({ o: 200, ico: '💬', t: `${cv} conversa(s) com mensagem nova`, s: 'Clientes aguardando resposta', cls: 's-info', h: '#/painel/conversas' });
+  return a.sort((x, y) => x.o - y.o);
+}
+function abreAlertas() {
+  const l = alertas();
+  openModal(`<h2>🔔 Alertas</h2><div class="mini" style="margin:.8rem 0">${l.map(a => `<a href="${a.h}" data-no><span>${a.ico} ${esc(a.t)}</span><small class="${a.cls}">${esc(a.s)}</small></a>`).join('') || '<div class="none">Nenhum alerta no momento. 🎉</div>'}</div><p class="hint" style="font-size:.7rem">Prazos aparecem 7, 3 e 1 dia antes do vencimento e continuam até serem cumpridos.</p><div class="acts"><button class="btn ghost sm" data-no>Fechar</button></div>`, (m, close) => { m.querySelectorAll('[data-no]').forEach(b => b.addEventListener('click', close)); });
+}
+
+/* ===================== PRAZOS ===================== */
+function formPrazo(p) {
+  const n = !p;
+  openModal(`<h2>${n ? 'Novo prazo' : 'Editar prazo'}</h2><form id="zf">
+    <div class="field"><label>Prazo / providência</label><input name="t" required maxlength="160" value="${esc(p?.titulo)}" placeholder="Ex.: Contestação, Recurso de apelação"></div>
+    <div class="row2"><div class="field"><label>Processo</label><select name="r">${optProc(p?.processoId || '', 'Sem processo')}</select></div><div class="field"><label>Tipo</label><select name="k">${Object.entries(PRZ).map(([k, v]) => `<option value="${k}" ${(p?.tipo || 'fatal') === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></div></div>
+    <div class="row3"><div class="field"><label>Intimação / publicação</label><input type="date" name="i" value="${esc(p?.inicio || dayKey())}"></div><div class="field"><label>Prazo (dias)</label><input type="number" name="d" min="1" max="999" value="${esc(p?.dias || 15)}"></div><div class="field"><label>Contagem</label><select name="u"><option value="1" ${p?.uteis === false ? '' : 'selected'}>Dias úteis</option><option value="0" ${p?.uteis === false ? 'selected' : ''}>Dias corridos</option></select></div></div>
+    <label class="check"><input type="checkbox" name="rc" ${p?.recesso === false ? '' : 'checked'}><span>Suspender no recesso forense (20/12 a 20/01) — só vale para dias úteis</span></label>
+    <div class="field" style="margin-top:.8rem"><label>Outros feriados / suspensões a desconsiderar (opcional)</label><input name="x" maxlength="200" value="${esc(p?.extras)}" placeholder="dd/mm/aaaa, dd/mm/aaaa (feriados locais, Carnaval…)"></div>
+    <div class="field"><label>Vencimento</label><input type="date" name="v" required value="${esc(p?.venc)}"><small id="zv"></small></div>
+    <div class="field"><label>Observações</label><textarea name="o" maxlength="1000" style="min-height:60px">${esc(p?.obs)}</textarea></div>
+    <p class="msg-err" id="ze"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Salvar</button></div></form>`,
+  (m, close) => { const f = $('#zf', m); $('[data-no]', m).onclick = close; let man = !n;
+    const calc = () => { const v = calcVenc(f.i.value, Number(f.d.value), f.u.value === '1', f.rc.checked, parseExtras(f.x.value)); if (v && !man) f.v.value = v; $('#zv', m).textContent = v ? `Cálculo automático: ${diaSem(v)}, ${fmtDia(v)}. Confira feriados locais e a contagem do tribunal.` : ''; };
+    ['i', 'd', 'u', 'rc', 'x'].forEach(k => f[k].addEventListener('input', () => { man = false; calc(); })); f.v.addEventListener('input', () => { man = true; $('#zv', m).textContent = 'Data ajustada manualmente.'; }); if (n) calc();
+    f.onsubmit = async e => { e.preventDefault();
+      try { const pr = S.proc.find(x => x.id === f.r.value);
+        const d = { titulo: f.t.value.trim(), processoId: f.r.value, clienteUid: pr?.clienteUid || '', tipo: f.k.value, inicio: f.i.value, dias: Number(f.d.value) || 0, uteis: f.u.value === '1', recesso: f.rc.checked, extras: f.x.value.trim(), venc: f.v.value, obs: f.o.value.trim(), atualizadoAt: serverTimestamp() };
+        if (!d.titulo || !d.venc) throw new Error('Informe o prazo e o vencimento.');
+        if (n) await addDoc(collection(db, 'prazos'), { ...d, status: 'aberto', advogadoUid: S.user.uid, criadoAt: serverTimestamp() }); else await updateDoc(doc(db, 'prazos', p.id), d);
+        close(); toast('Prazo salvo.'); } catch (x) { $('#ze', m).textContent = errMsg(x); } };
+  });
+}
+function mountPrazos(main) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Controle</div><h1>Prazos <em>processuais</em></h1><p>Contagem em dias úteis (sem sábados, domingos, feriados nacionais e recesso forense). Você é avisado no sino 7, 3 e 1 dia antes.</p></div><button class="btn" id="nv">＋ Novo prazo</button></div><div id="rs"></div><div class="fchips" id="fl"></div><div class="list" id="ls"></div></div>`;
+  let f = 'aberto';
+  const draw = () => { const aber = S.prz.filter(p => p.status !== 'cumprido'), l = S.prz.filter(p => f === 'todos' || (f === 'aberto' ? p.status !== 'cumprido' : p.status === 'cumprido')).sort((a, b) => f === 'cumprido' ? b.venc.localeCompare(a.venc) : a.venc.localeCompare(b.venc));
+    const at = aber.filter(p => diasAte(p.venc) < 0).length, h3 = aber.filter(p => { const d = diasAte(p.venc); return d >= 0 && d <= 3; }).length, s7 = aber.filter(p => { const d = diasAte(p.venc); return d > 3 && d <= 7; }).length;
+    $('#rs', main).innerHTML = `<div class="cards"><div class="stat"><b class="${at ? 's-bad' : ''}">${at}</b><span>Vencidos</span></div><div class="stat"><b class="${h3 ? 's-warn' : ''}">${h3}</b><span>Vencem em até 3 dias</span></div><div class="stat"><b>${s7}</b><span>De 4 a 7 dias</span></div><div class="stat"><b>${aber.length}</b><span>Em aberto</span></div></div>`;
+    $('#fl', main).innerHTML = [['aberto', 'Em aberto'], ['cumprido', 'Cumpridos'], ['todos', 'Todos']].map(([k, n]) => `<button type="button" data-f="${k}" class="${f === k ? 'on' : ''}">${n}</button>`).join('');
+    $('#ls', main).innerHTML = l.length ? l.map(p => { const n = p.status === 'cumprido' ? { cls: 's-ok', t: 'cumprido' } : nivelPrazo(p.venc), pr = S.proc.find(x => x.id === p.processoId), cl = S.cli.find(c => c.id === p.clienteUid);
+      return `<div class="item"><div class="main"><h3>${esc(p.titulo)} <span class="chip ${(PRZ[p.tipo] || PRZ.fatal)[1]}">${(PRZ[p.tipo] || PRZ.fatal)[0]}</span> <span class="chip ${n.cls}">${n.t}</span></h3><p>${diaSem(p.venc)}, ${fmtDia(p.venc)}${p.dias ? ` · ${p.dias} dia(s) ${p.uteis === false ? 'corridos' : 'úteis'} a partir de ${fmtDia(p.inicio)}` : ''}${pr ? ' · ' + esc(procNome(pr.id)) : ''}${cl ? ' · ' + esc(cl.nome) : ''}</p>${p.obs ? `<p>${esc(p.obs)}</p>` : ''}</div>
+        <div class="acts" data-u="${p.id}"><button class="btn ghost sm" data-a="ok">${p.status === 'cumprido' ? 'Reabrir' : '✓ Cumprido'}</button><button class="btn ghost sm" data-a="ics">Calendário</button><button class="btn ghost sm" data-a="ed">Editar</button><button class="btn danger sm" data-a="del">✕</button></div></div>`; }).join('') : '<div class="empty"><b>Nenhum prazo aqui</b>Use “Novo prazo” — o vencimento é calculado para você.</div>'; };
+  $('#nv', main).onclick = () => formPrazo(null);
+  main.onclick = async e => { const fb = e.target.closest('[data-f]'); if (fb) { f = fb.dataset.f; return draw(); } const b = e.target.closest('[data-a]'); if (!b) return; const p = S.prz.find(x => x.id === b.closest('[data-u]').dataset.u); if (!p) return;
+    try { if (b.dataset.a === 'ed') formPrazo(p); else if (b.dataset.a === 'ics') baixaIcs({ id: p.id, titulo: 'Prazo: ' + p.titulo, data: p.venc, notas: p.obs });
+      else if (b.dataset.a === 'ok') await updateDoc(doc(db, 'prazos', p.id), p.status === 'cumprido' ? { status: 'aberto', cumpridoAt: null } : { status: 'cumprido', cumpridoAt: serverTimestamp() });
+      else if (b.dataset.a === 'del' && await confirmBox(`Excluir o prazo “${esc(p.titulo)}”?`, 'Excluir')) await deleteDoc(doc(db, 'prazos', p.id)); } catch (x) { toast(errMsg(x), true); } };
+  draw(); return { refresh: draw };
+}
+
+/* ===================== FINANCEIRO ===================== */
+const tlv = (id, v) => id + String(v.length).padStart(2, '0') + v;
+function crc16(s) { let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); }
+function pixPayload(chave, nome, cidade, valor, txid) {
+  const lim = (s, n) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9 ]/g, '').toUpperCase().trim().slice(0, n);
+  let p = tlv('00', '01') + tlv('26', tlv('00', 'br.gov.bcb.pix') + tlv('01', String(chave).trim())) + tlv('52', '0000') + tlv('53', '986') + (valor > 0 ? tlv('54', Number(valor).toFixed(2)) : '') + tlv('58', 'BR') + tlv('59', lim(nome, 25) || 'ADVOGADO') + tlv('60', lim(cidade, 15) || 'BRASIL') + tlv('62', tlv('05', String(txid || '***').replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || '***'));
+  p += '6304'; return p + crc16(p);
+}
+const pixSnap = () => S.aju?.pixChave ? { chave: S.aju.pixChave, nome: S.aju.pixNome || S.assoc?.nome || '', cidade: S.aju.pixCidade || '' } : null;
+const salvaAju = d => setDoc(doc(db, 'ajustes', S.user.uid), { ...S.aju, ...d, advogadoUid: S.user.uid, atualizadoAt: serverTimestamp() }, { merge: true });
+function formAjustes() {
+  const a = S.aju || {};
+  openModal(`<h2>Pix e valores</h2><p style="font-size:.8rem;line-height:1.6;margin-bottom:1rem">Gera o código “Pix copia e cola” e o QR Code de cada parcela com a sua chave. A baixa (marcar como paga) é manual: confira o recebimento no seu banco.</p><form id="af">
+    <div class="field"><label>Chave Pix</label><input name="k" maxlength="80" value="${esc(a.pixChave)}" placeholder="CPF/CNPJ, e-mail, telefone (+5561…) ou chave aleatória"></div>
+    <div class="row2"><div class="field"><label>Nome do recebedor</label><input name="n" maxlength="25" value="${esc(a.pixNome || S.assoc?.nome?.slice(0, 25))}"></div><div class="field"><label>Cidade</label><input name="c" maxlength="15" value="${esc(a.pixCidade)}" placeholder="Brasília"></div></div>
+    <div class="field"><label>Valor da hora (R$) — para o controle de horas</label><input name="h" inputmode="decimal" value="${a.valorHora ? String(a.valorHora).replace('.', ',') : ''}" placeholder="300,00"></div>
+    <p class="msg-err" id="ae"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Salvar</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#af', m).onsubmit = async e => { e.preventDefault(); const f = e.target;
+    try { const nv = { pixChave: f.k.value.trim(), pixNome: f.n.value.trim(), pixCidade: f.c.value.trim(), valorHora: num(f.h.value) }; await salvaAju(nv); const px = nv.pixChave ? { chave: nv.pixChave, nome: nv.pixNome || S.assoc?.nome || '', cidade: nv.pixCidade } : null; for (const h of S.hon.filter(h => h.visivelCliente)) await updateDoc(doc(db, 'honorarios', h.id), { pix: px }).catch(() => {}); close(); toast('Salvo.'); } catch (x) { $('#ae', m).textContent = errMsg(x); } }; });
+}
+function geraParcelas(total, n, primeiro) {
+  const cents = Math.round(total * 100), base = Math.floor(cents / n), resto = cents - base * n;
+  return [...Array(n)].map((_, i) => ({ n: i + 1, valor: (base + (i === 0 ? resto : 0)) / 100, venc: somaMeses(primeiro, i), pago: false }));
+}
+function formHonorario(x) {
+  const n = !x;
+  openModal(`<h2>${n ? 'Novo contrato de honorários' : 'Editar contrato'}</h2><form id="hf">
+    <div class="row2"><div class="field"><label>Cliente</label><select name="c" required>${optCli(x?.clienteUid || '', 'Selecione…')}</select></div><div class="field"><label>Processo (opcional)</label><select name="r">${optProc(x?.processoId || '', 'Sem processo')}</select></div></div>
+    <div class="field"><label>Descrição</label><input name="d" required maxlength="160" value="${esc(x?.descricao)}" placeholder="Ex.: Honorários — ação de divórcio"></div>
+    <label class="check"><input type="checkbox" name="vc" ${n || x?.visivelCliente ? 'checked' : ''}><span>Mostrar as parcelas ao cliente (ele paga por Pix e baixa o recibo)</span></label>
+    ${n ? `<div class="row3"><div class="field"><label>Valor total (R$)</label><input name="v" required inputmode="decimal" placeholder="3.000,00"></div><div class="field"><label>Nº de parcelas</label><input name="p" type="number" min="1" max="60" value="1"></div><div class="field"><label>1º vencimento</label><input name="i" type="date" value="${addDias(7)}"></div></div><small>Parcelas mensais; você pode ajustar cada uma depois.</small>` : '<small>Para alterar valores e datas, use “Ajustar” em cada parcela.</small>'}
+    <p class="msg-err" id="he"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Salvar</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#hf', m).onsubmit = async e => { e.preventDefault(); const f = e.target;
+    try { const cl = S.cli.find(c => c.id === f.c.value); if (!cl) throw new Error('Selecione o cliente.');
+      const d = { clienteUid: cl.id, clienteNome: cl.nome, processoId: f.r.value, descricao: f.d.value.trim(), visivelCliente: f.vc.checked, pix: pixSnap(), advNome: S.assoc?.nome || '', advOab: S.assoc?.oab ? S.assoc.oab + (S.assoc.seccional ? '/' + S.assoc.seccional : '') : '', atualizadoAt: serverTimestamp() }; if (d.visivelCliente && !d.pix) toast('Cadastre sua chave Pix em “Pix e valores” para o cliente poder pagar.', true);
+      if (n) { const tot = num(f.v.value), np = Math.max(1, Math.min(60, Number(f.p.value) || 1)); if (!(tot > 0)) throw new Error('Informe o valor total.'); if (!f.i.value) throw new Error('Informe o 1º vencimento.');
+        await addDoc(collection(db, 'honorarios'), { ...d, total: tot, parcelas: geraParcelas(tot, np, f.i.value), advogadoUid: S.user.uid, criadoAt: serverTimestamp() }); } else await updateDoc(doc(db, 'honorarios', x.id), d);
+      close(); toast('Contrato salvo.'); } catch (z) { $('#he', m).textContent = errMsg(z); } }; });
+}
+function modalPix(x, i) {
+  const pc = x.parcelas[i], a = S.aju || {};
+  if (!a.pixChave) { formAjustes(); return toast('Cadastre sua chave Pix primeiro.', true); }
+  const code = pixPayload(a.pixChave, a.pixNome || S.assoc?.nome, a.pixCidade, pc.valor, 'PAB' + x.id.slice(0, 6) + (i + 1)), cl = S.cli.find(c => c.id === x.clienteUid), tel = String(cl?.telefone || '').replace(/\D/g, '');
+  const msg = `Olá, ${(x.clienteNome || '').split(' ')[0]}! Segue o Pix da parcela ${pc.n}/${x.parcelas.length} dos honorários (${brl(pc.valor)}, venc. ${fmtDia(pc.venc)}).\n\nPix copia e cola:\n${code}`;
+  openModal(`<h2>Pix — parcela ${pc.n}/${x.parcelas.length}</h2><p style="font-size:.84rem;margin-bottom:.8rem"><b>${esc(x.clienteNome)}</b> · ${brl(pc.valor)} · venc. ${fmtDia(pc.venc)}</p>
+    <div style="text-align:center;margin:.6rem 0"><img alt="QR Code Pix" width="190" height="190" style="background:#fff;padding:6px" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&format=png&qzone=1&data=${encodeURIComponent(code)}"></div>
+    <div class="field"><label>Pix copia e cola</label><textarea id="pxc" readonly style="min-height:90px;font-size:.7rem;word-break:break-all">${code}</textarea></div>
+    <div class="acts"><button class="btn ghost sm" data-no>Fechar</button>${tel.length >= 10 ? '<button class="btn ghost sm" id="pxw">Enviar por WhatsApp</button>' : ''}<button class="btn sm" id="pxk">Copiar código</button></div>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#pxk', m).onclick = async () => { try { await navigator.clipboard.writeText(code); toast('Código Pix copiado.'); } catch { $('#pxc', m).select(); } };
+    const w = $('#pxw', m); if (w) w.onclick = () => window.open('https://wa.me/' + (tel.startsWith('55') ? tel : '55' + tel) + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); });
+}
+function modalPaga(x, i) {
+  const pc = x.parcelas[i];
+  openModal(`<h2>Registrar pagamento</h2><p style="font-size:.84rem;margin-bottom:.8rem">Parcela ${pc.n}/${x.parcelas.length} · ${brl(pc.valor)} · ${esc(x.clienteNome)}</p><form id="gf"><div class="row2"><div class="field"><label>Data do pagamento</label><input type="date" name="d" value="${dayKey()}" required></div><div class="field"><label>Forma</label><select name="f"><option>Pix</option><option>Transferência</option><option>Dinheiro</option><option>Cartão</option><option>Boleto</option></select></div></div><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Confirmar</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#gf', m).onsubmit = async e => { e.preventDefault(); const f = e.target, ps = x.parcelas.map(p => ({ ...p })); ps[i] = { ...ps[i], pago: true, pagoEm: f.d.value, forma: f.f.value };
+    try { await updateDoc(doc(db, 'honorarios', x.id), { parcelas: ps, atualizadoAt: serverTimestamp() }); close(); toast('Pagamento registrado.'); } catch (z) { toast(errMsg(z), true); } }; });
+}
+function modalAjusta(x, i) {
+  const pc = x.parcelas[i];
+  openModal(`<h2>Ajustar parcela ${pc.n}</h2><form id="jf"><div class="row2"><div class="field"><label>Valor (R$)</label><input name="v" inputmode="decimal" required value="${String(pc.valor).replace('.', ',')}"></div><div class="field"><label>Vencimento</label><input type="date" name="d" required value="${esc(pc.venc)}"></div></div><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Salvar</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#jf', m).onsubmit = async e => { e.preventDefault(); const f = e.target, v = num(f.v.value); if (!(v > 0)) return toast('Valor inválido.', true); const ps = x.parcelas.map(p => ({ ...p })); ps[i] = { ...ps[i], valor: v, venc: f.d.value };
+    try { await updateDoc(doc(db, 'honorarios', x.id), { parcelas: ps, total: Math.round(ps.reduce((s, p) => s + p.valor, 0) * 100) / 100, atualizadoAt: serverTimestamp() }); close(); toast('Parcela ajustada.'); } catch (z) { toast(errMsg(z), true); } }; });
+}
+function mountFinanceiro(main) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Financeiro</div><h1>Honorários e <em>recebimentos</em></h1><p>Contratos, parcelas, cobrança por Pix e controle do que está pago, a receber e em atraso.</p></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn ghost" id="aj">⚙ Pix e valores</button><button class="btn" id="nv">＋ Novo contrato</button></div></div><div id="rs"></div><div class="fchips" id="fl"></div><div id="ls"></div></div>`;
+  let f = 'todos';
+  const draw = () => { const h = dayKey(), mes = h.slice(0, 7), todas = S.hon.flatMap(x => (x.parcelas || []).map(p => ({ ...p, x })));
+    const rec = todas.filter(p => !p.pago).reduce((s, p) => s + p.valor, 0), atr = todas.filter(p => parcStatus(p) === 'atraso'), recMes = todas.filter(p => p.pago && (p.pagoEm || '').startsWith(mes)).reduce((s, p) => s + p.valor, 0), venc30 = todas.filter(p => !p.pago && p.venc >= h && p.venc <= addDias(30)).reduce((s, p) => s + p.valor, 0);
+    $('#rs', main).innerHTML = `<div class="cards"><div class="stat"><b>${brl(rec)}</b><span>A receber (total)</span></div><div class="stat"><b class="${atr.length ? 's-bad' : ''}">${brl(atr.reduce((s, p) => s + p.valor, 0))}</b><span>Em atraso (${atr.length})</span></div><div class="stat"><b>${brl(venc30)}</b><span>Vence em 30 dias</span></div><div class="stat"><b class="s-ok">${brl(recMes)}</b><span>Recebido neste mês</span></div></div>`;
+    $('#fl', main).innerHTML = [['todos', 'Todos'], ['atraso', 'Em atraso'], ['aberto', 'A vencer'], ['pago', 'Pagos']].map(([k, n]) => `<button type="button" data-f="${k}" class="${f === k ? 'on' : ''}">${n}</button>`).join('');
+    const l = [...S.hon].filter(x => f === 'todos' || (x.parcelas || []).some(p => parcStatus(p) === f)).sort((a, b) => ms(b.criadoAt) - ms(a.criadoAt));
+    $('#ls', main).innerHTML = l.length ? l.map(x => { const ps = x.parcelas || [], pagas = ps.filter(p => p.pago).length, tot = ps.reduce((s, p) => s + p.valor, 0);
+      return `<div class="card" style="margin-bottom:1rem" data-h="${x.id}"><div style="display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:flex-start"><div><h3 style="font-size:1.25rem">${esc(x.descricao)}</h3><p style="font-size:.78rem;color:var(--muted)">${esc(x.clienteNome)}${x.processoId ? ' · ' + esc(procNome(x.processoId)) : ''} · ${brl(tot)} em ${ps.length}x · ${pagas}/${ps.length} pagas</p></div><div class="acts"><button class="btn ghost sm" data-a="ed">Editar</button><button class="btn danger sm" data-a="del">Excluir</button></div></div>
+        <div class="mini" style="margin-top:.6rem">${ps.map((p, i) => { const s = parcStatus(p), vis = f === 'todos' || f === s; return !vis ? '' : `<div><span>${p.n}/${ps.length} · ${brl(p.valor)} · ${fmtDia(p.venc)} <span class="chip ${s === 'pago' ? 's-ok' : s === 'atraso' ? 's-bad' : 's-info'}">${s === 'pago' ? 'paga' + (p.pagoEm ? ' em ' + fmtDia(p.pagoEm) : '') : s === 'atraso' ? 'em atraso' : 'a vencer'}</span></span><span class="acts" data-i="${i}">${p.pago ? '<button class="btn ghost sm" data-a="un">Desfazer</button>' : '<button class="btn ghost sm" data-a="px">Pix</button><button class="btn ghost sm" data-a="pg">Marcar paga</button><button class="btn ghost sm" data-a="aj">Ajustar</button>'}</span></div>`; }).join('')}</div></div>`; }).join('')
+      : '<div class="empty"><b>Nenhum contrato de honorários</b>Clique em “Novo contrato” para gerar as parcelas e cobrar por Pix.</div>'; };
+  $('#nv', main).onclick = () => formHonorario(null); $('#aj', main).onclick = formAjustes;
+  main.onclick = async e => { const fb = e.target.closest('[data-f]'); if (fb) { f = fb.dataset.f; return draw(); } const b = e.target.closest('[data-a]'); if (!b) return; const x = S.hon.find(z => z.id === b.closest('[data-h]').dataset.h); if (!x) return; const i = Number(b.closest('[data-i]')?.dataset.i);
+    try { if (b.dataset.a === 'ed') formHonorario(x); else if (b.dataset.a === 'px') modalPix(x, i); else if (b.dataset.a === 'pg') modalPaga(x, i); else if (b.dataset.a === 'aj') modalAjusta(x, i);
+      else if (b.dataset.a === 'un') { const ps = x.parcelas.map(p => ({ ...p })); ps[i] = { n: ps[i].n, valor: ps[i].valor, venc: ps[i].venc, pago: false }; await updateDoc(doc(db, 'honorarios', x.id), { parcelas: ps, atualizadoAt: serverTimestamp() }); }
+      else if (b.dataset.a === 'del' && await confirmBox(`Excluir o contrato “${esc(x.descricao)}” e todas as parcelas?`, 'Excluir')) await deleteDoc(doc(db, 'honorarios', x.id)); } catch (z) { toast(errMsg(z), true); } };
+  draw(); return { refresh: draw };
+}
+
+/* ===================== HORAS ===================== */
+const fmtHM = min => `${Math.floor(min / 60)}h${String(Math.round(min % 60)).padStart(2, '0')}`;
+const fmtCron = s => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
+function mountHoras(main) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Controle</div><h1>Controle de <em>horas</em></h1><p>Cronômetro por processo para quem cobra por hora.</p></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn ghost" id="aj">⚙ Valor da hora</button><button class="btn ghost" id="mn">＋ Lançamento manual</button></div></div><div class="card" id="cr" style="margin-bottom:1.2rem"></div><div id="rs"></div><div class="list" id="ls"></div></div>`;
+  clearInterval(S.horTick);
+  const run = () => S.hor.find(h => !h.fim);
+  const draw = () => { const r = run(), vh = Number(S.aju?.valorHora) || 0, h0 = Date.now() - 30 * 864e5, feitos = S.hor.filter(h => h.fim).sort((a, b) => b.fim - a.fim);
+    $('#cr', main).innerHTML = r ? `<div style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap"><div style="font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--gold)" id="tmr">${fmtCron(Math.floor((Date.now() - r.inicio) / 1000))}</div><div style="flex:1;min-width:200px"><b>${esc(r.descricao || 'Sem descrição')}</b><br><small>${r.processoId ? esc(procNome(r.processoId)) : 'Sem processo'}</small></div><button class="btn danger" id="sp">■ Parar</button></div>`
+      : `<form id="tf" style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:flex-end"><div class="field" style="flex:1;min-width:200px;margin:0"><label>Processo</label><select name="r">${optProc('', 'Sem processo')}</select></div><div class="field" style="flex:2;min-width:220px;margin:0"><label>O que você vai fazer?</label><input name="d" maxlength="160" placeholder="Ex.: Elaboração da contestação"></div><button class="btn">▶ Iniciar</button></form>`;
+    const tot = {}; feitos.filter(h => h.fim >= h0).forEach(h => { const k = h.processoId || ''; tot[k] = (tot[k] || 0) + h.minutos; }); const soma = Object.values(tot).reduce((a, b) => a + b, 0);
+    $('#rs', main).innerHTML = `<div class="cards"><div class="stat"><b>${fmtHM(soma)}</b><span>Últimos 30 dias</span></div>${vh ? `<div class="stat"><b>${brl(soma / 60 * vh)}</b><span>Valor estimado (${brl(vh)}/h)</span></div>` : ''}</div>` + (Object.keys(tot).length ? `<div class="pnl" style="margin-bottom:1.2rem"><h3>Por processo (30 dias)</h3><div class="mini">${Object.entries(tot).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${k ? esc(procNome(k)) : 'Sem processo'}</span><small>${fmtHM(v)}${vh ? ' · ' + brl(v / 60 * vh) : ''}</small></div>`).join('')}</div></div>` : '');
+    $('#ls', main).innerHTML = feitos.slice(0, 40).map(h => `<div class="item"><div class="main"><h3>${esc(h.descricao || 'Sem descrição')} <span class="chip s-info">${fmtHM(h.minutos)}</span></h3><p>${fmtDia(dayKey(h.inicio))} · ${h.processoId ? esc(procNome(h.processoId)) : 'Sem processo'}</p></div><div class="acts" data-u="${h.id}"><button class="btn danger sm" data-a="del">✕</button></div></div>`).join('') || '<div class="empty"><b>Nenhum lançamento</b>Inicie o cronômetro ou faça um lançamento manual.</div>';
+    clearInterval(S.horTick); if (r) S.horTick = setInterval(() => { const t = document.getElementById('tmr'); if (!t) return clearInterval(S.horTick); t.textContent = fmtCron(Math.floor((Date.now() - r.inicio) / 1000)); }, 1000); };
+  main.addEventListener('submit', async e => { if (e.target.id !== 'tf') return; e.preventDefault(); const f = e.target; try { await addDoc(collection(db, 'horas'), { advogadoUid: S.user.uid, processoId: f.r.value, descricao: f.d.value.trim(), inicio: Date.now(), fim: null, minutos: 0, criadoAt: serverTimestamp() }); } catch (z) { toast(errMsg(z), true); } });
+  $('#aj', main).onclick = formAjustes;
+  $('#mn', main).onclick = () => openModal(`<h2>Lançamento manual</h2><form id="mf"><div class="field"><label>Processo</label><select name="r">${optProc('', 'Sem processo')}</select></div><div class="field"><label>Descrição</label><input name="d" maxlength="160"></div><div class="row2"><div class="field"><label>Data</label><input type="date" name="t" value="${dayKey()}" required></div><div class="field"><label>Duração (minutos)</label><input type="number" name="m" min="1" max="1440" required value="60"></div></div><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Salvar</button></div></form>`,
+    (m, close) => { $('[data-no]', m).onclick = close; $('#mf', m).onsubmit = async e => { e.preventDefault(); const f = e.target, ini = pd(f.t.value).getTime() + 12 * 36e5, min = Number(f.m.value);
+      try { await addDoc(collection(db, 'horas'), { advogadoUid: S.user.uid, processoId: f.r.value, descricao: f.d.value.trim(), inicio: ini, fim: ini + min * 6e4, minutos: min, criadoAt: serverTimestamp() }); close(); toast('Lançamento salvo.'); } catch (z) { toast(errMsg(z), true); } }; });
+  main.onclick = async e => { if (e.target.closest('#sp')) { const r = run(); if (!r) return; const fim = Date.now(); try { await updateDoc(doc(db, 'horas', r.id), { fim, minutos: Math.max(1, Math.round((fim - r.inicio) / 6e4)) }); toast('Tempo registrado.'); } catch (z) { toast(errMsg(z), true); } return; }
+    const b = e.target.closest('[data-a="del"]'); if (!b) return; const h = S.hor.find(x => x.id === b.closest('[data-u]').dataset.u); if (h && await confirmBox('Excluir este lançamento?', 'Excluir')) try { await deleteDoc(doc(db, 'horas', h.id)); } catch (z) { toast(errMsg(z), true); } };
+  draw(); return { refresh: () => { const ae = document.activeElement; if (ae && ae.closest && ae.closest('#tf') && ae.tagName !== 'BUTTON') return; draw(); }, destroy: () => clearInterval(S.horTick) };
+}
+
+/* ===================== RELATÓRIOS ===================== */
+function mountRelatorios(main) {
+  const draw = () => {
+    const meses = [...Array(6)].map((_, i) => { const d = new Date(); d.setMonth(d.getMonth() - (5 - i), 1); return [d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), MESES[d.getMonth()]]; });
+    const bars = (list, fmt) => { const mx = Math.max(1, ...list.map(x => x[1])); return `<div class="bars">${list.map(([n, v]) => `<div><span>${fmt(v)}</span><i style="height:${Math.max(2, v / mx * 80)}%"></i><span>${n}</span></div>`).join('')}</div>`; };
+    const hbar = list => { const mx = Math.max(1, ...list.map(x => x[1])); return list.length ? `<div class="mini">${list.map(([n, v]) => `<div style="display:block"><div style="display:flex;justify-content:space-between"><span>${esc(n)}</span><small>${v}</small></div><div style="height:6px;background:var(--border);margin-top:.3rem"><i style="display:block;height:100%;width:${v / mx * 100}%;background:var(--gold)"></i></div></div>`).join('')}</div>` : '<div class="none" style="color:var(--muted);font-size:.8rem">Sem dados.</div>'; };
+    const cnt = (arr, fn) => Object.entries(arr.reduce((o, x) => { const k = fn(x) || 'Sem área'; o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
+    const ps = S.hon.flatMap(x => x.parcelas || []), rec = meses.map(([k, n]) => [n, ps.filter(p => p.pago && (p.pagoEm || '').startsWith(k)).reduce((s, p) => s + p.valor, 0)]), prev = [0, 1, 2].map(i => { const d = new Date(); d.setMonth(d.getMonth() + i, 1); const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); return [MESES[d.getMonth()], ps.filter(p => !p.pago && (p.venc || '').startsWith(k)).reduce((s, p) => s + p.valor, 0)]; });
+    const novos = meses.map(([k, n]) => [n, S.cli.filter(c => dayKey(ms(c.criadoAt) || Date.now()).startsWith(k)).length]), horas = meses.map(([k, n]) => [n, Math.round(S.hor.filter(h => h.fim && dayKey(h.inicio).startsWith(k)).reduce((s, h) => s + h.minutos, 0) / 60)]);
+    const ativos = S.proc.filter(p => !p.arquivado && p.status !== 'encerrado');
+    $('#rp', main).innerHTML = `<div class="cards"><div class="stat"><b>${S.cli.length}</b><span>Clientes</span></div><div class="stat"><b>${ativos.length}</b><span>Processos ativos</span></div><div class="stat"><b>${S.proc.filter(p => p.status === 'encerrado').length}</b><span>Encerrados</span></div><div class="stat"><b>${S.prz.filter(p => p.status === 'cumprido').length}</b><span>Prazos cumpridos</span></div></div>
+    <div class="dgrid"><div class="pnl"><h3>Processos ativos por área</h3>${hbar(cnt(ativos, p => p.area))}</div><div class="pnl"><h3>Processos por situação</h3>${hbar(cnt(S.proc, p => (PSTATUS[p.status] || PSTATUS.andamento)[0]))}</div>
+    <div class="pnl"><h3>Receita recebida (6 meses)</h3>${bars(rec, v => v >= 1000 ? (v / 1000).toFixed(1).replace('.', ',') + 'k' : String(Math.round(v)))}</div><div class="pnl"><h3>Previsão a receber (3 meses)</h3>${bars(prev, v => v >= 1000 ? (v / 1000).toFixed(1).replace('.', ',') + 'k' : String(Math.round(v)))}</div>
+    <div class="pnl"><h3>Clientes novos (6 meses)</h3>${bars(novos, String)}</div><div class="pnl"><h3>Horas trabalhadas (6 meses)</h3>${bars(horas, v => v + 'h')}</div></div>${avaliacoesHtml()}`; };
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Gestão</div><h1><em>Relatórios</em></h1><p>Visão geral do seu escritório com os dados lançados no portal.</p></div></div><div id="rp"></div></div>`;
+  draw(); return { refresh: draw };
+}
+
+/* ===================== FICHA DO CLIENTE ===================== */
+function formFicha(c) {
+  const a = S.fic.find(x => x.id === c.id) || {};
+  const F = (n, l, v, extra = '') => `<div class="field"><label>${l}</label><input name="${n}" maxlength="160" value="${esc(v)}" ${extra}></div>`;
+  openModal(`<h2>Dados para documentos</h2><p style="font-size:.78rem;margin-bottom:1rem">Usados nos modelos (procuração, contrato). Só você vê estas informações.</p><form id="ff">
+    <div class="row2">${F('cpf', 'CPF / CNPJ', a.cpf)}${F('rg', 'RG', a.rg)}</div><div class="row3">${F('nac', 'Nacionalidade', a.nacionalidade || 'brasileiro(a)')}${F('ec', 'Estado civil', a.estadoCivil)}${F('pr', 'Profissão', a.profissao)}</div>${F('en', 'Endereço completo', a.endereco)}
+    <p class="msg-err" id="fe"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Salvar</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#ff', m).onsubmit = async e => { e.preventDefault(); const f = e.target;
+    try { await setDoc(doc(db, 'fichas', c.id), { advogadoUid: S.user.uid, clienteUid: c.id, cpf: f.cpf.value.trim(), rg: f.rg.value.trim(), nacionalidade: f.nac.value.trim(), estadoCivil: f.ec.value.trim(), profissao: f.pr.value.trim(), endereco: f.en.value.trim(), atualizadoAt: serverTimestamp() }); close(); toast('Dados salvos.'); } catch (x) { $('#fe', m).textContent = errMsg(x); } }; });
+}
+function mountFicha(main, cid) {
+  const draw = () => { const c = S.cli.find(x => x.id === cid);
+    if (!c) { main.innerHTML = '<div class="wrap pad"><div class="empty"><b>Cliente não encontrado</b><a class="btn sm" href="#/painel/clientes">← Clientes</a></div></div>'; return; }
+    const fi = S.fic.find(x => x.id === cid) || {}, ps = S.proc.filter(p => p.clienteUid === cid), pids = new Set(ps.map(p => p.id)), h = dayKey();
+    const evs = S.ev.filter(e => e.clienteUid === cid && e.data >= h).sort(cmpEv), prz = S.prz.filter(p => p.status !== 'cumprido' && (p.clienteUid === cid || pids.has(p.processoId))).sort((a, b) => a.venc.localeCompare(b.venc));
+    const hon = S.hon.filter(x => x.clienteUid === cid), parc = hon.flatMap(x => x.parcelas || []), aberto = parc.filter(p => !p.pago).reduce((s, p) => s + p.valor, 0), atraso = parc.filter(p => parcStatus(p) === 'atraso').reduce((s, p) => s + p.valor, 0), pago = parc.filter(p => p.pago).reduce((s, p) => s + p.valor, 0);
+    const dcs = S.dc.filter(d => d.clienteUid === cid || pids.has(d.processoId)), nts = S.nts.filter(n => n.clienteUid === cid).sort((a, b) => (ms(b.criadoAt) || Date.now()) - (ms(a.criadoAt) || Date.now()));
+    main.innerHTML = `<div class="wrap pad"><a class="backl" href="#/painel/clientes">← Clientes</a><div class="page-h"><div><div class="eyebrow">Ficha do cliente</div><h1>${esc(c.nome)}</h1><p>${esc(c.email)}${c.telefone ? ' · ' + esc(c.telefone) : ''}</p></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn" href="#/painel/conversas/${c.id}">💬 Conversar</a><button class="btn ghost" id="fd">Dados p/ documentos</button><a class="btn ghost" href="#/painel/modelos/${c.id}">Gerar documento</a></div></div>
+    <div class="cards"><div class="stat"><b>${ps.filter(p => !p.arquivado).length}</b><span>Processos</span></div><div class="stat"><b class="${prz.length ? 's-warn' : ''}">${prz.length}</b><span>Prazos abertos</span></div><div class="stat"><b class="${atraso ? 's-bad' : ''}">${brl(aberto)}</b><span>A receber${atraso ? ' · ' + brl(atraso) + ' em atraso' : ''}</span></div><div class="stat"><b class="s-ok">${brl(pago)}</b><span>Já recebido</span></div></div>
+    <div class="dgrid"><div class="pnl"><h3>Dados pessoais</h3><div class="mini">${[['CPF/CNPJ', fi.cpf], ['RG', fi.rg], ['Nacionalidade', fi.nacionalidade], ['Estado civil', fi.estadoCivil], ['Profissão', fi.profissao], ['Endereço', fi.endereco]].map(([k, v]) => `<div><span>${k}</span><small>${v ? esc(v) : '—'}</small></div>`).join('')}</div></div>
+    <div class="pnl"><h3>Processos</h3><div class="mini">${ps.map(p => `<a href="#/painel/processo/${p.id}"><span>${esc(p.titulo)}${p.numero ? ' · ' + esc(p.numero) : ''}</span><small class="${(PSTATUS[p.status] || PSTATUS.andamento)[1]}">${(PSTATUS[p.status] || PSTATUS.andamento)[0]}</small></a>`).join('') || '<div class="none">Nenhum processo.</div>'}</div></div>
+    <div class="pnl"><h3>Prazos em aberto</h3><div class="mini">${prz.map(p => `<a href="#/painel/prazos"><span>${esc(p.titulo)}</span><small class="${nivelPrazo(p.venc).cls}">${fmtDia(p.venc)} · ${nivelPrazo(p.venc).t}</small></a>`).join('') || '<div class="none">Nenhum prazo.</div>'}</div></div>
+    <div class="pnl"><h3>Próximos compromissos</h3><div class="mini">${evs.slice(0, 5).map(e => `<a href="#/painel/agenda"><span>${ETIPOS[e.tipo]?.[0] || '📌'} ${esc(e.titulo)}</span><small>${fmtDia(e.data)}</small></a>`).join('') || '<div class="none">Nenhum compromisso.</div>'}</div></div>
+    <div class="pnl"><h3>Honorários <a href="#/painel/financeiro" style="float:right;font-size:.65rem">abrir</a></h3><div class="mini">${hon.map(x => `<a href="#/painel/financeiro"><span>${esc(x.descricao)}</span><small>${brl((x.parcelas || []).filter(p => !p.pago).reduce((s, p) => s + p.valor, 0))} em aberto</small></a>`).join('') || '<div class="none">Nenhum contrato.</div>'}</div></div>
+    <div class="pnl"><h3>Documentos</h3><div class="mini">${dcs.slice(0, 6).map(d => `<a href="#/painel/processos"><span>${esc(d.titulo || d.nome || 'Documento')}</span><small>${esc(d.status || '')}</small></a>`).join('') || '<div class="none">Nenhum documento.</div>'}</div></div></div>
+    <div class="sec-t">Histórico de contatos e anotações privadas</div><form id="nf" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem"><select name="k" style="flex:0 0 150px"><option value="contato">📞 Contato</option><option value="nota">📝 Anotação</option></select><input name="t" required maxlength="1500" placeholder="Ex.: Ligou pedindo informação sobre o processo…" style="flex:1;min-width:220px"><button class="btn">Adicionar</button></form>
+    <div class="list">${nts.map(n => `<div class="item"><div class="main"><h3 style="font-size:1rem">${n.tipo === 'contato' ? '📞' : '📝'} ${fmtDT(ms(n.criadoAt) || Date.now())}</h3><p style="white-space:pre-wrap">${esc(n.texto)}</p></div><div class="acts" data-u="${n.id}"><button class="btn danger sm" data-a="del">✕</button></div></div>`).join('') || '<div class="empty"><b>Sem anotações</b>Registre aqui contatos e observações. O cliente não vê.</div>'}</div></div>`;
+    $('#fd', main).onclick = () => formFicha(c);
+    $('#nf', main).onsubmit = async e => { e.preventDefault(); const f = e.target; try { await addDoc(collection(db, 'notas'), { advogadoUid: S.user.uid, clienteUid: cid, tipo: f.k.value, texto: f.t.value.trim(), criadoAt: serverTimestamp() }); f.t.value = ''; } catch (x) { toast(errMsg(x), true); } };
+    main.onclick = async e => { const b = e.target.closest('[data-a="del"]'); if (!b) return; if (await confirmBox('Excluir esta anotação?', 'Excluir')) try { await deleteDoc(doc(db, 'notas', b.closest('[data-u]').dataset.u)); } catch (x) { toast(errMsg(x), true); } };
+  };
+  draw(); return { refresh: () => { const ae = document.activeElement; if (ae && ae.closest && ae.closest('#nf') && ae.tagName === 'INPUT') return; draw(); } };
+}
+
+/* ===================== MODELOS DE DOCUMENTOS ===================== */
+const MOD_PADRAO = [
+  { id: 'd_proc', titulo: 'Procuração ad judicia et extra', corpo: `PROCURAÇÃO AD JUDICIA ET EXTRA
+
+OUTORGANTE: {{cliente_nome}}, {{cliente_nacionalidade}}, {{cliente_estado_civil}}, {{cliente_profissao}}, inscrito(a) no CPF/CNPJ sob o nº {{cliente_cpf}}, portador(a) do RG nº {{cliente_rg}}, residente e domiciliado(a) em {{cliente_endereco}}, e-mail {{cliente_email}}.
+
+OUTORGADO(A): {{advogado_nome}}, advogado(a), inscrito(a) na {{advogado_oab}}, com escritório profissional em {{advogado_endereco}}, e-mail {{advogado_email}}.
+
+PODERES: Pelo presente instrumento particular, o(a) OUTORGANTE nomeia e constitui o(a) OUTORGADO(A) seu(sua) procurador(a), conferindo-lhe os poderes da cláusula ad judicia et extra, para o foro em geral, podendo propor ações, apresentar defesas, recorrer, acompanhar processos em quaisquer juízos, instâncias ou tribunais, bem como os poderes especiais para receber citação, confessar, reconhecer a procedência do pedido, transigir, desistir, renunciar ao direito sobre que se funda a ação, receber, dar quitação, firmar compromissos e declaração de hipossuficiência econômica, podendo substabelecer com ou sem reserva de poderes, a fim de representá-lo(a) em: {{processo_titulo}} {{processo_numero}}.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{cliente_nome}}` },
+  { id: 'd_hon', titulo: 'Contrato de honorários advocatícios', corpo: `CONTRATO DE PRESTAÇÃO DE SERVIÇOS ADVOCATÍCIOS E HONORÁRIOS
+
+CONTRATANTE: {{cliente_nome}}, {{cliente_nacionalidade}}, {{cliente_estado_civil}}, {{cliente_profissao}}, CPF/CNPJ nº {{cliente_cpf}}, RG nº {{cliente_rg}}, residente em {{cliente_endereco}}.
+
+CONTRATADO(A): {{advogado_nome}}, advogado(a), {{advogado_oab}}, com escritório em {{advogado_endereco}}.
+
+CLÁUSULA 1ª – DO OBJETO. O(A) CONTRATADO(A) prestará serviços advocatícios ao CONTRATANTE na seguinte demanda: {{processo_titulo}} {{processo_numero}}.
+
+CLÁUSULA 2ª – DOS HONORÁRIOS. Pelos serviços, o CONTRATANTE pagará ao CONTRATADO(A) honorários no valor de {{valor_honorarios}}, na seguinte forma: {{forma_pagamento}}. Os honorários de sucumbência pertencem ao advogado, nos termos do art. 23 da Lei nº 8.906/94.
+
+CLÁUSULA 3ª – DAS DESPESAS. Custas, emolumentos, perícias, diligências e demais despesas do processo correm por conta do CONTRATANTE, que será previamente informado.
+
+CLÁUSULA 4ª – DAS OBRIGAÇÕES. O CONTRATANTE compromete-se a fornecer informações e documentos verdadeiros e a manter seus dados de contato atualizados. O(A) CONTRATADO(A) compromete-se a atuar com zelo e a manter o CONTRATANTE informado sobre o andamento do caso, sem garantia de resultado, por se tratar de obrigação de meio.
+
+CLÁUSULA 5ª – DA RESCISÃO. O contrato poderá ser rescindido por qualquer das partes mediante comunicação escrita, devendo ser pagos os honorários proporcionais ao trabalho já realizado.
+
+CLÁUSULA 6ª – DO FORO. Fica eleito o foro da comarca de {{foro_cidade}} para dirimir eventuais controvérsias.
+
+{{data_extenso}}.
+
+
+______________________________________          ______________________________________
+{{cliente_nome}}                                {{advogado_nome}}` },
+  { id: 'd_notif', titulo: 'Notificação extrajudicial', corpo: `NOTIFICAÇÃO EXTRAJUDICIAL
+
+NOTIFICANTE: {{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}}, residente em {{cliente_endereco}}.
+NOTIFICADO(A): {{notificado_nome}}, {{notificado_endereco}}.
+
+Prezado(a) Senhor(a),
+
+Por intermédio de seu(sua) advogado(a) abaixo assinado(a), {{advogado_nome}}, {{advogado_oab}}, o NOTIFICANTE vem, respeitosamente, NOTIFICAR V.Sa. do que segue:
+
+{{fatos}}
+
+Diante do exposto, fica V.Sa. NOTIFICADO(A) para que, no prazo de {{prazo_dias}} dias, a contar do recebimento desta, {{providencia}}, sob pena de serem adotadas as medidas judiciais cabíveis, com a cobrança dos encargos legais e dos honorários advocatícios.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{advogado_nome}} – {{advogado_oab}}` },
+  { id: 'd_decl', titulo: 'Declaração de hipossuficiência', corpo: `DECLARAÇÃO DE HIPOSSUFICIÊNCIA ECONÔMICA
+
+Eu, {{cliente_nome}}, {{cliente_nacionalidade}}, {{cliente_estado_civil}}, {{cliente_profissao}}, CPF nº {{cliente_cpf}}, RG nº {{cliente_rg}}, residente em {{cliente_endereco}}, DECLARO, para os fins de direito e sob as penas da lei, que não possuo condições de arcar com as custas processuais e honorários advocatícios sem prejuízo do meu sustento e de minha família, requerendo os benefícios da gratuidade da justiça, nos termos do art. 98 e seguintes do Código de Processo Civil.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{cliente_nome}}` }
+];
+function dadosModelo(cid, pid) {
+  const c = S.cli.find(x => x.id === cid) || {}, fi = S.fic.find(x => x.id === cid) || {}, p = S.proc.find(x => x.id === pid) || {}, a = S.assoc || {}, ct = S.site?.contato || {};
+  return { cliente_nome: c.nome, cliente_email: c.email, cliente_telefone: c.telefone, cliente_cpf: fi.cpf, cliente_rg: fi.rg, cliente_nacionalidade: fi.nacionalidade, cliente_estado_civil: fi.estadoCivil, cliente_profissao: fi.profissao, cliente_endereco: fi.endereco,
+    processo_titulo: p.titulo, processo_numero: p.numero ? 'nº ' + p.numero : '', processo_orgao: p.orgao, processo_area: p.area, advogado_nome: a.nome, advogado_oab: a.oab ? `OAB/${a.seccional || ''} nº ${a.oab}`.replace('/ ', '/') : '', advogado_email: S.user?.email, advogado_endereco: ct.endereco, data_extenso: dataExtenso(), data: fmtDia(dayKey()) };
+}
+const imprimeDoc = (titulo, texto) => { const w = window.open('', '_blank'); if (!w) return toast('Permita pop-ups para imprimir.', true); w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>body{font:12pt/1.7 "Times New Roman",serif;margin:2.5cm;white-space:pre-wrap;color:#000}@page{size:A4;margin:0}</style></head><body>${esc(texto)}</body></html>`); w.document.close(); w.focus(); setTimeout(() => w.print(), 300); };
+const baixaDoc = (titulo, texto) => { const blob = new Blob([`<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(titulo)}</title></head><body style="font-family:'Times New Roman';font-size:12pt;line-height:1.6">${esc(texto).replace(/\n/g, '<br>')}</body></html>`], { type: 'application/msword' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = titulo.replace(/[^\w\-]+/g, '_') + '.doc'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+function usaModelo(mod, cid0) {
+  openModal(`<h2>${esc(mod.titulo)}</h2><div id="mb"></div>`, (m, close) => {
+    const etapa1 = () => { const cid = cid0 || ''; $('#mb', m).innerHTML = `<div class="row2"><div class="field"><label>Cliente</label><select id="mc">${optCli(cid, 'Selecione…')}</select></div><div class="field"><label>Processo</label><select id="mp"></select></div></div><div id="mx"></div><div class="acts"><button class="btn ghost sm" data-no>Cancelar</button><button class="btn sm" id="mg">Gerar documento</button></div>`;
+      const mc = $('#mc', m), mp = $('#mp', m), mx = $('#mx', m), keys = () => [...new Set([...mod.corpo.matchAll(/\{\{(\w+)\}\}/g)].map(x => x[1]))];
+      const refresh = () => { mp.innerHTML = `<option value="">Sem processo</option>` + S.proc.filter(p => !mc.value || p.clienteUid === mc.value).map(p => `<option value="${p.id}">${esc(procNome(p.id))}</option>`).join(''); const d = dadosModelo(mc.value, ''); const extra = keys().filter(k => !(k in d) && !['valor_honorarios', 'forma_pagamento', 'foro_cidade'].includes(k) || ['valor_honorarios', 'forma_pagamento', 'foro_cidade'].includes(k));
+        mx.innerHTML = extra.length ? `<div class="sec-t" style="margin:.4rem 0">Campos do documento</div>` + extra.map(k => `<div class="field"><label>${esc(k.replace(/_/g, ' '))}</label><input data-k="${k}" maxlength="400"></div>`).join('') : ''; };
+      mc.onchange = refresh; refresh(); $('[data-no]', m).onclick = close;
+      $('#mg', m).onclick = () => { const d = { ...dadosModelo(mc.value, mp.value) }; mx.querySelectorAll('[data-k]').forEach(i => { if (i.value.trim()) d[i.dataset.k] = i.value.trim(); });
+        const texto = mod.corpo.replace(/\{\{(\w+)\}\}/g, (_, k) => d[k] || '[__________]');
+        $('#mb', m).innerHTML = `<p style="font-size:.76rem;margin-bottom:.6rem">Revise e edite o texto antes de usar. Os trechos <b>[__________]</b> precisam ser preenchidos. Modelo genérico: confira se atende ao seu caso.</p><textarea id="mt" style="min-height:380px;width:100%;font-family:Georgia,serif;font-size:.85rem;line-height:1.6">${esc(texto)}</textarea><div class="acts"><button class="btn ghost sm" id="mv">← Voltar</button><button class="btn ghost sm" id="mas">✍️ Enviar p/ assinatura</button><button class="btn ghost sm" id="mw">Baixar Word</button><button class="btn ghost sm" id="mcp">Copiar</button><button class="btn sm" id="mpr">Imprimir / PDF</button></div>`;
+        $('#mv', m).onclick = etapa1; $('#mas', m).onclick = () => enviaParaAssinatura(mod, mc.value, mp.value, $('#mt', m).value, close); $('#mw', m).onclick = () => baixaDoc(mod.titulo, $('#mt', m).value); $('#mpr', m).onclick = () => imprimeDoc(mod.titulo, $('#mt', m).value);
+        $('#mcp', m).onclick = async () => { try { await navigator.clipboard.writeText($('#mt', m).value); toast('Texto copiado.'); } catch { $('#mt', m).select(); } }; };
+    };
+    etapa1();
+  });
+}
+function formModelo(mod) {
+  const n = !mod;
+  openModal(`<h2>${n ? 'Novo modelo' : 'Editar modelo'}</h2><form id="mf"><div class="field"><label>Título</label><input name="t" required maxlength="120" value="${esc(mod?.titulo)}"></div><div class="field"><label>Texto</label><textarea name="c" required maxlength="20000" style="min-height:300px;font-family:Georgia,serif">${esc(mod?.corpo)}</textarea></div>
+    <p class="hint" style="font-size:.7rem;line-height:1.7">Campos automáticos: ${['cliente_nome', 'cliente_cpf', 'cliente_rg', 'cliente_estado_civil', 'cliente_profissao', 'cliente_nacionalidade', 'cliente_endereco', 'cliente_email', 'cliente_telefone', 'processo_titulo', 'processo_numero', 'processo_orgao', 'processo_area', 'advogado_nome', 'advogado_oab', 'advogado_email', 'advogado_endereco', 'data_extenso', 'data'].map(k => `<code>{{${k}}}</code>`).join(' ')}. Qualquer outro <code>{{campo}}</code> vira uma pergunta na hora de gerar.</p>
+    <p class="msg-err" id="me"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Salvar</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#mf', m).onsubmit = async e => { e.preventDefault(); const f = e.target;
+    try { const d = { titulo: f.t.value.trim(), corpo: f.c.value, atualizadoAt: serverTimestamp() }; if (n) await addDoc(collection(db, 'modelos'), { ...d, advogadoUid: S.user.uid, criadoAt: serverTimestamp() }); else await updateDoc(doc(db, 'modelos', mod.id), d); close(); toast('Modelo salvo.'); } catch (x) { $('#me', m).textContent = errMsg(x); } }; });
+}
+function mountModelos(main, cid0) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Documentos</div><h1>Modelos de <em>documentos</em></h1><p>Escolha o modelo, o cliente e o processo: os dados entram sozinhos. Depois é só revisar, imprimir ou baixar.</p></div><button class="btn" id="nv">＋ Novo modelo</button></div><div class="sec-t">Modelos prontos</div><div class="list" id="lp"></div><div class="sec-t" style="margin-top:2rem">Meus modelos</div><div class="list" id="ls"></div></div>`;
+  const draw = () => {
+    $('#lp', main).innerHTML = MOD_PADRAO.map(x => `<div class="item"><div class="main"><h3>${esc(x.titulo)}</h3></div><div class="acts" data-u="${x.id}"><button class="btn sm" data-a="us">Usar</button></div></div>`).join('');
+    $('#ls', main).innerHTML = S.mod.map(x => `<div class="item"><div class="main"><h3>${esc(x.titulo)}</h3></div><div class="acts" data-u="${x.id}"><button class="btn sm" data-a="us">Usar</button><button class="btn ghost sm" data-a="ed">Editar</button><button class="btn danger sm" data-a="del">✕</button></div></div>`).join('') || '<div class="empty"><b>Nenhum modelo seu ainda</b>Crie seus próprios modelos com campos automáticos.</div>'; };
+  $('#nv', main).onclick = () => formModelo(null);
+  main.onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; const id = b.closest('[data-u]').dataset.u, mod = MOD_PADRAO.find(x => x.id === id) || S.mod.find(x => x.id === id); if (!mod) return;
+    try { if (b.dataset.a === 'us') usaModelo(mod, cid0); else if (b.dataset.a === 'ed') formModelo(mod); else if (b.dataset.a === 'del' && await confirmBox(`Excluir o modelo “${esc(mod.titulo)}”?`, 'Excluir')) await deleteDoc(doc(db, 'modelos', id)); } catch (x) { toast(errMsg(x), true); } };
+  draw(); if (cid0) setTimeout(() => toast('Escolha um modelo para gerar o documento deste cliente.'), 300); return { refresh: draw };
+}
+
+/* ===================== VISÃO DO DIA (início do painel) ===================== */
+function hojeAdv() {
+  if (S.assoc?.status !== 'ativo') return '';
+  const h = dayKey(), pz = S.prz.filter(p => p.status !== 'cumprido').sort((a, b) => a.venc.localeCompare(b.venc)), urg = pz.filter(p => diasAte(p.venc) <= 3), sem = S.ev.filter(e => e.data >= h && e.data <= addDias(7)).sort(cmpEv);
+  const ps = S.hon.flatMap(x => (x.parcelas || []).map(p => ({ ...p, x }))).filter(p => !p.pago && diasAte(p.venc) <= 7).sort((a, b) => a.venc.localeCompare(b.venc)), tk = S.tar.filter(t => t.status !== 'feita' && t.prazo && t.prazo <= h), cv = S.chats.filter(advUnread);
+  return `<div class="sec-t">Hoje · ${esc(new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))}</div><div class="cards"><a class="stat" href="#/painel/prazos"><b class="${urg.length ? 's-bad' : ''}">${urg.length}</b><span>Prazos até 3 dias / vencidos</span></a><a class="stat" href="#/painel/agenda"><b>${sem.length}</b><span>Compromissos na semana</span></a><a class="stat" href="#/painel/conversas"><b class="${cv.length ? 's-warn' : ''}">${cv.length}</b><span>Mensagens sem resposta</span></a><a class="stat" href="#/painel/financeiro"><b class="${ps.some(p => parcStatus(p) === 'atraso') ? 's-bad' : ''}">${ps.length}</b><span>Parcelas vencidas / da semana</span></a><a class="stat" href="#/painel/tarefas"><b>${tk.length}</b><span>Tarefas para hoje</span></a></div>
+  <div class="dgrid"><div class="pnl"><h3>Prazos mais próximos <a href="#/painel/prazos" style="float:right;font-size:.65rem">ver todos</a></h3><div class="mini">${pz.slice(0, 5).map(p => { const n = nivelPrazo(p.venc); return `<a href="#/painel/prazos"><span>⏰ ${esc(p.titulo)}</span><small class="${n.cls}">${fmtDia(p.venc)} · ${n.t}</small></a>`; }).join('') || '<div class="none">Nenhum prazo em aberto.</div>'}</div></div>
+  <div class="pnl"><h3>Cobranças</h3><div class="mini">${ps.slice(0, 5).map(p => `<a href="#/painel/financeiro"><span>💰 ${esc(p.x.clienteNome)}</span><small class="${parcStatus(p) === 'atraso' ? 's-bad' : ''}">${brl(p.valor)} · ${fmtDia(p.venc)}</small></a>`).join('') || '<div class="none">Nada vencendo.</div>'}</div></div></div>`;
+}
+
+
+/* ===================== ASSINATURA ELETRÔNICA (simples) ===================== */
+const ASST = { pendente: ['Aguardando assinatura', 's-warn'], assinado: ['Assinado', 's-ok'], recusado: ['Recusado', 's-bad'], cancelado: ['Cancelado', 's-mute'] };
+function sha256js(msg) {
+  const K = [], H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]; let pr = 2;
+  for (let i = 0; i < 64; pr++) { let ok = true; for (let d = 2; d * d <= pr; d++) if (pr % d === 0) { ok = false; break; } if (ok) K[i++] = (Math.cbrt(pr) % 1 * 4294967296) | 0; }
+  const b = [...new TextEncoder().encode(msg)], L = b.length * 8; b.push(0x80); while (b.length % 64 !== 56) b.push(0); for (let i = 7; i >= 0; i--) b.push(i > 3 ? 0 : (L >>> (i * 8)) & 255);
+  const rr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < b.length; o += 64) { const w = []; for (let i = 0; i < 16; i++) w[i] = (b[o + 4 * i] << 24) | (b[o + 4 * i + 1] << 16) | (b[o + 4 * i + 2] << 8) | b[o + 4 * i + 3];
+    for (let i = 16; i < 64; i++) { const s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3), s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10); w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0; }
+    let [a, bb, c, d, e, f, g, h] = H; for (let i = 0; i < 64; i++) { const t1 = (h + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0, t2 = ((rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0; h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0; }
+    [a, bb, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; }); }
+  return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+}
+const sha256 = async t => { try { if (globalThis.crypto?.subtle) return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join(''); } catch { /* usa o cálculo local */ } return sha256js(t); };
+const dispositivo = () => { const u = navigator.userAgent; const so = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : 'Desconhecido'; const nav = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : 'Navegador'; return `${nav} em ${so}`; };
+function padAssin(canvas) {
+  const ctx = canvas.getContext('2d'); let on = false, any = false; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+  const pos = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height]; };
+  canvas.addEventListener('pointerdown', e => { e.preventDefault(); on = true; canvas.setPointerCapture?.(e.pointerId); const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + .1, y + .1); ctx.stroke(); any = true; });
+  canvas.addEventListener('pointermove', e => { if (!on) return; e.preventDefault(); const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => canvas.addEventListener(t, () => { on = false; }));
+  return { vazio: () => !any, limpa: () => { ctx.clearRect(0, 0, canvas.width, canvas.height); any = false; }, png: () => canvas.toDataURL('image/png') };
+}
+const evidencia = a => a.status === 'assinado' ? `<div class="evid"><b>✔ Assinado eletronicamente</b><br>Por: <b>${esc(a.assinaturaNome)}</b><br>Em: ${fmtDT(a.assinadoAt) || 'agora'}<br>Dispositivo: ${esc(a.ua || '—')}<br>Impressão digital (SHA-256) do texto:<br><code>${esc(a.hash || '')}</code>${a.hash && a.hashDoc && a.hash === a.hashDoc ? '<br><span class="s-ok">Texto idêntico ao enviado pelo advogado.</span>' : ''}${a.desenho ? `<br><img alt="Assinatura" src="${esc(a.desenho)}" style="background:#fff;max-width:100%;margin-top:.5rem;border:1px solid var(--border)">` : ''}</div>` : a.status === 'recusado' ? `<div class="evid"><b class="s-bad">Recusado pelo cliente</b>${a.motivo ? '<br>Motivo: ' + esc(a.motivo) : ''}</div>` : '';
+function imprimeAssinado(a) {
+  const w = window.open('', '_blank'); if (!w) return toast('Permita pop-ups para imprimir.', true);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(a.titulo)}</title><style>body{font:12pt/1.7 "Times New Roman",serif;margin:2.5cm;color:#000}pre{white-space:pre-wrap;font:inherit}.ev{margin-top:2cm;border-top:1px solid #000;padding-top:.6cm;font:10pt/1.5 Arial,sans-serif}code{word-break:break-all}img{max-width:7cm;display:block;margin:.4cm 0}</style></head><body><pre>${esc(a.texto)}</pre>${a.status === 'assinado' ? `<div class="ev"><b>REGISTRO DE ASSINATURA ELETRÔNICA</b><br>Documento: ${esc(a.titulo)}<br>Assinado por: ${esc(a.assinaturaNome)}<br>Data e hora: ${fmtDT(a.assinadoAt)}<br>Dispositivo: ${esc(a.ua || '')}<br>SHA-256 do texto: <code>${esc(a.hash || '')}</code>${a.desenho ? `<br><img alt="Assinatura" src="${esc(a.desenho)}">` : ''}<br><small>Assinatura eletrônica simples (Lei nº 14.063/2020), realizada no PAB – Portal dos Advogados do Brasil.</small></div>` : ''}</body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+}
+function verAssin(a) {
+  openModal(`<h2>${esc(a.titulo)} <span class="chip ${ASST[a.status][1]}">${ASST[a.status][0]}</span></h2><p style="font-size:.76rem;color:var(--muted);margin:.3rem 0 .8rem">${esc(a.clienteNome || '')} · enviado em ${fmtDT(a.criadoAt)}</p><div class="doc-box">${esc(a.texto)}</div>${evidencia(a)}<div class="acts"><button class="btn ghost sm" data-no>Fechar</button>${a.status === 'assinado' ? '<button class="btn sm" id="ip">Imprimir / PDF</button>' : ''}</div>`,
+    (m, close) => { $('[data-no]', m).onclick = close; const i = $('#ip', m); if (i) i.onclick = () => imprimeAssinado(a); });
+}
+function enviaParaAssinatura(mod, cid, pid, texto, close) {
+  const cl = S.cli.find(c => c.id === cid); if (!cl) return toast('Selecione o cliente para enviar.', true);
+  const go = async () => { try { await addDoc(collection(db, 'assinaturas'), { advogadoUid: S.user.uid, clienteUid: cid, clienteNome: cl.nome, processoId: pid || '', titulo: mod.titulo, texto, hashDoc: await sha256(texto), status: 'pendente', criadoAt: serverTimestamp() }); close(); toast('Enviado para assinatura. O cliente vê na área dele.'); location.hash = '#/painel/assinaturas'; } catch (x) { toast(errMsg(x), true); } };
+  if (texto.includes('[__________]')) confirmBox('O texto ainda tem campos em branco <b>[__________]</b>. Enviar mesmo assim?', 'Enviar').then(ok => { if (ok) go(); }); else go();
+}
+function mountAssinaturas(main) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Documentos</div><h1>Assinatura <em>eletrônica</em></h1><p>Envie procuração, contrato ou declaração para o cliente assinar pelo celular, sem imprimir. Fica registrado quem assinou, quando e com qual texto.</p></div><button class="btn" id="nv">＋ Nova solicitação</button></div><div id="rs"></div><div class="list" id="ls"></div></div>`;
+  const draw = () => { const l = [...S.asn].sort((a, b) => (a.status === 'pendente' ? 0 : 1) - (b.status === 'pendente' ? 0 : 1) || (ms(b.criadoAt) || Date.now()) - (ms(a.criadoAt) || Date.now())), c = k => S.asn.filter(a => a.status === k).length;
+    $('#rs', main).innerHTML = `<div class="cards"><div class="stat"><b class="${c('pendente') ? 's-warn' : ''}">${c('pendente')}</b><span>Aguardando</span></div><div class="stat"><b class="s-ok">${c('assinado')}</b><span>Assinados</span></div><div class="stat"><b class="${c('recusado') ? 's-bad' : ''}">${c('recusado')}</b><span>Recusados</span></div></div>`;
+    $('#ls', main).innerHTML = l.length ? l.map(a => `<div class="item"><div class="main"><h3>${esc(a.titulo)} <span class="chip ${ASST[a.status][1]}">${ASST[a.status][0]}</span></h3><p>${esc(a.clienteNome || '')}${a.processoId ? ' · ' + esc(procNome(a.processoId)) : ''} · enviado em ${fmtDT(a.criadoAt)}${a.status === 'assinado' ? ' · assinado em ' + fmtDT(a.assinadoAt) : ''}</p></div>
+      <div class="acts" data-u="${a.id}"><button class="btn ghost sm" data-a="ver">Ver</button>${a.status === 'pendente' ? '<button class="btn ghost sm" data-a="wa">Avisar no WhatsApp</button><button class="btn ghost sm" data-a="can">Cancelar</button>' : ''}${a.status === 'assinado' ? '<button class="btn ghost sm" data-a="imp">Imprimir / PDF</button>' : '<button class="btn danger sm" data-a="del">✕</button>'}</div></div>`).join('')
+      : '<div class="empty"><b>Nenhuma solicitação ainda</b>Clique em “Nova solicitação”, escolha um modelo e o cliente.</div>'; };
+  $('#nv', main).onclick = () => openModal(`<h2>Nova solicitação</h2><p style="font-size:.8rem;margin-bottom:1rem">Escolha o modelo de documento. Na próxima tela você seleciona o cliente, revisa o texto e envia.</p><div class="field"><label>Modelo</label><select id="sm">${[...MOD_PADRAO, ...S.mod].map(x => `<option value="${x.id}">${esc(x.titulo)}</option>`).join('')}</select></div><div class="acts"><button class="btn ghost sm" data-no>Cancelar</button><button class="btn sm" id="sg">Continuar</button></div>`,
+    (m, close) => { $('[data-no]', m).onclick = close; $('#sg', m).onclick = () => { const mod = [...MOD_PADRAO, ...S.mod].find(x => x.id === $('#sm', m).value); close(); usaModelo(mod, ''); }; });
+  main.onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = S.asn.find(x => x.id === b.closest('[data-u]').dataset.u); if (!a) return;
+    try { if (b.dataset.a === 'ver') verAssin(a); else if (b.dataset.a === 'imp') imprimeAssinado(a);
+      else if (b.dataset.a === 'wa') { const cl = S.cli.find(c => c.id === a.clienteUid), tel = String(cl?.telefone || '').replace(/\D/g, ''); const link = location.origin + location.pathname + '#/cliente/assinaturas'; const msg = `Olá, ${(a.clienteNome || '').split(' ')[0]}! Há um documento aguardando a sua assinatura: "${a.titulo}". Acesse o portal: ${link}`; if (tel.length >= 10) window.open('https://wa.me/' + (tel.startsWith('55') ? tel : '55' + tel) + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); else { try { await navigator.clipboard.writeText(msg); toast('Mensagem copiada (cliente sem telefone).'); } catch { toast('Cliente sem telefone cadastrado.', true); } } }
+      else if (b.dataset.a === 'can' && await confirmBox(`Cancelar a solicitação “${esc(a.titulo)}”?`, 'Cancelar solicitação')) await updateDoc(doc(db, 'assinaturas', a.id), { status: 'cancelado' });
+      else if (b.dataset.a === 'del' && await confirmBox('Excluir esta solicitação?', 'Excluir')) await deleteDoc(doc(db, 'assinaturas', a.id)); } catch (x) { toast(errMsg(x), true); } };
+  draw(); return { refresh: draw };
+}
+
+/* --- lado do cliente --- */
+function formAssinar(a) {
+  openModal(`<h2>${esc(a.titulo)}</h2><p style="font-size:.76rem;color:var(--muted);margin:.3rem 0 .8rem">Leia o documento até o fim antes de assinar.</p><div class="doc-box">${esc(a.texto)}</div>
+    <div class="field" style="margin-top:1rem"><label>Desenhe sua assinatura (opcional)</label><canvas id="sg" width="520" height="150" class="sigpad"></canvas><button type="button" class="btn ghost sm" id="sl" style="margin-top:.4rem">Limpar</button></div>
+    <div class="field"><label>Digite seu nome completo</label><input id="sn" maxlength="150" autocomplete="name" value=""></div>
+    <label class="check"><input type="checkbox" id="sc"><span>Li e concordo com o conteúdo acima e declaro que esta assinatura eletrônica é minha.</span></label>
+    <p class="msg-err" id="se"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Fechar</button><button type="button" class="btn danger sm" id="sr">Recusar</button><button type="button" class="btn sm" id="sa">Assinar</button></div>`,
+  (m, close) => { const pad = padAssin($('#sg', m)); $('[data-no]', m).onclick = close; $('#sl', m).onclick = pad.limpa;
+    $('#sa', m).onclick = async () => { const nome = $('#sn', m).value.trim().replace(/\s+/g, ' '), err = $('#se', m);
+      if (nome.split(' ').length < 2) return err.textContent = 'Digite seu nome completo.'; if (!$('#sc', m).checked) return err.textContent = 'Marque a declaração de concordância.';
+      const btn = $('#sa', m); btn.disabled = true;
+      try { const hash = await sha256(a.texto); let desenho = pad.vazio() ? '' : pad.png(); if (desenho.length > 55000) desenho = '';
+        await updateDoc(doc(db, 'assinaturas', a.id), { status: 'assinado', assinadoAt: serverTimestamp(), assinaturaNome: nome, hash, ua: dispositivo(), desenho }); close(); toast('Documento assinado. Obrigado!'); }
+      catch (x) { err.textContent = errMsg(x); btn.disabled = false; } };
+    $('#sr', m).onclick = async () => { const mot = await askText('Recusar documento', 'Informe o motivo (opcional).', 'Recusar'); if (mot === null) return; try { await updateDoc(doc(db, 'assinaturas', a.id), { status: 'recusado', motivo: String(mot || '').slice(0, 400) }); close(); toast('Você recusou este documento. O advogado foi avisado.'); } catch (x) { toast(errMsg(x), true); } }; });
+}
+function viewClienteAssin(main) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1><em>Assinaturas</em></h1><p>Documentos que o seu advogado enviou para você assinar pelo celular ou computador.</p></div></div><div class="list" id="ls"></div></div>`;
+  const draw = () => { if (clienteOff(main)) return; const l = [...S.asn].filter(a => a.status !== 'cancelado').sort((a, b) => (a.status === 'pendente' ? 0 : 1) - (b.status === 'pendente' ? 0 : 1) || (ms(b.criadoAt) || Date.now()) - (ms(a.criadoAt) || Date.now()));
+    $('#ls', main).innerHTML = l.length ? l.map(a => `<div class="item"><div class="main"><h3>${esc(a.titulo)} <span class="chip ${ASST[a.status][1]}">${ASST[a.status][0]}</span></h3><p>Enviado em ${fmtDT(a.criadoAt)}${a.status === 'assinado' ? ' · assinado em ' + fmtDT(a.assinadoAt) : ''}</p></div><div class="acts" data-u="${a.id}">${a.status === 'pendente' ? '<button class="btn sm" data-a="as">Ler e assinar</button>' : '<button class="btn ghost sm" data-a="ver">Ver</button>'}</div></div>`).join('') : '<div class="empty"><b>Nada para assinar</b>Quando o advogado enviar um documento, ele aparece aqui.</div>'; };
+  main.onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = S.asn.find(x => x.id === b.closest('[data-u]').dataset.u); if (!a) return; if (b.dataset.a === 'as') formAssinar(a); else verAssin(a); };
+  draw(); return { refresh: draw };
+}
+
 /* ---------- Portal do cliente (visão do cliente) ---------- */
 /* ---------- conversas, documentos e perfil do cliente ---------- */
 const avatarH = (foto, nome, cls = '') => foto && /^data:image\//.test(foto) ? `<img class="ph ${cls}" src="${esc(foto)}" alt="">` : `<div class="ph ${cls}">${esc(initials(nome))}</div>`;
@@ -1251,15 +1734,15 @@ function mountConversas(main, cid) {
 function docsProcessoHtml(p) {
   const l = S.dc.filter(d => d.processoId === p.id).sort((a, b) => ms(b.criadoAt) - ms(a.criadoAt));
   return `<div class="sec-t">Documentos solicitados ao cliente</div>${p.clienteUid ? `<form class="card" id="df" style="margin-bottom:1rem"><div class="row2"><div class="field"><label>Documento</label><input id="dt" required maxlength="160" placeholder="Ex.: Certidão de casamento"></div><div class="field"><label>Instruções (opcional)</label><input id="dd" maxlength="400" placeholder="Ex.: enviar link do Drive com permissão de leitura"></div></div><button class="btn sm">Solicitar ao cliente</button></form>` : '<p class="hint" style="margin-bottom:1rem">Vincule um cliente ao processo para solicitar documentos.</p>'}
-  <div class="list">${l.map(d => { const s = DCST[d.status] || DCST.pedido; return `<div class="item"><div class="main"><h3>${esc(d.titulo)} <span class="chip ${s[1]}">${s[0]}</span></h3><p>${esc(d.descricao || '')}${d.obsCliente ? '<br>Cliente: ' + esc(d.obsCliente) : ''}</p>${safeUrl(d.linkCliente) ? `<a href="${esc(d.linkCliente)}" target="_blank" rel="noopener" style="font-size:.72rem">📎 Abrir documento enviado</a>` : ''}</div>
-    <div class="acts" data-dc="${d.id}">${d.status === 'enviado' ? '<button class="btn sm" data-x="ok">Marcar recebido</button>' : ''}${d.status !== 'pedido' ? '<button class="btn ghost sm" data-x="re">Pedir novamente</button>' : ''}<button class="btn danger sm" data-x="del">Excluir</button></div></div>`; }).join('') || '<div class="empty">Nenhum documento solicitado.</div>'}</div>`;
+  <div class="list">${l.map(d => { const s = DCST[d.status] || DCST.pedido; return `<div class="item"><div class="main"><h3>${esc(d.titulo)} <span class="chip ${s[1]}">${s[0]}</span></h3><p>${esc(d.descricao || '')}${d.obsCliente ? '<br>Cliente: ' + esc(d.obsCliente) : ''}</p>${safeUrl(d.linkCliente) ? `<a href="${esc(d.linkCliente)}" target="_blank" rel="noopener" style="font-size:.72rem">📎 Abrir link enviado</a>` : ''}</div>
+    <div class="acts" data-dc="${d.id}">${d.nArquivos ? `<button class="btn ghost sm" data-x="arq">Ver arquivos (${d.nArquivos})</button>` : ''}${d.status === 'enviado' ? '<button class="btn sm" data-x="ok">Marcar recebido</button>' : ''}${d.status !== 'pedido' ? '<button class="btn ghost sm" data-x="re">Pedir novamente</button>' : ''}<button class="btn danger sm" data-x="del">Excluir</button></div></div>`; }).join('') || '<div class="empty">Nenhum documento solicitado.</div>'}</div>`;
 }
 /* ---------- telas do cliente ---------- */
 function viewClienteHome(main) {
   main.innerHTML = `<div class="wrap pad"><div class="page-h"><div style="display:flex;gap:1rem;align-items:center"><span id="av"></span><div><div class="eyebrow">Bem-vindo(a)</div><h1>Olá, <em id="nm"></em></h1><p>Acompanhe aqui o andamento dos seus processos com ${esc(S.cliente.advogadoNome || 'seu advogado')}.</p></div></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn" href="#/cliente/mensagens">💬 Falar com o advogado</a>${S.cliente.siteSlug ? `<a class="btn ghost" href="#/a/${esc(S.cliente.siteSlug)}">Site do advogado</a>` : ''}</div></div><div id="bx"></div></div>`;
   const draw = () => { if (clienteOff(main)) return; $('#nm', main).textContent = (S.cliente.nome || '').split(/\s+/)[0]; $('#av', main).innerHTML = avatarH(S.cliente.foto, S.cliente.nome);
     const h = dayKey(), ev = S.ev.filter(e => e.data >= h).sort(cmpEv), ps = [...S.proc].filter(p => !p.arquivado).sort((a, b) => ms(b.atualizadoAt) - ms(a.atualizadoAt)), ativos = ps.filter(p => p.status !== 'encerrado').length;
-    $('#bx', main).innerHTML = `<div class="cards"><a class="stat" href="#/cliente"><b>${ativos}</b><span>Processos ativos</span></a><a class="stat" href="#/cliente/agenda"><b>${ev.length}</b><span>Próximos compromissos</span></a><div class="stat"><b>${novidades().length}</b><span>Novidades</span></div><a class="stat" href="#/cliente/mensagens"><b>${cliUnread() ? '●' : 0}</b><span>Mensagens novas</span></a><a class="stat" href="#/cliente/documentos"><b>${S.dc.filter(d => d.status === 'pedido').length}</b><span>Documentos pedidos</span></a></div>
+    $('#bx', main).innerHTML = pendHtml() + `<div class="cards"><a class="stat" href="#/cliente"><b>${ativos}</b><span>Processos ativos</span></a><a class="stat" href="#/cliente/agenda"><b>${ev.length}</b><span>Próximos compromissos</span></a><div class="stat"><b>${novidades().length}</b><span>Novidades</span></div><a class="stat" href="#/cliente/mensagens"><b>${cliUnread() ? '●' : 0}</b><span>Mensagens novas</span></a><a class="stat" href="#/cliente/documentos"><b>${S.dc.filter(d => d.status === 'pedido').length}</b><span>Documentos pedidos</span></a></div>
       <div class="sec-t" style="margin-top:0">Meus processos</div><div class="list">${ps.map(p => { const s = PSTATUS[p.status] || PSTATUS.andamento; return `<a class="item" href="#/cliente/processo/${p.id}" style="text-decoration:none;color:inherit"><div class="main"><h3>${esc(p.titulo)} <span class="chip ${s[1]}">${s[0]}</span></h3><p>${esc(p.numero || '')}${p.area ? ' · ' + esc(p.area) : ''}${p.orgao ? ' · ' + esc(p.orgao) : ''}${p.ultimoVisivel ? ' · atualizado em ' + fmtDia(p.ultimoVisivel) : ''}</p></div><span style="color:var(--gold)">→</span></a>`; }).join('') || '<div class="empty"><b>Nenhum processo por enquanto</b>Quando o seu advogado cadastrar um processo, ele aparece aqui.</div>'}</div>
       <div class="sec-t">Próximos compromissos</div><div class="list">${ev.slice(0, 3).map(e => evHtml(e, false)).join('') || '<div class="empty">Nenhum compromisso agendado.</div>'}</div>`; };
   draw(); return { refresh: draw };
@@ -1269,12 +1752,11 @@ function viewClienteMsgs(main) {
   if (clienteOff(main)) return {}; return mountChat($('#cb', main), S.cliente.id, 'cli');
 }
 function viewClienteDocs(main) {
-  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1><em>Documentos</em></h1><p>Documentos que o seu advogado precisa de você. Envie o link de um arquivo guardado no Google Drive, Dropbox ou similar (com permissão de leitura).</p></div></div><div class="list" id="ls"></div></div>`;
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1><em>Documentos</em></h1><p>Documentos que o seu advogado precisa de você. Tire uma foto ou escolha um PDF no celular, ou envie o link de um arquivo guardado no Google Drive ou Dropbox.</p></div></div><div class="list" id="ls"></div></div>`;
   const draw = () => { if (clienteOff(main)) return; const l = [...S.dc].sort((a, b) => (a.status === 'pedido' ? 0 : 1) - (b.status === 'pedido' ? 0 : 1) || ms(b.criadoAt) - ms(a.criadoAt));
-    $('#ls', main).innerHTML = l.length ? l.map(d => { const s = DCST[d.status] || DCST.pedido; return `<div class="item"><div class="main"><h3>${esc(d.titulo)} <span class="chip ${s[1]}">${s[0]}</span></h3><p>${esc(d.descricao || '')}${d.processoId ? ' · ' + esc(procNome(d.processoId)) : ''}</p>${safeUrl(d.linkCliente) ? `<a href="${esc(d.linkCliente)}" target="_blank" rel="noopener" style="font-size:.72rem">📎 Documento enviado</a>` : ''}</div><div class="acts" data-dc="${d.id}">${d.status !== 'recebido' ? `<button class="btn sm" data-x="env">${d.status === 'pedido' ? 'Enviar documento' : 'Trocar link'}</button>` : ''}</div></div>`; }).join('') : '<div class="empty"><b>Nenhum documento solicitado</b>Quando o advogado precisar de algo, aparece aqui.</div>'; };
+    $('#ls', main).innerHTML = l.length ? l.map(d => { const s = DCST[d.status] || DCST.pedido; return `<div class="item"><div class="main"><h3>${esc(d.titulo)} <span class="chip ${s[1]}">${s[0]}</span></h3><p>${esc(d.descricao || '')}${d.processoId ? ' · ' + esc(procNome(d.processoId)) : ''}</p>${d.nArquivos ? `<p style="font-size:.74rem">📎 ${d.nArquivos} arquivo(s) enviado(s)</p>` : ''}${safeUrl(d.linkCliente) ? `<a href="${esc(d.linkCliente)}" target="_blank" rel="noopener" style="font-size:.72rem">📎 Link enviado</a>` : ''}</div><div class="acts" data-dc="${d.id}">${d.status !== 'recebido' ? `<button class="btn sm" data-x="env">${d.status === 'pedido' ? 'Enviar documento' : 'Enviar mais / trocar'}</button>` : ''}</div></div>`; }).join('') : '<div class="empty"><b>Nenhum documento solicitado</b>Quando o advogado precisar de algo, aparece aqui.</div>'; };
   main.onclick = e => { const b = e.target.closest('[data-x="env"]'); if (!b) return; const d = S.dc.find(x => x.id === b.closest('[data-dc]').dataset.dc); if (!d) return;
-    openModal(`<h2>${esc(d.titulo)}</h2><form id="ef"><div class="field"><label>Link do documento</label><input name="l" required maxlength="400" placeholder="https://drive.google.com/…" value="${esc(d.linkCliente)}"></div><div class="field"><label>Observação (opcional)</label><input name="o" maxlength="300" value="${esc(d.obsCliente)}"></div><p class="msg-err" id="ee"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Enviar</button></div></form>`,
-      (m, close) => { $('[data-no]', m).onclick = close; $('#ef', m).onsubmit = async ev => { ev.preventDefault(); const f = ev.target; try { if (!safeUrl(f.l.value.trim())) throw new Error('O link precisa começar com https://'); await updateDoc(doc(db, 'documentos', d.id), { status: 'enviado', linkCliente: f.l.value.trim(), obsCliente: f.o.value.trim(), enviadoEm: serverTimestamp() }); close(); toast('Documento enviado ao advogado.'); } catch (x) { $('#ee', m).textContent = errMsg(x); } }; }); };
+    enviaDocModal(d); };
   draw(); return { refresh: draw };
 }
 function viewClientePerfil(main) {
@@ -1302,11 +1784,12 @@ function viewClienteProc(main, id) {
   const draw = () => { if (clienteOff(main)) return; const p = S.proc.find(x => x.id === id), w = $('#pw', main); if (p && !seenMark) { seenMark = true; nvMark(id); renderHeader(); } if (!p) { w.innerHTML = '<div class="empty"><b>Processo não encontrado</b><a href="#/cliente">Voltar</a></div>'; return; } const s = PSTATUS[p.status] || PSTATUS.andamento;
     w.innerHTML = `<p style="margin-bottom:1rem"><a href="#/cliente" style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase">← Meus processos</a></p><div class="page-h"><div><div class="eyebrow">${esc(p.numero || 'Processo')}</div><h1>${esc(p.titulo)}</h1><p><span class="chip ${s[1]}">${s[0]}</span>${p.orgao ? ' · ' + esc(p.orgao) : ''}</p></div></div>
       ${p.resumoCliente ? `<div class="card" style="margin-bottom:1rem"><small class="hint">Resumo</small><p style="font-size:.88rem;line-height:1.8;white-space:pre-wrap;margin-top:.3rem">${esc(p.resumoCliente)}</p></div>` : ''}
-      <div class="sec-t">Andamentos</div>${and.length ? `<div class="tl">${[...and].sort((a, b) => String(b.data).localeCompare(String(a.data)) || ms(b.criadoAt) - ms(a.criadoAt)).map(a => `<div class="e"><div class="d"><span>${fmtDia(a.data)}</span></div><p>${esc(a.texto)}</p>${safeUrl(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener" style="font-size:.7rem">📎 Abrir documento</a>` : ''}</div>`).join('')}</div>` : '<div class="empty">Ainda não há andamentos para exibir.</div>'}`; };
+      ${p.status === 'encerrado' ? avalHtml(p) : ''}${(() => { const pe = S.ev.filter(e => e.processoId === id && e.data >= dayKey()).sort(cmpEv).slice(0, 3); return pe.length ? `<div class="sec-t" style="margin-top:0">Próximos compromissos</div><div class="list" style="margin-bottom:1.4rem">${pe.map(e => evHtml(e, false)).join('')}</div>` : ''; })()}
+      <div class="sec-t">Andamentos</div>${and.length ? `<div class="tl">${[...and].sort((a, b) => String(b.data).localeCompare(String(a.data)) || ms(b.criadoAt) - ms(a.criadoAt)).map(a => `<div class="e"><div class="d"><span>${fmtDia(a.data)}</span></div><p>${esc(a.texto)}</p>${(() => { const x = explicaAnd(a); return x.t ? `<div class="expl"><small>Em outras palavras${x.auto ? ' · explicação geral' : ''}</small>${esc(x.t)}</div>` : ''; })()}${safeUrl(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener" style="font-size:.7rem">📎 Abrir documento</a>` : ''}</div>`).join('')}</div>` : '<div class="empty">Ainda não há andamentos para exibir.</div>'}`; if (p.status === 'encerrado') avalBind(w, p); };
   draw(); return { refresh: draw, destroy() { un?.(); } };
 }
 function viewClienteAgenda(main) {
-  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1><em>Agenda</em></h1></div></div><div class="cal" id="cal"></div><div id="fl"></div><div class="list" id="ls"></div></div>`;
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1><em>Agenda</em></h1></div><a class="btn" href="#/cliente/agendar">＋ Agendar reunião</a></div><div class="cal" id="cal"></div><div id="fl"></div><div class="list" id="ls"></div></div>`;
   const st = calState();
   const draw = () => { if (clienteOff(main)) return; const l = calFilter(S.ev, st).sort((a, b) => st.f === 'pass' && !st.sel ? cmpEv(b, a) : cmpEv(a, b));
     $('#cal', main).innerHTML = calHtml(st, S.ev); $('#fl', main).innerHTML = calChips(st);
@@ -1315,17 +1798,256 @@ function viewClienteAgenda(main) {
   draw(); return { refresh: draw };
 }
 
+/* ===================== ÁREA DO CLIENTE — ETAPA 3 ===================== */
+/* ---- 1. linha do tempo em linguagem simples ---- */
+const EXPLICA = [
+  [/peti[cç][aã]o inicial|ajuizad|ajuizamento/i, 'A ação foi iniciada na Justiça. O juiz ainda vai analisar o pedido e, se for o caso, mandar avisar a outra parte.'],
+  [/distribu[ií]d|distribui[cç][aã]o/i, 'O processo foi registrado e encaminhado a uma vara, ou seja, a um juiz responsável.'],
+  [/cita[cç][aã]o|citad[oa]/i, 'A outra parte foi oficialmente avisada do processo e agora tem um prazo para responder.'],
+  [/contesta[cç][aã]o/i, 'A outra parte apresentou a sua defesa. Em seguida, podemos responder a ela.'],
+  [/r[eé]plica/i, 'Respondemos à defesa da outra parte, reforçando os nossos argumentos.'],
+  [/liminar|tutela (de )?urg[eê]ncia|tutela antecipada/i, 'Pedido de uma decisão rápida, antes do fim do processo. O juiz decide se a medida urgente é necessária.'],
+  [/audi[eê]ncia de concilia[cç][aã]o|concilia[cç][aã]o|media[cç][aã]o/i, 'Encontro para tentar um acordo entre as partes, com a ajuda de um conciliador ou mediador.'],
+  [/audi[eê]ncia/i, 'Audiência em que o juiz ouve as partes e as testemunhas e analisa as provas.'],
+  [/per[ií]cia|laudo/i, 'Um especialista nomeado pelo juiz analisa o caso e entrega um parecer técnico (laudo).'],
+  [/senten[cç]a/i, 'O juiz decidiu o processo na primeira instância. Ainda pode haver recurso.'],
+  [/embargos de declara/i, 'Pedido para esclarecer ou corrigir pontos da decisão. Não é um novo julgamento.'],
+  [/apela[cç][aã]o|recurso/i, 'Pedido para que um tribunal reveja a decisão. O caso passa a ser analisado por julgadores de instância superior.'],
+  [/ac[oó]rd[aã]o/i, 'Decisão tomada em conjunto por um grupo de julgadores no tribunal.'],
+  [/tr[aâ]nsito em julgado|transitou em julgado/i, 'Não cabe mais recurso: a decisão se tornou definitiva.'],
+  [/cumprimento de senten[cç]a|execu[cç][aã]o/i, 'Fase para fazer valer a decisão e receber o que foi reconhecido.'],
+  [/penhora|bloqueio|sisbajud|bacenjud/i, 'Foi reservado dinheiro ou um bem para garantir o pagamento de uma dívida do processo.'],
+  [/alvar[aá]/i, 'Autorização do juiz para liberar um valor que estava depositado.'],
+  [/acordo|homologa/i, 'As partes chegaram a um acordo e o juiz o confirmou, dando a ele valor de decisão.'],
+  [/despacho/i, 'O juiz deu uma ordem de andamento (por exemplo, pedir um documento). Em geral não decide o mérito.'],
+  [/decis[aã]o/i, 'O juiz decidiu uma questão do processo, sem ser a decisão final.'],
+  [/intima[cç][aã]o|intimad[oa]/i, 'Aviso oficial de um ato do processo ou de um prazo para agir.'],
+  [/conclus[oa]|conclus[aã]o/i, 'O processo foi enviado ao juiz para análise e decisão.'],
+  [/juntad|protocol/i, 'Um documento ou petição foi anexado ao processo.'],
+  [/arquiv/i, 'O processo foi encerrado nesta fase e guardado. Pode ser reaberto se necessário.'],
+  [/prazo/i, 'Há um período definido para que algo seja feito. Acompanhamos para que nada se perca.']
+];
+const sugereExplica = t => (EXPLICA.find(([r]) => r.test(t || '')) || [])[1] || '';
+const explicaAnd = a => { const x = (a.explica || '').trim(); return x === '-' ? { t: '', auto: false } : x ? { t: x, auto: false } : { t: sugereExplica(a.texto), auto: true }; };
+function avisaWA(cliUid, texto) {
+  const cl = S.cli.find(c => c.id === cliUid), tel = String(cl?.telefone || '').replace(/\D/g, '');
+  if (tel.length < 10) return toast('Este cliente não tem telefone cadastrado.', true);
+  window.open('https://wa.me/' + (tel.startsWith('55') ? tel : '55' + tel) + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+}
+const linkPortal = (h = '#/cliente') => location.origin + location.pathname + h;
+async function oferecerWA(cliUid, texto) {
+  const cl = S.cli.find(c => c.id === cliUid); if (!cl || String(cl.telefone || '').replace(/\D/g, '').length < 10) return;
+  if (await confirmBox(`Avisar <b>${esc(cl.nome)}</b> por WhatsApp?`, 'Abrir WhatsApp')) avisaWA(cliUid, texto);
+}
+
+/* ---- 2. pendências + envio de arquivos pelo celular ---- */
+function pendCli() {
+  const p = [];
+  S.dc.filter(d => d.status === 'pedido').forEach(d => p.push(['📄', 'Enviar: ' + d.titulo, d.descricao || 'Seu advogado precisa deste documento.', '#/cliente/documentos', 'Enviar']));
+  S.asn.filter(a => a.status === 'pendente').forEach(a => p.push(['✍️', 'Assinar: ' + a.titulo, 'Leia e assine pelo celular.', '#/cliente/assinaturas', 'Assinar']));
+  S.hon.forEach(x => (x.parcelas || []).forEach(pc => { if (pc.pago) return; const d = diasAte(pc.venc); if (d <= 7) p.push(['💰', `Parcela ${pc.n}/${x.parcelas.length} — ${brl(pc.valor)}`, d < 0 ? 'Vencida em ' + fmtDia(pc.venc) : d === 0 ? 'Vence hoje' : 'Vence em ' + fmtDia(pc.venc), '#/cliente/pagamentos', 'Pagar']); }));
+  S.proc.filter(x => x.status === 'encerrado' && !S.avl.some(a => a.id === x.id)).forEach(x => p.push(['⭐', 'Avalie o atendimento', x.titulo, '#/cliente/processo/' + x.id, 'Avaliar']));
+  return p;
+}
+const pendHtml = () => { const l = pendCli(); return l.length ? `<div class="pend"><h3>Pendências <span class="chip s-warn">${l.length}</span></h3>${l.map(i => `<a class="it" href="${i[3]}"><span class="ic">${i[0]}</span><div><b>${esc(i[1])}</b><small>${esc(i[2])}</small></div><span class="btn sm">${i[4]}</span></a>`).join('')}</div>` : ''; };
+const MAXB = 700000;
+const lerArq = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(new Error('Não foi possível ler o arquivo.')); r.readAsDataURL(f); });
+async function arquivoParaDados(file) {
+  if (/^image\//.test(file.type)) {
+    const img = await new Promise((ok, no) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = () => no(new Error('Não foi possível abrir a imagem.')); i.src = u; });
+    for (const [lado, q] of [[1600, .72], [1300, .65], [1000, .6], [800, .55]]) {
+      const k = Math.min(1, lado / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      const d = c.toDataURL('image/jpeg', q); if (d.length <= MAXB) return { nome: file.name.replace(/\.[^.]+$/, '').slice(0, 100) + '.jpg', tipo: 'image/jpeg', dados: d };
+    }
+    throw new Error('A foto ficou grande demais. Tente de novo com mais luz e menos detalhes ao fundo.');
+  }
+  if (file.type === 'application/pdf') { const d = await lerArq(file); if (d.length > MAXB) throw new Error('PDF acima de 500 KB. Envie como foto ou use um link.'); return { nome: file.name.slice(0, 120), tipo: 'application/pdf', dados: d }; }
+  throw new Error('Envie uma foto (JPG ou PNG) ou um PDF.');
+}
+async function abreDados(f) {
+  const w = window.open('', '_blank');
+  try { const u = URL.createObjectURL(await (await fetch(f.dados)).blob()); if (w) w.location.href = u; else location.href = u; } catch { if (w) w.close(); toast('Não foi possível abrir o arquivo.', true); }
+}
+function verArquivos(d) {
+  openModal(`<h2>${esc(d.titulo)}</h2><div id="fa"><div class="loading">Carregando…</div></div><div class="acts"><button class="btn ghost sm" data-no>Fechar</button></div>`, async (m, close) => {
+    $('[data-no]', m).onclick = close;
+    try { const l = docs(await getDocs(collection(db, 'documentos', d.id, 'arquivos'))).sort((a, b) => ms(a.criadoAt) - ms(b.criadoAt)), fa = $('#fa', m);
+      fa.innerHTML = l.length ? `<p class="hint" style="margin-bottom:.6rem">Toque para abrir em uma nova aba.</p><div class="arqs">${l.map(f => `<button type="button" class="arq" data-f="${f.id}">${/^image\//.test(f.tipo) ? `<img src="${f.dados}" alt="">` : '<span class="pdf">PDF</span>'}<small>${esc(f.nome)}</small></button>`).join('')}</div>` : '<p class="hint">Nenhum arquivo.</p>';
+      fa.onclick = e => { const b = e.target.closest('[data-f]'); const f = b && l.find(x => x.id === b.dataset.f); if (f) abreDados(f); };
+    } catch (x) { $('#fa', m).innerHTML = `<p class="msg-err">${esc(errMsg(x))}</p>`; } });
+}
+function enviaDocModal(d) {
+  openModal(`<h2>${esc(d.titulo)}</h2>${d.descricao ? `<p style="font-size:.82rem;margin-bottom:.8rem">${esc(d.descricao)}</p>` : ''}<form id="ef">
+    <div class="field"><label>Foto ou PDF (do celular ou computador)</label><input type="file" name="f" id="ff" accept="image/*,application/pdf" multiple><small class="hint">Até 6 arquivos. Fotos são reduzidas automaticamente. PDF de até 500 KB.</small></div>
+    <div class="field"><label>Ou link do documento (opcional)</label><input name="l" maxlength="400" placeholder="https://drive.google.com/…" value="${esc(d.linkCliente)}"></div>
+    <div class="field"><label>Observação (opcional)</label><input name="o" maxlength="300" value="${esc(d.obsCliente)}"></div><p class="msg-err" id="ee"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm" id="eb">Enviar</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#ef', m).onsubmit = async ev => { ev.preventDefault(); const f = ev.target, er = $('#ee', m), bt = $('#eb', m), fs = [...f.f.files], link = f.l.value.trim(), ja = d.nArquivos || 0;
+    try { if (link && !safeUrl(link)) throw new Error('O link precisa começar com https://'); if (!fs.length && !link && !ja) throw new Error('Escolha um arquivo ou informe um link.'); if (fs.length + ja > 6) throw new Error('No máximo 6 arquivos por documento.');
+      bt.disabled = true; let n = 0;
+      for (const file of fs) { bt.textContent = `Enviando ${++n}/${fs.length}…`; const a = await arquivoParaDados(file); await addDoc(collection(db, 'documentos', d.id, 'arquivos'), { ...a, clienteUid: S.user.uid, advogadoUid: d.advogadoUid, criadoAt: serverTimestamp() }); }
+      await updateDoc(doc(db, 'documentos', d.id), { status: 'enviado', linkCliente: link, obsCliente: f.o.value.trim(), enviadoEm: serverTimestamp(), nArquivos: ja + fs.length });
+      close(); toast('Documento enviado ao advogado.'); } catch (x) { er.textContent = errMsg(x); bt.disabled = false; bt.textContent = 'Enviar'; } }; });
+}
+
+/* ---- 3. pagamentos do cliente: parcelas, Pix e recibo ---- */
+function extenso(v) {
+  const U = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'], D = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'], C = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+  const t999 = n => { if (n === 100) return 'cem'; const c = Math.floor(n / 100), r = n % 100, p = []; if (c) p.push(C[c]); if (r) p.push(r < 20 ? U[r] : D[Math.floor(r / 10)] + (r % 10 ? ' e ' + U[r % 10] : '')); return p.join(' e '); };
+  const liga = (a, b, r) => a && b ? a + (r < 100 || r % 100 === 0 ? ' e ' : ' ') + b : a || b;
+  const inteiro = n => { if (n === 0) return 'zero'; const mi = Math.floor(n / 1e6), mil = Math.floor(n % 1e6 / 1e3), r = n % 1e3;
+    const sMi = mi ? t999(mi) + (mi === 1 ? ' milhão' : ' milhões') : '', sMil = mil ? (mil === 1 ? 'mil' : t999(mil) + ' mil') : '', sR = r ? t999(r) : '';
+    const resto = n % 1e6; return liga(sMi, liga(sMil, sR, r), resto); };
+  const tot = Math.round(Number(v) * 100), r = Math.floor(tot / 100), c = tot % 100;
+  return [r ? `${inteiro(r)} ${r === 1 ? 'real' : (r >= 1e6 && r % 1e6 === 0 ? 'de reais' : 'reais')}` : '', c ? `${inteiro(c)} ${c === 1 ? 'centavo' : 'centavos'}` : ''].filter(Boolean).join(' e ') || 'zero real';
+}
+function modalPixCli(x, i) {
+  const pc = x.parcelas[i], p = x.pix; if (!p?.chave) return toast('O advogado ainda não informou a chave Pix. Envie uma mensagem a ele.', true);
+  const code = pixPayload(p.chave, p.nome || x.advNome, p.cidade, pc.valor, 'PAB' + x.id.slice(0, 6) + (i + 1));
+  openModal(`<h2>Pix — parcela ${pc.n}/${x.parcelas.length}</h2><p style="font-size:.84rem;margin-bottom:.8rem">${brl(pc.valor)} · vencimento ${fmtDia(pc.venc)}<br><small class="hint">Pagamento para ${esc(p.nome || x.advNome || 'seu advogado')}. Confira o nome do recebedor no app do banco antes de confirmar.</small></p>
+    <div style="text-align:center;margin:.6rem 0"><img alt="QR Code Pix" width="190" height="190" style="background:#fff;padding:6px" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&format=png&qzone=1&data=${encodeURIComponent(code)}"></div>
+    <div class="field"><label>Pix copia e cola</label><textarea id="pxc" readonly style="min-height:90px;font-size:.7rem;word-break:break-all">${code}</textarea></div>
+    <p class="hint" style="font-size:.72rem;line-height:1.5">Depois de pagar, avise o advogado pelas mensagens. O recibo fica disponível quando ele confirmar o recebimento.</p>
+    <div class="acts"><button class="btn ghost sm" data-no>Fechar</button><button class="btn sm" id="pxk">Copiar código</button></div>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#pxk', m).onclick = async () => { try { await navigator.clipboard.writeText(code); toast('Código Pix copiado.'); } catch { $('#pxc', m).select(); } }; });
+}
+function reciboCli(x, i) {
+  const pc = x.parcelas[i], oab = x.advOab ? ` — OAB ${x.advOab}` : '';
+  imprimeDoc('Recibo — parcela ' + pc.n, `RECIBO\n\nValor: ${brl(pc.valor)}\n\nRecebi de ${S.cliente.nome} a quantia de ${brl(pc.valor)} (${extenso(pc.valor)}), referente à parcela ${pc.n}/${x.parcelas.length} dos honorários advocatícios — ${x.descricao}, paga em ${fmtDia(pc.pagoEm)}${pc.forma ? ' (' + pc.forma + ')' : ''}.\n\nPor ser verdade, firmo o presente recibo.\n\n${dataExtenso()}\n\n\n______________________________\n${x.advNome || S.cliente.advogadoNome || 'Advogado(a)'}${oab}\n\n\nDocumento gerado pelo PAB a partir do registro de pagamento feito pelo(a) advogado(a).`);
+}
+function viewClientePag(main) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1><em>Pagamentos</em></h1><p>Parcelas dos seus honorários. Pague por Pix e baixe o recibo depois que o advogado confirmar o pagamento.</p></div></div><div id="ls"></div></div>`;
+  const draw = () => { if (clienteOff(main)) return; const l = [...S.hon].sort((a, b) => ms(b.criadoAt) - ms(a.criadoAt));
+    $('#ls', main).innerHTML = l.length ? l.map(x => { const ps = x.parcelas || [], pago = ps.filter(p => p.pago).reduce((s, p) => s + p.valor, 0), tot = ps.reduce((s, p) => s + p.valor, 0) || 1;
+      return `<div class="card" style="margin-bottom:1rem" data-h="${x.id}"><h3 style="font-size:1rem;margin-bottom:.2rem">${esc(x.descricao)}</h3><p class="hint" style="margin-bottom:.6rem">${x.processoId ? esc(procNome(x.processoId)) + ' · ' : ''}Pago ${brl(pago)} de ${brl(tot)}</p><div class="pbar"><i style="width:${Math.round(pago / tot * 100)}%"></i></div>
+        <div class="parcs">${ps.map((pc, i) => { const st = parcStatus(pc); return `<div class="parc"><div><b>Parcela ${pc.n}/${ps.length}</b> · ${brl(pc.valor)}<br><small>${pc.pago ? 'Paga em ' + fmtDia(pc.pagoEm) + (pc.forma ? ' · ' + esc(pc.forma) : '') : 'Vencimento ' + fmtDia(pc.venc)}</small></div><span class="chip ${st === 'pago' ? 's-ok' : st === 'atraso' ? 's-bad' : 's-info'}">${st === 'pago' ? 'Paga' : st === 'atraso' ? 'Vencida' : 'A vencer'}</span>${pc.pago ? `<button class="btn ghost sm" data-r="${i}">Recibo</button>` : `<button class="btn sm" data-p="${i}">Pagar por Pix</button>`}</div>`; }).join('')}</div></div>`; }).join('')
+      : '<div class="empty"><b>Nenhum pagamento por aqui</b>Quando o advogado liberar os honorários para você, as parcelas aparecem nesta tela.</div>'; };
+  main.onclick = e => { const b = e.target.closest('[data-p],[data-r]'); if (!b) return; const x = S.hon.find(h => h.id === b.closest('[data-h]').dataset.h); if (!x) return; if (b.dataset.p !== undefined) modalPixCli(x, +b.dataset.p); else reciboCli(x, +b.dataset.r); };
+  draw(); return { refresh: draw };
+}
+
+/* ---- 6. agendamento de reunião (horários livres) ---- */
+const hm = t => { const [a, b] = String(t || '0:0').split(':').map(Number); return (a || 0) * 60 + (b || 0); };
+const hmTxt = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+const RST = { pendente: ['Aguardando confirmação', 's-warn'], confirmada: ['Confirmada', 's-ok'], recusada: ['Horário indisponível', 's-bad'], cancelada: ['Cancelada', 's-mute'] };
+const MODO = { presencial: 'Presencial', video: 'Videochamada', telefone: 'Telefone' };
+function agBusy() {
+  const h = dayKey(), lim = addDias(60), o = [];
+  S.ev.filter(e => e.hora && e.data >= h && e.data <= lim).forEach(e => { const a = hm(e.hora); o.push(`${e.data}|${a}|${a + (e.dur || 60)}`); });
+  S.reu.filter(r => (r.status === 'pendente' || r.status === 'confirmada') && r.data >= h && !(r.eventoId && S.ev.some(e => e.id === r.eventoId))).forEach(r => { const a = hm(r.hora); o.push(`${r.data}|${a}|${a + (r.dur || 30)}`); });
+  return o.sort();
+}
+let agT = 0;
+function agSync() {
+  if (S.admin || S.cliente || !S.assoc || S.assoc.status !== 'ativo' || !S.agl?.ativo) return;
+  clearTimeout(agT); agT = setTimeout(async () => { const o = agBusy(); if (JSON.stringify(o) === JSON.stringify(S.agl?.ocupados || [])) return;
+    try { await setDoc(doc(db, 'agendaLivre', S.user.uid), { ocupados: o, advogadoUid: S.user.uid, atualizadoAt: serverTimestamp() }, { merge: true }); } catch { /* tenta de novo na próxima atualização */ } }, 1500);
+}
+function agSlots(cfg, mine = []) {
+  const out = [], now = Date.now(), hz = Math.min(60, cfg.horizonte || 21), dur = cfg.dur || 30, a0 = hm(cfg.ini || '09:00'), a1 = hm(cfg.fim || '18:00'), dias = cfg.dias || [1, 2, 3, 4, 5];
+  const busy = [...(cfg.ocupados || []), ...mine.filter(r => r.status === 'pendente' || r.status === 'confirmada').map(r => `${r.data}|${hm(r.hora)}|${hm(r.hora) + (r.dur || 30)}`)].map(b => b.split('|'));
+  for (let i = 0; i <= hz; i++) { const d = new Date(now + i * 864e5), k = dayKey(d.getTime()); if (!dias.includes(d.getDay()) || feriados(d.getFullYear()).has(k)) continue;
+    const sl = []; for (let t = a0; t + dur <= a1; t += dur) { const ini = new Date(k + 'T00:00:00'); ini.setMinutes(t); if (ini.getTime() < now + 3 * 36e5) continue; if (busy.some(([bd, b0, b1]) => bd === k && t < +b1 && t + dur > +b0)) continue; sl.push(t); }
+    if (sl.length) out.push([k, sl]); }
+  return out;
+}
+function formHorarios() {
+  const a = S.agl || {}, dias = a.dias || [1, 2, 3, 4, 5], DN = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  openModal(`<h2>Horários para clientes</h2><p style="font-size:.8rem;line-height:1.6;margin-bottom:1rem">Seus clientes escolhem um horário livre e você confirma. Compromissos com hora marcada na sua agenda bloqueiam o horário automaticamente (enquanto você usa o portal).</p><form id="hf">
+    <label class="check"><input type="checkbox" name="a" ${a.ativo ? 'checked' : ''}><span>Permitir que clientes solicitem reuniões</span></label>
+    <div class="field" style="margin-top:.8rem"><label>Dias da semana</label><div class="dias">${DN.map((n, i) => `<label class="check"><input type="checkbox" name="d${i}" ${dias.includes(i) ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></div>
+    <div class="row3"><div class="field"><label>Início</label><input type="time" name="i" value="${esc(a.ini || '09:00')}" required></div><div class="field"><label>Fim</label><input type="time" name="f" value="${esc(a.fim || '18:00')}" required></div><div class="field"><label>Duração</label><select name="u">${[30, 45, 60, 90].map(n => `<option value="${n}" ${(a.dur || 30) === n ? 'selected' : ''}>${n} min</option>`).join('')}</select></div></div>
+    <div class="field"><label>Mostrar horários dos próximos</label><select name="z">${[14, 21, 30, 45].map(n => `<option value="${n}" ${(a.horizonte || 21) === n ? 'selected' : ''}>${n} dias</option>`).join('')}</select></div>
+    <p class="msg-err" id="he"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Salvar</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; $('#hf', m).onsubmit = async e => { e.preventDefault(); const f = e.target, ds2 = [0, 1, 2, 3, 4, 5, 6].filter(i => f['d' + i].checked);
+    try { if (hm(f.f.value) <= hm(f.i.value)) throw new Error('O horário final precisa ser depois do inicial.'); if (!ds2.length) throw new Error('Marque ao menos um dia.');
+      await setDoc(doc(db, 'agendaLivre', S.user.uid), { advogadoUid: S.user.uid, ativo: f.a.checked, dias: ds2, ini: f.i.value, fim: f.f.value, dur: +f.u.value, horizonte: +f.z.value, ocupados: agBusy(), atualizadoAt: serverTimestamp() }, { merge: true }); close(); toast('Horários salvos.'); } catch (x) { $('#he', m).textContent = errMsg(x); } }; });
+}
+function reunioesHtml() {
+  const l = [...S.reu].filter(r => r.status === 'pendente' || (r.status === 'cancelada' && r.eventoId && S.ev.some(e => e.id === r.eventoId))).sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+  if (!l.length && !S.agl?.ativo) return '';
+  return `<div class="pend" style="margin-bottom:1.2rem"><h3>Solicitações de reunião ${l.length ? `<span class="chip s-warn">${l.length}</span>` : ''}</h3>${l.length ? l.map(r => { const c = S.ev.some(e => e.id !== r.eventoId && e.data === r.data && e.hora && hm(e.hora) < hm(r.hora) + (r.dur || 30) && hm(r.hora) < hm(e.hora) + (e.dur || 60));
+    return `<div class="it" data-r="${r.id}"><span class="ic">🤝</span><div><b>${esc(r.clienteNome || 'Cliente')} — ${fmtDia(r.data)} às ${esc(r.hora)}</b><small>${esc(MODO[r.modo] || '')} · ${r.dur || 30} min · ${esc(r.assunto)}${c ? ' · ⚠️ já existe um compromisso neste horário' : ''}${r.status === 'cancelada' ? ' · cancelada pelo cliente' : ''}</small></div>${r.status === 'cancelada' ? '<button class="btn danger sm" data-q="rm">Remover da agenda</button>' : '<button class="btn sm" data-q="ok">Confirmar</button><button class="btn ghost sm" data-q="no">Recusar</button>'}</div>`; }).join('') : '<p class="hint" style="margin:.4rem 0 0">Nenhuma solicitação no momento.</p>'}</div>`;
+}
+async function reuniaoAcao(q, r) {
+  if (q === 'ok') {
+    const conf = S.ev.some(e => e.data === r.data && e.hora && hm(e.hora) < hm(r.hora) + (r.dur || 30) && hm(r.hora) < hm(e.hora) + (e.dur || 60));
+    if (conf && !(await confirmBox('Já existe um compromisso neste horário. Confirmar mesmo assim?', 'Confirmar'))) return;
+    const ref = await addDoc(collection(db, 'eventos'), { titulo: 'Reunião com ' + (r.clienteNome || 'cliente'), tipo: 'reuniao', data: r.data, hora: r.hora, dur: r.dur || 30, local: MODO[r.modo] || '', clienteUid: r.clienteUid, processoId: '', notas: ('Assunto: ' + r.assunto).slice(0, 1000), visivelCliente: true, advogadoUid: S.user.uid, criadoAt: serverTimestamp(), atualizadoAt: serverTimestamp() });
+    await updateDoc(doc(db, 'reunioes', r.id), { status: 'confirmada', eventoId: ref.id, confirmadoAt: serverTimestamp() }); toast('Reunião confirmada e adicionada à agenda.');
+    oferecerWA(r.clienteUid, `Olá, ${(r.clienteNome || '').split(' ')[0]}! Sua reunião foi confirmada para ${fmtDia(r.data)} às ${r.hora}. Detalhes na sua área do cliente: ${linkPortal('#/cliente/agenda')}`);
+  } else if (q === 'no') { await updateDoc(doc(db, 'reunioes', r.id), { status: 'recusada' }); toast('Solicitação recusada.');
+    oferecerWA(r.clienteUid, `Olá, ${(r.clienteNome || '').split(' ')[0]}! Não consigo atender no horário solicitado (${fmtDia(r.data)} às ${r.hora}). Pode escolher outro em ${linkPortal('#/cliente/agendar')}`);
+  } else if (q === 'rm') { if (r.eventoId) await deleteDoc(doc(db, 'eventos', r.eventoId)).catch(() => {}); await updateDoc(doc(db, 'reunioes', r.id), { eventoId: '' }); toast('Removida da agenda.'); }
+}
+function viewClienteAgendar(main) {
+  main.innerHTML = `<div class="wrap pad"><p style="margin-bottom:1rem"><a href="#/cliente/agenda" style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase">← Agenda</a></p><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1>Agendar <em>reunião</em></h1><p>Escolha um horário livre na agenda de ${esc(S.cliente?.advogadoNome || 'seu advogado')}. O horário só é confirmado depois que o advogado aceitar.</p></div></div><div id="mn"></div><div id="sl"></div></div>`;
+  let cfg = null, ok = false; const un = onSnapshot(doc(db, 'agendaLivre', S.cliente.advogadoUid), s => { cfg = s.exists() ? s.data() : null; ok = true; draw(); }, () => { cfg = null; ok = true; draw(); });
+  const draw = () => { if (clienteOff(main)) return; const h = dayKey(), mine = [...S.reu].filter(r => r.data >= h || r.status === 'pendente').sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+    $('#mn', main).innerHTML = mine.length ? `<div class="sec-t" style="margin-top:0">Minhas solicitações</div><div class="list" style="margin-bottom:1.4rem">${mine.map(r => { const s = RST[r.status] || RST.pendente; return `<div class="item"><div class="main"><h3>${fmtDia(r.data)} às ${esc(r.hora)} <span class="chip ${s[1]}">${s[0]}</span></h3><p>${esc(MODO[r.modo] || '')} · ${esc(r.assunto)}</p></div>${(r.status === 'pendente' || r.status === 'confirmada') ? `<div class="acts" data-r="${r.id}"><button class="btn ghost sm" data-c="1">Cancelar</button></div>` : ''}</div>`; }).join('')}</div>` : '';
+    if (!ok) { $('#sl', main).innerHTML = '<div class="loading">Carregando…</div>'; return; }
+    if (!cfg?.ativo) { $('#sl', main).innerHTML = '<div class="empty"><b>Horários online indisponíveis</b>Seu advogado ainda não liberou horários para agendamento. Envie uma mensagem para combinar.<br><br><a class="btn" href="#/cliente/mensagens">💬 Falar com o advogado</a></div>'; return; }
+    const sl = agSlots(cfg, S.reu), pend = S.reu.filter(r => r.status === 'pendente').length;
+    $('#sl', main).innerHTML = `<div class="sec-t" style="margin-top:0">Horários livres</div>${pend >= 3 ? '<div class="empty">Você já tem 3 solicitações aguardando. Aguarde a confirmação ou cancele uma delas.</div>' : sl.length ? sl.map(([k, ts]) => `<div class="dia-sl"><b>${esc(diaSem(k))}, ${fmtDia(k)}</b><div class="slots">${ts.map(t => `<button type="button" data-s="${k}|${t}">${hmTxt(t)}</button>`).join('')}</div></div>`).join('') : '<div class="empty"><b>Sem horários livres no período</b>Envie uma mensagem ao advogado para combinar outro horário.<br><br><a class="btn" href="#/cliente/mensagens">💬 Falar com o advogado</a></div>'}`; };
+  main.onclick = async e => { const c = e.target.closest('[data-c]'), s = e.target.closest('[data-s]');
+    if (c) { const r = S.reu.find(x => x.id === c.closest('[data-r]').dataset.r); if (r && await confirmBox(`Cancelar a reunião de ${fmtDia(r.data)} às ${esc(r.hora)}?`, 'Cancelar reunião')) try { await updateDoc(doc(db, 'reunioes', r.id), { status: 'cancelada', canceladoAt: serverTimestamp() }); toast('Reunião cancelada.'); } catch (x) { toast(errMsg(x), true); } return; }
+    if (!s || !cfg) return; const [k, t] = s.dataset.s.split('|'), hora = hmTxt(+t), dur = cfg.dur || 30;
+    openModal(`<h2>Pedir reunião</h2><p style="font-size:.86rem;margin-bottom:.8rem"><b>${esc(diaSem(k))}, ${fmtDia(k)} às ${hora}</b> · ${dur} min</p><form id="rf"><div class="field"><label>Como prefere?</label><select name="m">${Object.entries(MODO).map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></div><div class="field"><label>Assunto</label><input name="a" required maxlength="250" placeholder="Ex.: Dúvidas sobre o andamento do processo"></div><p class="msg-err" id="re"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Voltar</button><button class="btn sm">Solicitar</button></div></form>`,
+      (m, close) => { $('[data-no]', m).onclick = close; $('#rf', m).onsubmit = async ev => { ev.preventDefault(); const f = ev.target;
+        try { await addDoc(collection(db, 'reunioes'), { advogadoUid: S.cliente.advogadoUid, clienteUid: S.user.uid, clienteNome: S.cliente.nome, data: k, hora, dur, modo: f.m.value, assunto: f.a.value.trim(), status: 'pendente', criadoAt: serverTimestamp() }); close(); toast('Pedido enviado. Você será avisado quando o advogado confirmar.'); } catch (x) { $('#re', m).textContent = errMsg(x); } }; }); };
+  draw(); return { refresh: draw, destroy() { un(); } };
+}
+
+/* ---- 7. avaliação ao encerrar o processo ---- */
+const estrelas = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+const mediaAv = () => S.avl.length ? S.avl.reduce((s, a) => s + (a.nota || 0), 0) / S.avl.length : 0;
+let avSyncT = 0;
+function avSync() {
+  if (S.admin || S.cliente || !S.assoc?.siteSlug || !S.site || !S.avl) return; const q = S.avl.length, m = q ? Math.round(mediaAv() * 10) / 10 : 0;
+  if ((S.site.notaQtd || 0) === q && (S.site.notaMedia || 0) === m) return;
+  clearTimeout(avSyncT); avSyncT = setTimeout(() => updateDoc(doc(db, 'sites', S.assoc.siteSlug), { notaMedia: m, notaQtd: q }).catch(() => {}), 2000);
+}
+let avSel = {}, avTxt = {};
+function avalHtml(p) {
+  const a = S.avl.find(x => x.id === p.id), n = avSel[p.id] ?? a?.nota ?? 0, t = avTxt[p.id] ?? a?.comentario ?? '';
+  return `<div class="card" id="avc" style="margin-bottom:1rem"><small class="hint">Atendimento encerrado</small><h3 style="font-size:1rem;margin:.2rem 0 .5rem">${a ? 'Obrigado pela sua avaliação!' : 'Como foi o atendimento?'}</h3><div class="stars" role="radiogroup" aria-label="Nota">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-n="${i}" class="${i <= n ? 'on' : ''}" aria-label="${i} estrela${i > 1 ? 's' : ''}">★</button>`).join('')}</div>
+    <div class="field"><label>Comentário (opcional — só o advogado vê)</label><textarea id="avt" maxlength="500" style="min-height:70px">${esc(t)}</textarea></div><button class="btn sm" id="avb">${a ? 'Atualizar avaliação' : 'Enviar avaliação'}</button></div>`;
+}
+function avalBind(w, p) {
+  const c = $('#avc', w); if (!c) return;
+  c.onclick = async e => { const b = e.target.closest('[data-n]'); if (b) { avSel[p.id] = +b.dataset.n; $$('[data-n]', c).forEach(x => x.classList.toggle('on', +x.dataset.n <= avSel[p.id])); return; }
+    if (e.target.id !== 'avb') return; const a = S.avl.find(x => x.id === p.id), n = avSel[p.id] ?? a?.nota ?? 0; if (!n) return toast('Escolha de 1 a 5 estrelas.', true);
+    try { await setDoc(doc(db, 'avaliacoes', p.id), { advogadoUid: p.advogadoUid, clienteUid: S.user.uid, clienteNome: S.cliente.nome, processoId: p.id, processoTitulo: p.titulo, nota: n, comentario: ($('#avt', c).value || '').trim(), criadoAt: a?.criadoAt || serverTimestamp(), atualizadoAt: serverTimestamp() }); toast('Obrigado pela avaliação!'); } catch (x) { toast(errMsg(x), true); } };
+  const t = $('#avt', c); if (t) t.oninput = () => { avTxt[p.id] = t.value; };
+}
+function avaliacoesHtml() {
+  const l = [...S.avl].sort((a, b) => ms(b.criadoAt) - ms(a.criadoAt));
+  return `<div class="sec-t">Satisfação dos clientes</div>${l.length ? `<div class="cards"><div class="stat"><b>${mediaAv().toFixed(1).replace('.', ',')}</b><span>Nota média (${estrelas(Math.round(mediaAv()))})</span></div><div class="stat"><b>${l.length}</b><span>Avaliações</span></div></div><div class="list">${l.slice(0, 8).map(a => `<div class="item"><div class="main"><h3>${esc(a.clienteNome || 'Cliente')} <span class="chip s-ok">${estrelas(a.nota)}</span></h3><p>${esc(a.processoTitulo || '')}${a.comentario ? '<br>“' + esc(a.comentario) + '”' : ''}</p></div></div>`).join('')}</div><p class="hint" style="margin-top:.6rem;font-size:.72rem">Com 3 ou mais avaliações, a nota média aparece no seu site pessoal.</p>` : '<div class="empty">Ainda não há avaliações. Elas aparecem quando um cliente avalia um processo encerrado.</div>'}`;
+}
+
+/* ---- 8. convite para instalar o app ---- */
+function instalaAviso() {
+  if (S.instMostrado || !S.user || S.admin || $('#instBar')) return;
+  if (window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone) return;
+  try { if (localStorage.getItem('pab_inst')) return; } catch { /* sem storage */ }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent); if (!deferredInstall && !ios) return;
+  S.instMostrado = true; const b = document.createElement('div'); b.id = 'instBar'; b.className = 'instbar';
+  b.innerHTML = `<img src="icons/icon-192.png" alt=""><div><b>Instale o PAB no seu celular</b><small>${deferredInstall ? 'Acesse mais rápido, como um aplicativo.' : 'Toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.'}</small></div>${deferredInstall ? '<button class="btn sm" id="instGo">Instalar</button>' : ''}<button class="x" id="instNo" aria-label="Dispensar">✕</button>`;
+  document.body.appendChild(b); const fecha = () => { b.remove(); try { localStorage.setItem('pab_inst', '1'); } catch { /* ok */ } };
+  $('#instNo').onclick = fecha; const g = $('#instGo'); if (g) g.onclick = async () => { try { deferredInstall.prompt(); await deferredInstall.userChoice; } catch { /* ok */ } deferredInstall = null; fecha(); };
+}
+
 /* ---------- administração ---------- */
 function viewAdminHome(main) {
   main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Administração</div><h1>Visão <em>geral</em></h1><p>Acompanhe os advogados, os sites e a atividade do portal em tempo real.</p></div><a class="btn" href="#/admin/comunicados">＋ Novo comunicado</a></div><div id="cs"></div><div class="dgrid" id="dg"></div></div>`;
   const draw = () => {
     const A = S.associados, ativos = A.filter(a => a.status === 'ativo'), pend = A.filter(a => a.status === 'pendente'), now = Date.now();
-    const l24 = S.logins.filter(l => now - ms(l.em) < 864e5 && l.tipo !== 'admin').length, l7 = S.logins.filter(l => now - ms(l.em) < 7 * 864e5 && l.tipo !== 'admin').length;
+    const l24 = S.logins.filter(l => now - ms(l.em) < 864e5 && l.tipo === 'login').length, l7 = S.logins.filter(l => now - ms(l.em) < 7 * 864e5 && l.tipo === 'login').length;
     $('#cs', main).innerHTML = `<div class="cards"><a class="stat" href="#/admin/associados"><b>${A.length}</b><span>Advogados</span></a><a class="stat" href="#/admin/associados"><b>${ativos.length}</b><span>Ativos</span></a><a class="stat" href="#/admin/associados"><b>${pend.length}</b><span>Aguardando aprovação</span></a><div class="stat"><b>${A.filter(online).length}</b><span>Online agora</span></div><div class="stat"><b>${S.sites.filter(s => s.publicado).length}</b><span>Sites no ar</span></div><div class="stat"><b>${ativos.filter(a => !a.siteSlug).length}</b><span>Ativos sem site</span></div><div class="stat"><b>${l24}</b><span>Acessos em 24 h</span></div><div class="stat"><b>${l7}</b><span>Acessos em 7 dias</span></div></div>`;
-    const dias = [...Array(7)].map((_, i) => { const d = new Date(now - (6 - i) * 864e5), k = dayKey(d.getTime()); return [d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''), S.logins.filter(l => l.tipo !== 'admin' && dayKey(ms(l.em)) === k).length]; }), mx = Math.max(1, ...dias.map(x => x[1]));
+    const dias = [...Array(7)].map((_, i) => { const d = new Date(now - (6 - i) * 864e5), k = dayKey(d.getTime()); return [d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''), S.logins.filter(l => l.tipo === 'login' && dayKey(ms(l.em)) === k).length]; }), mx = Math.max(1, ...dias.map(x => x[1]));
     $('#dg', main).innerHTML = `<div class="pnl"><h3>Aguardando aprovação</h3><div class="mini">${pend.length ? pend.slice(0, 6).map(a => `<div><span>${esc(a.nome)}<br><small style="text-align:left">OAB ${esc(a.oab || '—')}/${esc(a.seccional || '')} · ${fmtD(a.criadoAt)}</small></span><button class="btn sm" data-ok="${a.id}">Aprovar</button></div>`).join('') : '<div class="none">Nenhum cadastro pendente.</div>'}</div></div>
       <div class="pnl"><h3>Acessos nos últimos 7 dias</h3><div class="bars">${dias.map(([n, v]) => `<div><span>${v}</span><i style="height:${Math.max(2, v / mx * 80)}%"></i><span>${n}</span></div>`).join('')}</div></div>
-      <div class="pnl"><h3>Últimos acessos</h3><div class="mini">${[...S.logins].filter(l => l.tipo !== 'admin').sort((a, b) => ms(b.em) - ms(a.em)).slice(0, 7).map(l => `<div><span>${esc(l.nome)}</span><small>${ago(l.em)}</small></div>`).join('') || '<div class="none">Sem acessos registrados.</div>'}</div></div>
+      <div class="pnl"><h3>Últimos acessos</h3><div class="mini">${[...S.logins].filter(l => l.tipo === 'login').sort((a, b) => ms(b.em) - ms(a.em)).slice(0, 7).map(l => `<div><span>${esc(l.nome)}</span><small>${ago(l.em)}</small></div>`).join('') || '<div class="none">Sem acessos registrados.</div>'}</div></div>
       <div class="pnl"><h3>Comunicados no ar</h3><div class="mini">${visiveis().slice(0, 6).map(c => `<a href="#/admin/comunicados"><span>${(TIPOS[c.tipo] || TIPOS.aviso)[0]} ${esc(c.titulo)}</span><small>${fmtD(c.criadoAt)}</small></a>`).join('') || '<div class="none">Nenhum comunicado ativo.</div>'}</div></div>`;
   };
   main.onclick = e => { const b = e.target.closest('[data-ok]'); if (b) mudaStatus(b.dataset.ok, 'ativo'); };
@@ -1402,12 +2124,12 @@ function viewAdminCom(main) {
   draw(); return { refresh: draw };
 }
 function viewAdminAcessos(main) {
-  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Atividade</div><h1><em>Acessos</em> ao portal</h1><p>Registro dos logins dos últimos 30 dias e advogados online agora (atividade nos últimos 10 minutos).</p></div></div><div id="on"></div><div class="sec-t">Logins recentes</div><div class="list" id="ls"></div></div>`;
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Atividade</div><h1><em>Acessos</em> ao portal</h1><p>Entradas e saídas dos últimos 30 dias e advogados online agora (atualizado em tempo real).</p></div></div><div id="on"></div><div class="sec-t">Entradas e saídas recentes</div><div class="list" id="ls"></div></div>`;
   const draw = () => {
     const on = S.associados.filter(online);
     $('#on', main).innerHTML = `<div class="pnl"><h3>Online agora (${on.length})</h3><div class="mini">${on.map(a => `<div><span><span class="on-dot"></span> ${esc(a.nome)}</span><small>${esc(a.email)}</small></div>`).join('') || '<div class="none">Ninguém online neste momento.</div>'}</div></div>`;
     const l = [...S.logins].sort((a, b) => ms(b.em) - ms(a.em)).slice(0, 200);
-    $('#ls', main).innerHTML = l.length ? l.map(x => `<div class="item"><div class="main"><h3>${esc(x.nome)} ${x.tipo === 'admin' ? '<span class="chip s-purple">admin</span>' : ''}</h3><p>${esc(x.email)}</p></div><span style="font-size:.72rem;color:var(--muted)">${fmtDT(x.em)} · ${ago(x.em)}</span></div>`).join('') : '<div class="empty"><b>Sem registros</b></div>';
+    $('#ls', main).innerHTML = l.length ? l.map(x => `<div class="item"><div class="main"><h3>${esc(x.nome)} ${x.tipo === 'admin' ? '<span class="chip s-purple">admin</span>' : x.tipo === 'saida' ? '<span class="chip s-mute">saída</span>' : '<span class="chip s-ok">entrada</span>'}</h3><p>${esc(x.email)}</p></div><span style="font-size:.72rem;color:var(--muted)">${fmtDT(x.em)} · ${ago(x.em)}</span></div>`).join('') : '<div class="empty"><b>Sem registros</b></div>';
   };
   draw(); return { refresh: draw };
 }
@@ -1441,10 +2163,10 @@ function route() {
   else if (r === 'advogados') S.view = viewDirectory(main);
   else if (r === 'painel') {
     if (!S.user) return location.replace('#/entrar'); if (S.admin) return location.replace('#/admin'); if (S.cliente) return location.replace('#/cliente');
-    S.view = a === 'clientes' ? guarded(main, mountClientes) : a === 'processos' ? guarded(main, mountProcessos) : a === 'processo' && b2 ? guarded(main, m => mountProcesso(m, b2)) : a === 'agenda' ? guarded(main, mountAgenda) : a === 'conversas' ? guarded(main, m => mountConversas(m, b2)) : a === 'tarefas' ? guarded(main, mountTarefas) : a === 'site' ? viewSiteEditor(main) : a === 'mensagens' ? viewMsgs(main) : a === 'artigos' ? viewArtigos(main) : a === 'perfil' ? viewPerfil(main) : viewPainel(main);
+    S.view = a === 'clientes' ? guarded(main, mountClientes) : a === 'processos' ? guarded(main, mountProcessos) : a === 'processo' && b2 ? guarded(main, m => mountProcesso(m, b2)) : a === 'agenda' ? guarded(main, mountAgenda) : a === 'conversas' ? guarded(main, m => mountConversas(m, b2)) : a === 'tarefas' ? guarded(main, mountTarefas) : a === 'prazos' ? guarded(main, mountPrazos) : a === 'assinaturas' ? guarded(main, mountAssinaturas) : a === 'financeiro' ? guarded(main, mountFinanceiro) : a === 'horas' ? guarded(main, mountHoras) : a === 'relatorios' ? guarded(main, mountRelatorios) : a === 'modelos' ? guarded(main, m => mountModelos(m, b2)) : a === 'ficha' && b2 ? guarded(main, m => mountFicha(m, b2)) : a === 'site' ? viewSiteEditor(main) : a === 'mensagens' ? viewMsgs(main) : a === 'artigos' ? viewArtigos(main) : a === 'perfil' ? viewPerfil(main) : viewPainel(main);
   } else if (r === 'cliente') {
     if (!S.user) return location.replace('#/entrar'); if (!S.cliente) return location.replace(S.admin ? '#/admin' : '#/painel');
-    S.view = a === 'processo' && b2 ? viewClienteProc(main, b2) : a === 'agenda' ? viewClienteAgenda(main) : a === 'mensagens' ? viewClienteMsgs(main) : a === 'documentos' ? viewClienteDocs(main) : a === 'perfil' ? viewClientePerfil(main) : viewClienteHome(main);
+    S.view = a === 'processo' && b2 ? viewClienteProc(main, b2) : a === 'agenda' ? viewClienteAgenda(main) : a === 'mensagens' ? viewClienteMsgs(main) : a === 'documentos' ? viewClienteDocs(main) : a === 'assinaturas' ? viewClienteAssin(main) : a === 'pagamentos' ? viewClientePag(main) : a === 'agendar' ? viewClienteAgendar(main) : a === 'perfil' ? viewClientePerfil(main) : viewClienteHome(main);
   } else if (r === 'admin') {
     if (!S.admin) return location.replace(S.user ? '#/painel' : '#/entrar');
     S.view = a === 'associados' ? viewAdminAssoc(main) : a === 'comunicados' ? viewAdminCom(main) : a === 'acessos' ? viewAdminAcessos(main) : a === 'config' ? viewAdminConfig(main) : viewAdminHome(main);
@@ -1452,7 +2174,7 @@ function route() {
   renderHeader();
 }
 window.addEventListener('hashchange', route);
-function onData() { renderHeader(); S.view?.refresh?.(); }
+function onData() { renderHeader(); S.view?.refresh?.(); if (S.user && !S.admin && (S.cliente || S.assoc) && !S.instT) S.instT = setTimeout(instalaAviso, 4000); }
 
 /* ---------- sessão ---------- */
 function publicListeners() {
@@ -1464,6 +2186,10 @@ function attachCliente(user) {
   listen(query(collection(db, 'processos'), where('clienteUid', '==', uid)), s => { S.proc = docs(s); onData(); });
   listen(query(collection(db, 'eventos'), where('clienteUid', '==', uid), where('visivelCliente', '==', true)), s => { S.ev = docs(s); onData(); });
   listen(query(collection(db, 'documentos'), where('clienteUid', '==', uid)), s => { S.dc = docs(s); onData(); });
+  listen(query(collection(db, 'assinaturas'), where('clienteUid', '==', uid)), s => { S.asn = docs(s); onData(); });
+  listen(query(collection(db, 'honorarios'), where('clienteUid', '==', uid), where('visivelCliente', '==', true)), s => { S.hon = docs(s); onData(); });
+  listen(query(collection(db, 'reunioes'), where('clienteUid', '==', uid)), s => { S.reu = docs(s); onData(); });
+  listen(query(collection(db, 'avaliacoes'), where('clienteUid', '==', uid)), s => { S.avl = docs(s); onData(); });
   listen(doc(db, 'chats', uid), s => { S.chat = s.exists() ? { id: s.id, ...s.data({ serverTimestamps: 'estimate' }) } : null; onData(); });
 }
 function attach(user) {
@@ -1472,13 +2198,13 @@ function attach(user) {
   const comQ = S.admin ? collection(db, 'comunicados') : query(collection(db, 'comunicados'), where('ativo', '==', true));
   listen(comQ, s => { S.com = docs(s); S.comLoaded = true; if (S.popupPending) { S.popupPending = false; showPopups(); } onData(); });
   if (S.admin) {
-    listen(collection(db, 'associados'), s => { S.associados = docs(s); onData(); });
+    listen(collection(db, 'associados'), s => { S.associados = docs(s); onData(); }); S.hb = setInterval(() => onData(), 20e3);
     listen(collection(db, 'sites'), s => { S.sites = docs(s); onData(); });
     listen(query(collection(db, 'logins'), where('em', '>=', Timestamp.fromMillis(Date.now() - 30 * 864e5)), orderBy('em', 'desc'), limit(1500)), s => { S.logins = docs(s); onData(); });
   } else {
     let siteUnsub = null, msgUnsub = null, artUnsub = null, inUnsub = null, curSlug = '';
     listen(doc(db, 'associados', uid), s => {
-      const prev = S.assoc?.status; S.assoc = s.exists() ? { id: s.id, ...s.data({ serverTimestamps: 'estimate' }) } : null;
+      const prev = S.assoc?.status; S.assoc = s.exists() ? { id: s.id, ...s.data({ serverTimestamps: 'estimate' }) } : null; if (S.assoc && !S.presOn) { S.presOn = true; presenca(true); }
       const slug = S.assoc?.siteSlug || '';
       if (slug !== curSlug) {
         curSlug = slug; siteUnsub?.(); msgUnsub?.(); artUnsub?.(); inUnsub?.(); S.site = null; S.msgs = []; S.arts = []; S.insc = [];
@@ -1494,8 +2220,12 @@ function attach(user) {
     });
     const mine = c => query(collection(db, c), where('advogadoUid', '==', uid));
     listen(mine('clientes'), s => { S.cli = docs(s); onData(); }); listen(mine('processos'), s => { S.proc = docs(s); onData(); });
-    listen(mine('eventos'), s => { S.ev = docs(s); onData(); }); listen(mine('documentos'), s => { S.dc = docs(s); onData(); }); listen(mine('chats'), s => { S.chats = docs(s); onData(); }); listen(mine('tarefas'), s => { S.tar = docs(s); onData(); });
-    S.hb = setInterval(() => { if (document.visibilityState === 'visible' && S.assoc) updateDoc(doc(db, 'associados', uid), { visto: serverTimestamp() }).catch(() => {}); }, 5 * 60e3);
+    listen(mine('eventos'), s => { S.ev = docs(s); onData(); agSync(); }); listen(mine('documentos'), s => { S.dc = docs(s); onData(); }); listen(mine('chats'), s => { S.chats = docs(s); onData(); }); listen(mine('tarefas'), s => { S.tar = docs(s); onData(); });
+    listen(mine('prazos'), s => { S.prz = docs(s); onData(); if (!S.alertaMostrado) { S.alertaMostrado = true; const u = S.prz.filter(p => p.status !== 'cumprido' && diasAte(p.venc) <= 1).length; if (u) toast(`⚠️ ${u} prazo(s) vencido(s), para hoje ou amanhã. Veja em Prazos.`, true); } });
+    listen(mine('assinaturas'), s => { S.asn = docs(s); onData(); }); listen(mine('honorarios'), s => { S.hon = docs(s); onData(); }); listen(mine('horas'), s => { S.hor = docs(s); onData(); }); listen(mine('modelos'), s => { S.mod = docs(s); onData(); }); listen(mine('notas'), s => { S.nts = docs(s); onData(); }); listen(mine('fichas'), s => { S.fic = docs(s); onData(); });
+    listen(doc(db, 'ajustes', uid), s => { S.aju = s.exists() ? s.data() : {}; onData(); });
+    listen(mine('reunioes'), s => { S.reu = docs(s); onData(); agSync(); }); listen(mine('avaliacoes'), s => { S.avl = docs(s); onData(); avSync(); }); listen(doc(db, 'agendaLivre', uid), s => { S.agl = s.exists() ? s.data() : null; onData(); agSync(); });
+    S.hb = setInterval(() => { if (document.visibilityState === 'visible' && S.assoc) presenca(true); }, 40e3);
   }
 }
 async function boot() {
@@ -1503,7 +2233,7 @@ async function boot() {
   try { const c = await withTimeout(getDoc(doc(db, 'config', 'portal')), 4000); if (c.exists()) { S.config = { ...DEF, ...c.data() }; ['heroTitulo', 'heroTexto', 'termos'].forEach(k => { if (/AAB|Associação dos Advogados/.test(S.config[k] || '')) S.config[k] = DEF[k]; }); } } catch { /* usa o padrão */ }
   publicListeners();
   onAuthStateChanged(auth, user => {
-    stopAll(); S.user = user; S.admin = false; S.assoc = null; S.site = null; S.msgs = []; S.arts = []; S.insc = []; S.cli = []; S.proc = []; S.ev = []; S.tar = []; S.dc = []; S.chats = []; S.chat = null; S.cliente = null; S.roleLoading = false; S.associados = []; S.logins = []; S.sites = []; S.com = [];
+    stopAll(); S.user = user; S.admin = false; S.assoc = null; S.site = null; S.msgs = []; S.arts = []; S.insc = []; S.cli = []; S.proc = []; S.ev = []; S.tar = []; S.prz = []; S.asn = []; S.hon = []; S.hor = []; S.mod = []; S.nts = []; S.fic = []; S.aju = {}; S.presOn = false; S.reu = []; S.avl = []; S.agl = null; S.alertaMostrado = false; S.dc = []; S.chats = []; S.chat = null; S.cliente = null; S.roleLoading = false; S.associados = []; S.logins = []; S.sites = []; S.com = [];
     S.popupPending = false;
     if (user) { S.admin = (user.email || '').toLowerCase() === ADMIN_EMAIL; if (S.admin) attach(user); else S.roleLoading = true; }
     else listen(query(collection(db, 'comunicados'), where('ativo', '==', true), where('publico', '==', true)), s => { S.com = docs(s); onData(); });
@@ -1524,7 +2254,7 @@ async function boot() {
   });
 }
 let deferredInstall = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; const b = $('#instBtn'); if (b) b.hidden = false; });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; const b = $('#instBtn'); if (b) b.hidden = false; if (S.user) instalaAviso(); });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 boot();
 </script>

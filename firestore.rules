@@ -60,7 +60,7 @@ service cloud.firestore {
             && request.resource.data.status == resource.data.status
             && request.resource.data.email == resource.data.email
             && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['nome','telefone','oab','seccional','ultimoAcesso','visto','acessos','siteSlug'])
+                 .hasOnly(['nome','telefone','oab','seccional','ultimoAcesso','visto','acessos','siteSlug','online'])
             && str(request.resource.data.nome, 150)
             && str(request.resource.data.telefone, 40)
             && str(request.resource.data.oab, 20)
@@ -209,7 +209,7 @@ service cloud.firestore {
           || (resource.data.visivelCliente == true && get(procPath()).data.clienteUid == request.auth.uid && clientOk(request.auth.uid)));
         allow create, update: if lawyerOk()
           && get(procPath()).data.advogadoUid == request.auth.uid
-          && str(request.resource.data.texto, 3000) && request.resource.data.visivelCliente is bool;
+          && str(request.resource.data.texto, 3000) && str(request.resource.data.get('explica', ''), 600) && request.resource.data.visivelCliente is bool;
         allow delete: if signed() && get(procPath()).data.advogadoUid == request.auth.uid;
       }
     }
@@ -243,10 +243,50 @@ service cloud.firestore {
           && request.resource.data.advogadoUid == resource.data.advogadoUid
           && request.resource.data.clienteUid == resource.data.clienteUid)
         || (signed() && resource.data.clienteUid == request.auth.uid && clientOk(request.auth.uid)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','linkCliente','obsCliente','enviadoEm'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','linkCliente','obsCliente','enviadoEm','nArquivos'])
+          && request.resource.data.get('nArquivos', 0) <= 6
           && request.resource.data.status == 'enviado'
           && str(request.resource.data.linkCliente, 400) && str(request.resource.data.obsCliente, 300));
       allow delete: if signed() && resource.data.advogadoUid == request.auth.uid;
+
+      // fotos e PDFs enviados pelo cliente (guardados já reduzidos, em texto base64)
+      match /arquivos/{fid} {
+        function dpath() { return /databases/$(database)/documents/documentos/$(did); }
+        allow read: if signed() && (get(dpath()).data.advogadoUid == request.auth.uid
+          || (get(dpath()).data.clienteUid == request.auth.uid && clientOk(request.auth.uid)));
+        allow create: if signed() && get(dpath()).data.clienteUid == request.auth.uid && clientOk(request.auth.uid)
+          && get(dpath()).data.status != 'recebido'
+          && request.resource.data.clienteUid == request.auth.uid
+          && request.resource.data.advogadoUid == get(dpath()).data.advogadoUid
+          && str(request.resource.data.nome, 130) && str(request.resource.data.tipo, 60)
+          && request.resource.data.tipo in ['image/jpeg', 'application/pdf']
+          && request.resource.data.dados is string && request.resource.data.dados.size() <= 720000;
+        allow delete: if signed() && get(dpath()).data.advogadoUid == request.auth.uid;
+      }
+    }
+
+    // assinatura eletrônica simples: o advogado envia o texto, o cliente assina ou recusa (e nada mais)
+    match /assinaturas/{id} {
+      allow read: if signed() && (resource.data.advogadoUid == request.auth.uid
+        || (resource.data.clienteUid == request.auth.uid && clientOk(request.auth.uid)));
+      allow create: if lawyerOk()
+        && request.resource.data.advogadoUid == request.auth.uid
+        && request.resource.data.clienteUid != ''
+        && ownsClient(request.resource.data.clienteUid, request.auth.uid)
+        && request.resource.data.status == 'pendente'
+        && str(request.resource.data.titulo, 160)
+        && request.resource.data.texto is string && request.resource.data.texto.size() <= 20000
+        && request.resource.data.keys().size() <= 20;
+      allow update: if (lawyerOk() && resource.data.advogadoUid == request.auth.uid && resource.data.status == 'pendente'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status == 'cancelado')
+        || (signed() && resource.data.clienteUid == request.auth.uid && clientOk(request.auth.uid) && resource.data.status == 'pendente'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','assinadoAt','assinaturaNome','hash','ua','desenho','motivo'])
+          && request.resource.data.status in ['assinado','recusado']
+          && (request.resource.data.status == 'recusado' || (str(request.resource.data.assinaturaNome, 150) && request.resource.data.assinaturaNome.size() >= 5))
+          && str(request.resource.data.get('desenho', ''), 60000) && str(request.resource.data.get('motivo', ''), 400)
+          && str(request.resource.data.get('ua', ''), 200) && str(request.resource.data.get('hash', ''), 80));
+      allow delete: if signed() && resource.data.advogadoUid == request.auth.uid && resource.data.status != 'assinado';
     }
 
     // conversa advogado ↔ cliente (id do chat = uid do cliente)
@@ -275,6 +315,93 @@ service cloud.firestore {
       }
     }
 
+    // ---- Etapa 1: coleções privadas do advogado (prazos, financeiro, horas, modelos, notas, fichas) ----
+    function donoLeitura() { return signed() && resource.data.advogadoUid == request.auth.uid; }
+    function donoCria() { return lawyerOk() && request.resource.data.advogadoUid == request.auth.uid && request.resource.data.keys().size() <= 30; }
+    function donoEdita() { return lawyerOk() && resource.data.advogadoUid == request.auth.uid && request.resource.data.advogadoUid == resource.data.advogadoUid && request.resource.data.keys().size() <= 30; }
+
+    match /prazos/{id} {
+      allow read, delete: if donoLeitura();
+      allow create: if donoCria() && str(request.resource.data.titulo, 160);
+      allow update: if donoEdita() && str(request.resource.data.titulo, 160);
+    }
+    match /honorarios/{id} {
+      allow delete: if donoLeitura();
+      allow read: if donoLeitura()
+        || (signed() && resource.data.get('visivelCliente', false) == true && resource.data.clienteUid == request.auth.uid && clientOk(request.auth.uid));
+      allow create: if donoCria() && str(request.resource.data.descricao, 160) && request.resource.data.parcelas.size() <= 60;
+      allow update: if donoEdita() && str(request.resource.data.descricao, 160) && request.resource.data.parcelas.size() <= 60;
+    }
+    match /horas/{id} {
+      allow read, delete: if donoLeitura();
+      allow create: if donoCria();
+      allow update: if donoEdita();
+    }
+    match /modelos/{id} {
+      allow read, delete: if donoLeitura();
+      allow create: if donoCria() && str(request.resource.data.titulo, 120) && request.resource.data.corpo.size() <= 20000;
+      allow update: if donoEdita() && str(request.resource.data.titulo, 120) && request.resource.data.corpo.size() <= 20000;
+    }
+    match /notas/{id} {
+      allow read, delete: if donoLeitura();
+      allow create: if donoCria() && request.resource.data.texto.size() <= 1500;
+      allow update: if donoEdita() && request.resource.data.texto.size() <= 1500;
+    }
+    match /fichas/{cid} {
+      allow read, delete: if donoLeitura();
+      allow create: if donoCria();
+      allow update: if donoEdita();
+    }
+    // horários que o advogado libera para o cliente agendar reuniões
+    match /agendaLivre/{uid} {
+      allow read: if signed() && (uid == request.auth.uid
+        || (clientOk(request.auth.uid) && get(clientPath(request.auth.uid)).data.advogadoUid == uid));
+      allow create, update: if lawyerOk() && uid == request.auth.uid && request.resource.data.advogadoUid == request.auth.uid
+        && request.resource.data.get('ocupados', []).size() <= 500;
+    }
+
+    // pedidos de reunião: o cliente solicita e cancela; o advogado confirma ou recusa
+    match /reunioes/{id} {
+      allow read: if signed() && (resource.data.advogadoUid == request.auth.uid
+        || (resource.data.clienteUid == request.auth.uid && clientOk(request.auth.uid)));
+      allow create: if signed() && clientOk(request.auth.uid)
+        && request.resource.data.clienteUid == request.auth.uid
+        && get(clientPath(request.auth.uid)).data.advogadoUid == request.resource.data.advogadoUid
+        && request.resource.data.status == 'pendente'
+        && str(request.resource.data.assunto, 300) && str(request.resource.data.hora, 5) && str(request.resource.data.data, 10)
+        && str(request.resource.data.modo, 20) && str(request.resource.data.clienteNome, 150);
+      allow update: if (lawyerOk() && resource.data.advogadoUid == request.auth.uid
+          && request.resource.data.advogadoUid == resource.data.advogadoUid
+          && request.resource.data.clienteUid == resource.data.clienteUid)
+        || (signed() && resource.data.clienteUid == request.auth.uid && clientOk(request.auth.uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','canceladoAt'])
+          && request.resource.data.status == 'cancelada');
+      allow delete: if signed() && resource.data.advogadoUid == request.auth.uid;
+    }
+
+    // avaliação do atendimento, feita pelo cliente quando o processo é encerrado
+    match /avaliacoes/{pid} {
+      function procAv() { return /databases/$(database)/documents/processos/$(pid); }
+      function avOk() {
+        return signed() && clientOk(request.auth.uid)
+          && request.resource.data.clienteUid == request.auth.uid
+          && get(procAv()).data.clienteUid == request.auth.uid
+          && get(procAv()).data.status == 'encerrado'
+          && request.resource.data.advogadoUid == get(procAv()).data.advogadoUid
+          && request.resource.data.processoId == pid
+          && request.resource.data.nota is int && request.resource.data.nota >= 1 && request.resource.data.nota <= 5
+          && str(request.resource.data.comentario, 600) && str(request.resource.data.clienteNome, 150) && str(request.resource.data.processoTitulo, 200);
+      }
+      allow read: if signed() && (resource.data.advogadoUid == request.auth.uid || resource.data.clienteUid == request.auth.uid);
+      allow create: if avOk();
+      allow update: if avOk() && resource.data.clienteUid == request.auth.uid;
+    }
+
+    match /ajustes/{uid} {
+      allow read: if signed() && uid == request.auth.uid;
+      allow create, update: if lawyerOk() && uid == request.auth.uid && request.resource.data.advogadoUid == request.auth.uid;
+    }
+
     match /tarefas/{tid} {
       allow read, delete: if signed() && resource.data.advogadoUid == request.auth.uid;
       allow create: if lawyerOk() && request.resource.data.advogadoUid == request.auth.uid
@@ -289,8 +416,8 @@ service cloud.firestore {
       allow create: if signed()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.email == mail()
-        && request.resource.data.tipo in ['login','admin']
-        && (request.resource.data.tipo == 'login' || isAdmin());
+        && request.resource.data.tipo in ['login','admin','saida']
+        && (request.resource.data.tipo != 'admin' || isAdmin());
       allow read: if isAdmin();
       allow update, delete: if false;
     }
