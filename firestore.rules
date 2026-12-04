@@ -30,6 +30,12 @@ service cloud.firestore {
     }
 
     // ---------- comunicados (avisos, alertas, publicações, atualizações) ----------
+    // foto de perfil do administrador (somente ele lê e grava)
+    match /perfis/{uid} {
+      allow read, write: if isAdmin() && isMe(uid)
+        && (request.method == 'delete' || (request.resource.data.get('foto', '') is string && request.resource.data.get('foto', '').size() <= 200000));
+    }
+
     // anúncios, parcerias, cupons e agenda publicados pelo administrador
     match /publicacoes/{id} {
       allow read: if isAdmin()
@@ -82,7 +88,8 @@ service cloud.firestore {
             && request.resource.data.status == resource.data.status
             && request.resource.data.email == resource.data.email
             && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['nome','telefone','oab','seccional','ultimoAcesso','visto','acessos','siteSlug','online'])
+                 .hasOnly(['nome','telefone','oab','seccional','ultimoAcesso','visto','acessos','siteSlug','online','foto'])
+                 && request.resource.data.get('foto', '') is string && request.resource.data.get('foto', '').size() <= 200000
             && str(request.resource.data.nome, 150)
             && str(request.resource.data.telefone, 40)
             && str(request.resource.data.oab, 20)

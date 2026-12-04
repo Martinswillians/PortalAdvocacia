@@ -385,6 +385,7 @@ body.light[data-mode=dark] .check input:checked::after{color:var(--on-gold)}
 .pcard .pa{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto;padding-top:.5rem}.off{display:inline-block;background:var(--gold);color:var(--on-gold,#0a0a0a);font-weight:700;padding:.15rem .6rem;font-size:.78rem;letter-spacing:.04em}
 .cupom{border:2px dashed var(--gold);text-align:center;padding:1rem;margin:.6rem 0;font-size:1.6rem;letter-spacing:.18em;font-weight:700;color:var(--gold);user-select:all;word-break:break-all}
 .pbox{border:1px solid var(--border);padding:.8rem;margin-bottom:.9rem}.pbox[hidden]{display:none}.ondeg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}.ondeg b{display:block;font-size:.84rem;margin-bottom:.15rem}.ondeg small{color:var(--muted);font-size:.74rem;line-height:1.5}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -566,7 +567,7 @@ function sideItems() {
   const un = S.msgs.filter(m => !m.lida).length;
   if (S.admin) return [
     ['Painel', [['#/admin', 'Visão geral', 'grid', ''], ['#/admin/associados', 'Advogados', 'users', 'associados', S.associados.filter(a => a.status === 'pendente').length]]],
-    ['Portal', [['#/admin/comunicados', 'Comunicados', 'megaphone', 'comunicados'], ['#/admin/publicacoes', 'Publicações', 'gift', 'publicacoes'], ['#/admin/acessos', 'Acessos', 'activity', 'acessos'], ['#/admin/config', 'Configurações', 'settings', 'config']]]];
+    ['Portal', [['#/admin/comunicados', 'Comunicados', 'megaphone', 'comunicados'], ['#/admin/publicacoes', 'Publicações', 'gift', 'publicacoes'], ['#/admin/acessos', 'Acessos', 'activity', 'acessos'], ['#/admin/config', 'Configurações', 'settings', 'config'], ['#/admin/perfil', 'Meu perfil', 'user', 'perfil']]]];
   return [
     ['Painel', [['#/painel', 'Visão geral', 'grid', '']]],
     ['Gestão', [['#/painel/clientes', 'Clientes', 'users', 'clientes'], ['#/painel/processos', 'Processos', 'scale', 'processo'], ['#/painel/prazos', 'Prazos', 'clock', 'prazos', S.prz.filter(p => p.status !== 'cumprido' && diasAte(p.venc) <= 7).length], ['#/painel/conversas', 'Conversas', 'chat', 'conversas', S.chats.filter(advUnread).length], ['#/painel/agenda', 'Agenda', 'cal', 'agenda', S.reu.filter(r => r.status === 'pendente').length], ['#/painel/tarefas', 'Tarefas', 'check', 'tarefas']]],
@@ -585,7 +586,7 @@ function renderSide() {
   const groups = sideItems().map(([g, its]) => `<div class="grp">${g}</div>` + its.map(([hr, t, ik, k, n]) => { const on = act(k); if (on) title = t; return `<a class="${on ? 'on' : ''}" href="${hr}">${ic(ik)}<span>${t}</span>${n ? `<span class="nb">${n}</span>` : ''}</a>`; }).join('')).join('');
   const slug = S.assoc?.siteSlug;
   sd.innerHTML = `<div class="sb-top"><a class="brand" href="${S.cliente ? '#/cliente' : '#/'}"><img src="icons/icon-192.png" alt="PAB"><div><b>Portal dos</b><small>Advogados do Brasil</small></div></a>
-    <div class="ucard">${avatarH(S.admin ? '' : S.assoc?.foto, nome, 'sm')}<div><b>${esc(nome)}</b><small>${esc(sub)}</small></div></div><nav>${groups}</nav></div>
+    <div class="ucard">${avatarH(S.admin ? S.adminFoto : S.assoc?.foto, nome, 'sm')}<div><b>${esc(nome)}</b><small>${esc(sub)}</small></div></div><nav>${groups}</nav></div>
   <div class="sb-bot"><div class="apar" role="group" aria-label="Aparência">${Object.keys(PALS).map(k => `<button class="pd ${themeGet().pal === k ? 'on' : ''}" data-pal="${k}" title="Paleta ${k}" aria-label="Paleta ${k}" style="background:${PALS[k]}"></button>`).join('')}<button class="md" id="modeBtn" title="Alternar claro/escuro">${ic(themeGet().mode === 'dark' ? 'sun' : 'moon')}${themeGet().mode === 'dark' ? 'Claro' : 'Escuro'}</button></div>${slug && !S.admin ? `<a href="#/a/${esc(slug)}" target="_blank" rel="noopener">${ic('ext')}Ver meu site</a>` : ''}<a href="#/">${ic('globe')}Página inicial do PAB</a><button id="instBtn" hidden>${ic('dl')}Instalar app</button><button id="contaBtn">${ic('key')}Minha conta</button><button id="outBtn" class="out">${ic('out')}Sair</button></div>`;
   const bd = $('#tbBadge'); if (bd && !S.admin) { const n = alertas().length; bd.textContent = n > 9 ? '9+' : n; bd.hidden = !n; }
   const tb = $('#tbBell'); if (tb) tb.onclick = abreAlertas;
@@ -857,11 +858,25 @@ function viewPainel(main) {
   };
   draw(); return { refresh: draw };
 }
+const fotoBloco = () => `<div class="photo-row" style="margin-bottom:1.2rem"><div id="fp"></div><div><label class="btn ghost sm" style="cursor:pointer" id="fl">Escolher foto<input type="file" id="fi" accept="image/*" hidden></label> <button type="button" class="btn ghost sm" id="fr">Remover foto</button><br><small class="hint">A foto é recortada em formato quadrado.</small></div></div>`;
+function fotoCtl(main, nome, get, grava) {
+  const dr = () => { const f = get(); $('#fp', main).innerHTML = avatarH(f, nome()); $('#fl', main).firstChild.textContent = f ? 'Trocar foto' : 'Escolher foto'; $('#fr', main).hidden = !f; }; dr();
+  $('#fi', main).onchange = async e => { const file = e.target.files[0]; e.target.value = ''; if (!file) return; try { await grava(await reduzImg(file, 240, 240, .8, true)); toast('Foto atualizada.'); } catch (x) { toast(x.message || errMsg(x), true); } dr(); };
+  $('#fr', main).onclick = async () => { if (!await confirmBox('Remover a sua foto de perfil?', 'Remover')) return; try { await grava(''); toast('Foto removida.'); } catch (x) { toast(errMsg(x), true); } dr(); };
+  return dr;
+}
+function viewAdminPerfil(main) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Conta</div><h1>Meu <em>perfil</em></h1></div></div><div class="card" style="max-width:640px">${fotoBloco()}<div class="field"><label>E-mail de acesso</label><input value="${esc(S.user.email)}" readonly style="opacity:.6"></div><button class="btn ghost" id="pw">Trocar senha (enviar link por e-mail)</button></div></div>`;
+  const dr = fotoCtl(main, () => 'Administrador', () => S.adminFoto, async d => { await setDoc(doc(db, 'perfis', S.user.uid), { foto: d, atualizadoAt: serverTimestamp() }); S.adminFoto = d; renderSide(); });
+  $('#pw', main).onclick = async () => { try { await sendPasswordResetEmail(auth, S.user.email); toast('Link enviado para ' + S.user.email); } catch (x) { toast(errMsg(x), true); } };
+  return { refresh: dr };
+}
 function viewPerfil(main) {
-  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Conta</div><h1>Meu <em>perfil</em></h1></div></div><form class="card" id="pf" style="max-width:640px"></form></div>`;
-  let loaded = false;
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Conta</div><h1>Meu <em>perfil</em></h1></div></div><div class="card" style="max-width:640px">${fotoBloco()}<form id="pf"></form></div></div>`;
+  let loaded = false, drF = null;
   const draw = () => {
-    const a = S.assoc; if (!a || loaded) return; loaded = true;
+    const a = S.assoc; if (!a) return; if (drF) { drF(); } if (loaded) return; loaded = true;
+    drF = fotoCtl(main, () => S.assoc?.nome || '', () => S.assoc?.foto || '', async d => { await updateDoc(doc(db, 'associados', S.user.uid), { foto: d }); });
     const f = $('#pf', main);
     f.innerHTML = `<div class="row2"><div class="field"><label>Nome completo</label><input name="nome" required maxlength="150" value="${esc(a.nome)}"></div><div class="field"><label>Telefone</label><input name="tel" maxlength="40" value="${esc(a.telefone)}"></div></div>
     <div class="row2"><div class="field"><label>Nº da OAB</label><input name="oab" maxlength="20" value="${esc(a.oab)}"></div><div class="field"><label>Seccional</label><select name="uf"><option value="">UF</option>${UFS.map(u => `<option ${a.seccional === u ? 'selected' : ''}>${u}</option>`).join('')}</select></div></div>
@@ -1372,20 +1387,60 @@ function geraParcelas(total, n, primeiro) {
   const cents = Math.round(total * 100), base = Math.floor(cents / n), resto = cents - base * n;
   return [...Array(n)].map((_, i) => ({ n: i + 1, valor: (base + (i === 0 ? resto : 0)) / 100, venc: somaMeses(primeiro, i), pago: false }));
 }
+function parcelasEnt(total, np, primeiro, entPct) {
+  if (!(entPct > 0)) return geraParcelas(total, np, primeiro);
+  const ent = Math.round(total * entPct) / 100, resto = Math.round((total - ent) * 100) / 100;
+  return [{ n: 1, valor: ent, venc: primeiro, pago: false }, ...geraParcelas(resto, np - 1, somaMeses(primeiro, 1)).map((p, i) => ({ ...p, n: i + 2 }))];
+}
+const pctTxt = v => String(v).replace('.', ',') + '%';
+function resumoPlano(tot, np, ent, prim) {
+  if (!(tot > 0)) return '';
+  if (!(ent > 0)) return `Total ${brl(tot)} em ${np}x de ${brl(tot / np)}, a partir de ${fmtDia(prim)}.`;
+  const e = Math.round(tot * ent) / 100, r = np > 1 ? (tot - e) / (np - 1) : 0;
+  return `Total ${brl(tot)}: entrada de ${brl(e)} (${pctTxt(ent)}) em ${fmtDia(prim)}${np > 1 ? ` + ${np - 1}x de ${brl(r)}` : ''}.`;
+}
 function formHonorario(x) {
-  const n = !x;
+  const n = !x, pc = x?.modalidade === 'percentual';
   openModal(`<h2>${n ? 'Novo contrato de honorários' : 'Editar contrato'}</h2><form id="hf">
     <div class="row2"><div class="field"><label>Cliente</label><select name="c" required>${optCli(x?.clienteUid || '', 'Selecione…')}</select></div><div class="field"><label>Processo (opcional)</label><select name="r">${optProc(x?.processoId || '', 'Sem processo')}</select></div></div>
     <div class="field"><label>Descrição</label><input name="d" required maxlength="160" value="${esc(x?.descricao)}" placeholder="Ex.: Honorários — ação de divórcio"></div>
     <label class="check"><input type="checkbox" name="vc" ${n || x?.visivelCliente ? 'checked' : ''}><span>Mostrar as parcelas ao cliente (ele paga por Pix e baixa o recibo)</span></label>
-    ${n ? `<div class="row3"><div class="field"><label>Valor total (R$)</label><input name="v" required inputmode="decimal" placeholder="3.000,00"></div><div class="field"><label>Nº de parcelas</label><input name="p" type="number" min="1" max="60" value="1"></div><div class="field"><label>1º vencimento</label><input name="i" type="date" value="${addDias(7)}"></div></div><small>Parcelas mensais; você pode ajustar cada uma depois.</small>` : '<small>Para alterar valores e datas, use “Ajustar” em cada parcela.</small>'}
+    ${n ? `<div class="field"><label>Como os honorários serão definidos?</label><select name="md" id="md"><option value="fixo">Valor fixo</option><option value="percentual">Percentual (% do valor da causa ou do resultado)</option></select></div>
+    <div id="bp" hidden><div class="row2"><div class="field"><label>Percentual (%)</label><input name="pc" inputmode="decimal" placeholder="30"></div><div class="field"><label>Base de cálculo (R$)</label><input name="bs" inputmode="decimal" placeholder="Valor da causa ou proveito esperado"></div></div>
+      <div class="field"><label>Cobrança</label><select name="fm" id="fm"><option value="parcelar">Parcelar já (valor calculado agora)</option><option value="exito">Só no êxito — definir o valor ao final</option></select></div></div>
+    <div id="bf"><div class="field"><label>Valor total (R$)</label><input name="v" inputmode="decimal" placeholder="3.000,00"></div></div>
+    <div id="bq"><div class="row3"><div class="field"><label>Entrada (% do total)</label><input name="en" inputmode="decimal" placeholder="0"></div><div class="field"><label>Nº de parcelas</label><input name="p" type="number" min="1" max="60" value="1"></div><div class="field"><label>1º vencimento</label><input name="i" type="date" value="${addDias(7)}"></div></div><small>Com entrada, ela é a 1ª parcela; as demais são mensais. Você pode ajustar cada parcela depois.</small></div>
+    <div class="pbox" id="pvw" style="margin-top:.8rem;font-size:.82rem"></div>`
+      : `<div class="pbox" style="font-size:.82rem;line-height:1.6">${pc ? `<b>Percentual:</b> ${pctTxt(x.percentual)}${x.base ? ' sobre ' + brl(x.base) : ''}${x.aguardaExito ? '<br>Aguardando o resultado: use “Definir resultado” no contrato para gerar as parcelas.' : ''}<br>` : ''}Para alterar valores e datas, use “Ajustar” em cada parcela.</div>`}
     <p class="msg-err" id="he"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Salvar</button></div></form>`,
-  (m, close) => { $('[data-no]', m).onclick = close; $('#hf', m).onsubmit = async e => { e.preventDefault(); const f = e.target;
+  (m, close) => { $('[data-no]', m).onclick = close; const f = $('#hf', m);
+    const calc = () => { const per = f.md.value === 'percentual', ex = per && f.fm.value === 'exito', tot = per ? Math.round(num(f.bs.value) * (num(f.pc.value) || 0)) / 100 : num(f.v.value);
+      $('#bp', m).hidden = !per; $('#bf', m).hidden = per; $('#bq', m).hidden = ex;
+      $('#pvw', m).innerHTML = ex ? `Honorários de êxito: <b>${pctTxt(num(f.pc.value) || 0)}</b> do valor efetivamente obtido${num(f.bs.value) > 0 ? ` (estimativa: ${brl(tot)})` : ''}. As parcelas serão geradas quando você definir o resultado.` : (per && tot > 0 ? `<b>${pctTxt(num(f.pc.value))}</b> de ${brl(num(f.bs.value))} = <b>${brl(tot)}</b><br>` : '') + (resumoPlano(tot, Math.max(1, +f.p.value || 1), num(f.en.value) || 0, f.i.value) || '<span style="color:var(--muted)">Preencha os valores para ver o resumo.</span>'); };
+    if (n) { f.addEventListener('input', calc); f.addEventListener('change', calc); calc(); }
+    f.onsubmit = async e => { e.preventDefault();
     try { const cl = S.cli.find(c => c.id === f.c.value); if (!cl) throw new Error('Selecione o cliente.');
-      const d = { clienteUid: cl.id, clienteNome: cl.nome, processoId: f.r.value, descricao: f.d.value.trim(), visivelCliente: f.vc.checked, pix: pixSnap(), advNome: S.assoc?.nome || '', advOab: S.assoc?.oab ? S.assoc.oab + (S.assoc.seccional ? '/' + S.assoc.seccional : '') : '', atualizadoAt: serverTimestamp() }; if (d.visivelCliente && !d.pix) toast('Cadastre sua chave Pix em “Pix e valores” para o cliente poder pagar.', true);
-      if (n) { const tot = num(f.v.value), np = Math.max(1, Math.min(60, Number(f.p.value) || 1)); if (!(tot > 0)) throw new Error('Informe o valor total.'); if (!f.i.value) throw new Error('Informe o 1º vencimento.');
-        await addDoc(collection(db, 'honorarios'), { ...d, total: tot, parcelas: geraParcelas(tot, np, f.i.value), advogadoUid: S.user.uid, criadoAt: serverTimestamp() }); } else await updateDoc(doc(db, 'honorarios', x.id), d);
+      const d = { clienteUid: cl.id, clienteNome: cl.nome, processoId: f.r.value, descricao: f.d.value.trim(), visivelCliente: f.vc.checked, pix: pixSnap(), marca: marcaSnap(), advNome: S.assoc?.nome || '', advOab: S.assoc?.oab ? S.assoc.oab + (S.assoc.seccional ? '/' + S.assoc.seccional : '') : '', atualizadoAt: serverTimestamp() }; if (d.visivelCliente && !d.pix) toast('Cadastre sua chave Pix em “Pix e valores” para o cliente poder pagar.', true);
+      if (n) { const per = f.md.value === 'percentual', ex = per && f.fm.value === 'exito', pct = num(f.pc.value), base = num(f.bs.value), ent = num(f.en.value) || 0, np = Math.max(1, Math.min(60, Number(f.p.value) || 1));
+        if (per && !(pct > 0 && pct <= 100)) throw new Error('Informe um percentual entre 0 e 100.');
+        const ex2 = { modalidade: per ? 'percentual' : 'fixo' }; if (per) { ex2.percentual = pct; ex2.base = base || 0; }
+        if (ex) { await addDoc(collection(db, 'honorarios'), { ...d, ...ex2, aguardaExito: true, total: 0, parcelas: [], advogadoUid: S.user.uid, criadoAt: serverTimestamp() }); close(); return toast('Contrato salvo. Defina o resultado quando houver êxito.'); }
+        const tot = per ? Math.round(base * pct) / 100 : num(f.v.value); if (!(tot > 0)) throw new Error(per ? 'Informe a base de cálculo.' : 'Informe o valor total.'); if (!f.i.value) throw new Error('Informe o 1º vencimento.');
+        if (ent < 0 || ent >= 100) throw new Error('A entrada deve ficar entre 0% e 99%.'); if (ent > 0 && np < 2) throw new Error('Com entrada, use 2 ou mais parcelas (a entrada conta como a 1ª).');
+        await addDoc(collection(db, 'honorarios'), { ...d, ...ex2, entradaPct: ent, total: tot, parcelas: parcelasEnt(tot, np, f.i.value, ent), advogadoUid: S.user.uid, criadoAt: serverTimestamp() }); } else await updateDoc(doc(db, 'honorarios', x.id), d);
       close(); toast('Contrato salvo.'); } catch (z) { $('#he', m).textContent = errMsg(z); } }; });
+}
+function modalExito(x) {
+  openModal(`<h2>Definir resultado</h2><p style="font-size:.82rem;line-height:1.6;margin-bottom:.8rem">${esc(x.descricao)} · ${esc(x.clienteNome)}<br>Informe o valor efetivamente obtido para calcular os honorários de ${pctTxt(x.percentual)}.</p><form id="xf">
+    <div class="row2"><div class="field"><label>Valor obtido (R$)</label><input name="b" inputmode="decimal" required value="${x.base ? String(x.base).replace('.', ',') : ''}"></div><div class="field"><label>Percentual (%)</label><input name="pc" inputmode="decimal" required value="${String(x.percentual).replace('.', ',')}"></div></div>
+    <div class="row3"><div class="field"><label>Entrada (% do total)</label><input name="en" inputmode="decimal" value="${x.entradaPct || ''}" placeholder="0"></div><div class="field"><label>Nº de parcelas</label><input name="p" type="number" min="1" max="60" value="1"></div><div class="field"><label>1º vencimento</label><input name="i" type="date" value="${addDias(7)}"></div></div>
+    <div class="pbox" id="xv" style="font-size:.82rem"></div><p class="msg-err" id="xe"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">Gerar parcelas</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; const f = $('#xf', m), tot = () => Math.round(num(f.b.value) * (num(f.pc.value) || 0)) / 100;
+    const pv = () => { $('#xv', m).innerHTML = tot() > 0 ? `<b>${pctTxt(num(f.pc.value))}</b> de ${brl(num(f.b.value))} = <b>${brl(tot())}</b><br>${resumoPlano(tot(), Math.max(1, +f.p.value || 1), num(f.en.value) || 0, f.i.value)}` : ''; };
+    f.addEventListener('input', pv); pv();
+    f.onsubmit = async e => { e.preventDefault(); const t = tot(), np = Math.max(1, Math.min(60, +f.p.value || 1)), en = num(f.en.value) || 0;
+      try { if (!(t > 0)) throw new Error('Informe o valor obtido.'); if (en < 0 || en >= 100) throw new Error('A entrada deve ficar entre 0% e 99%.'); if (en > 0 && np < 2) throw new Error('Com entrada, use 2 ou mais parcelas.');
+        await updateDoc(doc(db, 'honorarios', x.id), { base: num(f.b.value), percentual: num(f.pc.value), entradaPct: en, total: t, parcelas: parcelasEnt(t, np, f.i.value, en), aguardaExito: false, atualizadoAt: serverTimestamp() }); close(); toast('Parcelas geradas.'); } catch (z) { $('#xe', m).textContent = errMsg(z); } }; });
 }
 function modalPix(x, i) {
   const pc = x.parcelas[i], a = S.aju || {};
@@ -1420,12 +1475,12 @@ function mountFinanceiro(main) {
     $('#fl', main).innerHTML = [['todos', 'Todos'], ['atraso', 'Em atraso'], ['aberto', 'A vencer'], ['pago', 'Pagos']].map(([k, n]) => `<button type="button" data-f="${k}" class="${f === k ? 'on' : ''}">${n}</button>`).join('');
     const l = [...S.hon].filter(x => f === 'todos' || (x.parcelas || []).some(p => parcStatus(p) === f)).sort((a, b) => ms(b.criadoAt) - ms(a.criadoAt));
     $('#ls', main).innerHTML = l.length ? l.map(x => { const ps = x.parcelas || [], pagas = ps.filter(p => p.pago).length, tot = ps.reduce((s, p) => s + p.valor, 0);
-      return `<div class="card" style="margin-bottom:1rem" data-h="${x.id}"><div style="display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:flex-start"><div><h3 style="font-size:1.25rem">${esc(x.descricao)}</h3><p style="font-size:.78rem;color:var(--muted)">${esc(x.clienteNome)}${x.processoId ? ' · ' + esc(procNome(x.processoId)) : ''} · ${brl(tot)} em ${ps.length}x · ${pagas}/${ps.length} pagas</p></div><div class="acts"><button class="btn ghost sm" data-a="ed">Editar</button><button class="btn danger sm" data-a="del">Excluir</button></div></div>
+      return `<div class="card" style="margin-bottom:1rem" data-h="${x.id}"><div style="display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:flex-start"><div><h3 style="font-size:1.25rem">${esc(x.descricao)}</h3><p style="font-size:.78rem;color:var(--muted)">${esc(x.clienteNome)}${x.processoId ? ' · ' + esc(procNome(x.processoId)) : ''} · ${x.aguardaExito ? `${pctTxt(x.percentual)} sobre o valor obtido${x.base ? ' · estimativa ' + brl(Math.round(x.base * x.percentual) / 100) : ''} · <b>aguardando êxito</b>` : (x.modalidade === 'percentual' ? `${pctTxt(x.percentual)} de ${brl(x.base)} = ` : '') + `${brl(tot)} em ${ps.length}x · ${pagas}/${ps.length} pagas`}</p></div><div class="acts">${x.aguardaExito ? '<button class="btn sm" data-a="ex">Definir resultado</button>' : ''}<button class="btn ghost sm" data-a="ed">Editar</button><button class="btn danger sm" data-a="del">Excluir</button></div></div>
         <div class="mini" style="margin-top:.6rem">${ps.map((p, i) => { const s = parcStatus(p), vis = f === 'todos' || f === s; return !vis ? '' : `<div><span>${p.n}/${ps.length} · ${brl(p.valor)} · ${fmtDia(p.venc)} <span class="chip ${s === 'pago' ? 's-ok' : s === 'atraso' ? 's-bad' : 's-info'}">${s === 'pago' ? 'paga' + (p.pagoEm ? ' em ' + fmtDia(p.pagoEm) : '') : s === 'atraso' ? 'em atraso' : 'a vencer'}</span></span><span class="acts" data-i="${i}">${p.pago ? '<button class="btn ghost sm" data-a="un">Desfazer</button>' : '<button class="btn ghost sm" data-a="px">Pix</button><button class="btn ghost sm" data-a="pg">Marcar paga</button><button class="btn ghost sm" data-a="aj">Ajustar</button>'}</span></div>`; }).join('')}</div></div>`; }).join('')
       : '<div class="empty"><b>Nenhum contrato de honorários</b>Clique em “Novo contrato” para gerar as parcelas e cobrar por Pix.</div>'; };
   $('#nv', main).onclick = () => formHonorario(null); $('#aj', main).onclick = formAjustes;
   main.onclick = async e => { const fb = e.target.closest('[data-f]'); if (fb) { f = fb.dataset.f; return draw(); } const b = e.target.closest('[data-a]'); if (!b) return; const x = S.hon.find(z => z.id === b.closest('[data-h]').dataset.h); if (!x) return; const i = Number(b.closest('[data-i]')?.dataset.i);
-    try { if (b.dataset.a === 'ed') formHonorario(x); else if (b.dataset.a === 'px') modalPix(x, i); else if (b.dataset.a === 'pg') modalPaga(x, i); else if (b.dataset.a === 'aj') modalAjusta(x, i);
+    try { if (b.dataset.a === 'ed') formHonorario(x); else if (b.dataset.a === 'ex') modalExito(x); else if (b.dataset.a === 'px') modalPix(x, i); else if (b.dataset.a === 'pg') modalPaga(x, i); else if (b.dataset.a === 'aj') modalAjusta(x, i);
       else if (b.dataset.a === 'un') { const ps = x.parcelas.map(p => ({ ...p })); ps[i] = { n: ps[i].n, valor: ps[i].valor, venc: ps[i].venc, pago: false }; await updateDoc(doc(db, 'honorarios', x.id), { parcelas: ps, atualizadoAt: serverTimestamp() }); }
       else if (b.dataset.a === 'del' && await confirmBox(`Excluir o contrato “${esc(x.descricao)}” e todas as parcelas?`, 'Excluir')) await deleteDoc(doc(db, 'honorarios', x.id)); } catch (z) { toast(errMsg(z), true); } };
   draw(); return { refresh: draw };
@@ -1573,13 +1628,312 @@ Eu, {{cliente_nome}}, {{cliente_nacionalidade}}, {{cliente_estado_civil}}, {{cli
 ______________________________________
 {{cliente_nome}}` }
 ];
+/* ---- modelos adicionais ---- */
+MOD_PADRAO.push(
+  { id: 'd_subst', titulo: 'Substabelecimento com reserva de poderes', corpo: `SUBSTABELECIMENTO COM RESERVA DE PODERES
+
+SUBSTABELECENTE: {{advogado_nome}}, advogado(a), {{advogado_oab}}, com escritório em {{advogado_endereco}}.
+
+SUBSTABELECIDO(A): {{substabelecido_nome}}, advogado(a), inscrito(a) na OAB sob o nº {{substabelecido_oab}}, com escritório em {{substabelecido_endereco}}.
+
+Pelo presente instrumento, o(a) SUBSTABELECENTE, na qualidade de procurador(a) de {{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}}, SUBSTABELECE, COM RESERVA DE IGUAIS PODERES, ao(à) SUBSTABELECIDO(A) os poderes que lhe foram outorgados, para atuar em: {{processo_titulo}} {{processo_numero}}, perante {{processo_orgao}}.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{advogado_nome}} – {{advogado_oab}}` },
+  { id: 'd_prev', titulo: 'Procuração — fins previdenciários (INSS)', corpo: `PROCURAÇÃO PARA FINS PREVIDENCIÁRIOS
+
+OUTORGANTE: {{cliente_nome}}, {{cliente_nacionalidade}}, {{cliente_estado_civil}}, {{cliente_profissao}}, CPF nº {{cliente_cpf}}, RG nº {{cliente_rg}}, residente e domiciliado(a) em {{cliente_endereco}}, e-mail {{cliente_email}}.
+
+OUTORGADO(A): {{advogado_nome}}, advogado(a), {{advogado_oab}}, com escritório em {{advogado_endereco}}.
+
+PODERES: O(A) OUTORGANTE confere ao(à) OUTORGADO(A) poderes para representá-lo(a) perante o Instituto Nacional do Seguro Social (INSS), podendo requerer, acompanhar e cumprir exigências de benefícios, realizar cadastro e acessar o aplicativo e o portal “Meu INSS”, solicitar vistas e cópias de processos administrativos, interpor recursos, receber comunicações, assinar requerimentos e declarações, bem como os poderes da cláusula ad judicia et extra para o foro em geral, podendo substabelecer com ou sem reserva de poderes.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{cliente_nome}}` },
+  { id: 'd_resid', titulo: 'Declaração de residência', corpo: `DECLARAÇÃO DE RESIDÊNCIA
+
+Eu, {{cliente_nome}}, {{cliente_nacionalidade}}, {{cliente_estado_civil}}, {{cliente_profissao}}, CPF nº {{cliente_cpf}}, RG nº {{cliente_rg}}, DECLARO, sob as penas da lei, inclusive a do art. 299 do Código Penal, que resido e sou domiciliado(a) no endereço: {{cliente_endereco}}.
+
+Por ser expressão da verdade, firmo a presente declaração.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{cliente_nome}}` },
+  { id: 'd_servicos', titulo: 'Contrato de prestação de serviços (geral)', corpo: `CONTRATO DE PRESTAÇÃO DE SERVIÇOS
+
+CONTRATANTE: {{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}}, residente/sediado(a) em {{cliente_endereco}}.
+CONTRATADO(A): {{advogado_nome}}, {{advogado_oab}}, com escritório em {{advogado_endereco}}.
+
+CLÁUSULA 1ª – DO OBJETO. O(A) CONTRATADO(A) prestará ao CONTRATANTE os seguintes serviços: {{objeto}}.
+
+CLÁUSULA 2ª – DO PREÇO. Pelos serviços, o CONTRATANTE pagará {{valor_honorarios}}, da seguinte forma: {{forma_pagamento}}.
+
+CLÁUSULA 3ª – DO PRAZO. O contrato vigorará por {{prazo_vigencia}}, a contar da data de sua assinatura, podendo ser renovado por acordo escrito entre as partes.
+
+CLÁUSULA 4ª – DAS OBRIGAÇÕES. O CONTRATANTE fornecerá as informações e os documentos necessários, e o(a) CONTRATADO(A) executará os serviços com zelo e diligência, mantendo o CONTRATANTE informado.
+
+CLÁUSULA 5ª – DA CONFIDENCIALIDADE. As partes comprometem-se a manter sigilo sobre as informações trocadas em razão deste contrato, nos termos da Lei nº 8.906/94 e da Lei nº 13.709/2018 (LGPD).
+
+CLÁUSULA 6ª – DA RESCISÃO. Qualquer das partes poderá rescindir o contrato mediante aviso escrito com {{aviso_previo}} dias de antecedência, pagando-se o valor proporcional aos serviços já prestados.
+
+CLÁUSULA 7ª – DO FORO. Fica eleito o foro da comarca de {{foro_cidade}}.
+
+{{data_extenso}}.
+
+
+______________________________________          ______________________________________
+{{cliente_nome}}                                {{advogado_nome}}` },
+  { id: 'd_hon_exito', titulo: 'Contrato de honorários — êxito (percentual)', corpo: `CONTRATO DE HONORÁRIOS ADVOCATÍCIOS POR ÊXITO
+
+CONTRATANTE: {{cliente_nome}}, {{cliente_nacionalidade}}, {{cliente_estado_civil}}, {{cliente_profissao}}, CPF/CNPJ nº {{cliente_cpf}}, RG nº {{cliente_rg}}, residente em {{cliente_endereco}}.
+CONTRATADO(A): {{advogado_nome}}, advogado(a), {{advogado_oab}}, com escritório em {{advogado_endereco}}.
+
+CLÁUSULA 1ª – DO OBJETO. O(A) CONTRATADO(A) patrocinará os interesses do CONTRATANTE na seguinte demanda: {{processo_titulo}} {{processo_numero}}.
+
+CLÁUSULA 2ª – DOS HONORÁRIOS. Os honorários contratuais correspondem a {{percentual}}% (por cento) sobre o proveito econômico efetivamente obtido pelo CONTRATANTE, seja por sentença, acordo ou qualquer outra forma de solução, {{entrada_inicial}}. Os honorários serão devidos somente em caso de êxito, no prazo de {{prazo_pagamento}} após o efetivo recebimento dos valores.
+
+CLÁUSULA 3ª – DA SUCUMBÊNCIA. Os honorários de sucumbência pertencem ao advogado, nos termos do art. 23 da Lei nº 8.906/94, e não se confundem com os honorários contratuais.
+
+CLÁUSULA 4ª – DAS DESPESAS. Custas, perícias, diligências e demais despesas do processo correm por conta do CONTRATANTE, salvo ajuste diverso por escrito.
+
+CLÁUSULA 5ª – DO ACORDO E DA RESCISÃO. Em caso de acordo, desistência ou revogação do mandato sem justa causa, serão devidos os honorários pactuados sobre o valor do acordo ou do benefício pretendido, proporcionalmente ao trabalho realizado.
+
+CLÁUSULA 6ª – DO RESULTADO. O(A) CONTRATADO(A) não garante resultado, por se tratar de obrigação de meio.
+
+CLÁUSULA 7ª – DO FORO. Fica eleito o foro da comarca de {{foro_cidade}}.
+
+{{data_extenso}}.
+
+
+______________________________________          ______________________________________
+{{cliente_nome}}                                {{advogado_nome}}` },
+  { id: 'd_aditivo', titulo: 'Aditivo contratual', corpo: `TERMO ADITIVO AO CONTRATO
+
+Pelo presente instrumento, {{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}} (CONTRATANTE), e {{advogado_nome}}, {{advogado_oab}} (CONTRATADO(A)), resolvem ADITAR o contrato firmado em {{data_contrato}}, nos seguintes termos:
+
+CLÁUSULA 1ª. Fica alterada a cláusula {{clausula_alterada}}, que passa a ter a seguinte redação: {{nova_redacao}}.
+
+CLÁUSULA 2ª. Permanecem inalteradas e em pleno vigor as demais cláusulas do contrato original.
+
+{{data_extenso}}.
+
+
+______________________________________          ______________________________________
+{{cliente_nome}}                                {{advogado_nome}}` },
+  { id: 'd_distrato', titulo: 'Distrato de contrato', corpo: `INSTRUMENTO DE DISTRATO
+
+{{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}} (CONTRATANTE), e {{advogado_nome}}, {{advogado_oab}} (CONTRATADO(A)), têm entre si justo o DISTRATO do contrato firmado em {{data_contrato}}, mediante as cláusulas seguintes:
+
+CLÁUSULA 1ª. As partes resolvem, de comum acordo, rescindir o contrato referido, que deixa de produzir efeitos a partir de {{data_efeito}}.
+
+CLÁUSULA 2ª. Os valores devidos até a presente data são: {{valores_pendentes}}.
+
+CLÁUSULA 3ª. Com o cumprimento da cláusula anterior, as partes dão-se plena, geral e irrevogável quitação, nada mais tendo a reclamar uma da outra em relação ao contrato.
+
+{{data_extenso}}.
+
+
+______________________________________          ______________________________________
+{{cliente_nome}}                                {{advogado_nome}}` },
+  { id: 'd_acordo', titulo: 'Termo de acordo extrajudicial', corpo: `TERMO DE ACORDO EXTRAJUDICIAL
+
+PRIMEIRO(A) ACORDANTE: {{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}}, residente em {{cliente_endereco}}, representado(a) por {{advogado_nome}}, {{advogado_oab}}.
+SEGUNDO(A) ACORDANTE: {{outra_parte_nome}}, CPF/CNPJ nº {{outra_parte_cpf}}, residente em {{outra_parte_endereco}}.
+
+As partes, de comum acordo, com o objetivo de prevenir ou encerrar litígio referente a {{objeto_acordo}}, ajustam o seguinte:
+
+CLÁUSULA 1ª. {{condicoes_acordo}}.
+
+CLÁUSULA 2ª. O descumprimento de qualquer cláusula ensejará multa de {{multa}}, sem prejuízo das perdas e danos.
+
+CLÁUSULA 3ª. Cumprido o acordo, as partes dão-se mútua e plena quitação quanto ao objeto deste termo.
+
+CLÁUSULA 4ª. As partes poderão submeter este termo à homologação judicial, que lhe conferirá força de título executivo (art. 515, III, do CPC), ou valer-se dele como título executivo extrajudicial, desde que subscrito por duas testemunhas (art. 784, III, do CPC).
+
+{{data_extenso}}.
+
+
+______________________________________          ______________________________________
+{{cliente_nome}}                                {{outra_parte_nome}}
+
+______________________________________          ______________________________________
+Testemunha 1 (nome e CPF)                       Testemunha 2 (nome e CPF)` },
+  { id: 'd_cobranca', titulo: 'Carta de cobrança extrajudicial', corpo: `CARTA DE COBRANÇA EXTRAJUDICIAL
+
+Ao(À) Sr(a). {{notificado_nome}}
+{{notificado_endereco}}
+
+Prezado(a) Senhor(a),
+
+Na qualidade de advogado(a) de {{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}}, venho, respeitosamente, informar que consta em aberto o débito abaixo:
+
+Origem do débito: {{divida_descricao}}
+Valor original: {{valor_divida}}
+Vencimento: {{vencimento_original}}
+
+Solicito a regularização no prazo de {{prazo_dias}} dias, a contar do recebimento desta, mediante {{forma_pagamento}}. Caso já tenha efetuado o pagamento, pedimos a gentileza de enviar o comprovante.
+
+Persistindo a inadimplência, serão adotadas as medidas judiciais cabíveis, com a cobrança de juros, correção monetária, multa contratual e honorários advocatícios.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{advogado_nome}} – {{advogado_oab}}` },
+  { id: 'd_recibo', titulo: 'Recibo de honorários', corpo: `RECIBO DE HONORÁRIOS ADVOCATÍCIOS
+
+Valor: {{valor}}
+
+Recebi de {{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}}, a quantia de {{valor}} ({{valor_extenso}}), referente a {{referente_a}}, {{processo_titulo}} {{processo_numero}}.
+
+Pelo que dou plena e geral quitação do valor recebido.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{advogado_nome}} – {{advogado_oab}}` },
+  { id: 'd_quit', titulo: 'Termo de quitação', corpo: `TERMO DE QUITAÇÃO
+
+Eu, {{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}}, residente em {{cliente_endereco}}, DECLARO ter recebido de {{pagador_nome}} a quantia de {{valor}}, referente a {{referente_a}}, dando-lhe PLENA, GERAL E IRREVOGÁVEL QUITAÇÃO, para nada mais reclamar, a qualquer título, em relação ao objeto deste termo.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{cliente_nome}}` },
+  { id: 'd_nda', titulo: 'Termo de confidencialidade (NDA)', corpo: `TERMO DE CONFIDENCIALIDADE
+
+PARTE DIVULGADORA: {{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}}.
+PARTE RECEPTORA: {{receptora_nome}}, CPF/CNPJ nº {{receptora_cpf}}.
+
+CLÁUSULA 1ª. A PARTE RECEPTORA compromete-se a manter em sigilo todas as informações, documentos e dados a que tiver acesso em razão de {{finalidade}}, não podendo divulgá-los, reproduzi-los ou utilizá-los para fim diverso, sem autorização escrita da PARTE DIVULGADORA.
+
+CLÁUSULA 2ª. Não se consideram confidenciais as informações de domínio público ou cuja divulgação seja exigida por lei ou ordem judicial, hipótese em que a PARTE RECEPTORA avisará previamente a PARTE DIVULGADORA.
+
+CLÁUSULA 3ª. O dever de sigilo vigora durante a relação entre as partes e por {{prazo_sigilo}} após o seu término.
+
+CLÁUSULA 4ª. O descumprimento sujeita a PARTE RECEPTORA ao pagamento de multa de {{multa}}, sem prejuízo de indenização por perdas e danos.
+
+{{data_extenso}}.
+
+
+______________________________________          ______________________________________
+{{cliente_nome}}                                {{receptora_nome}}` },
+  { id: 'd_renuncia', titulo: 'Renúncia ao mandato (comunicação ao cliente)', corpo: `COMUNICAÇÃO DE RENÚNCIA AO MANDATO
+
+Ao(À) Sr(a). {{cliente_nome}}
+{{cliente_endereco}}
+
+Prezado(a) Cliente,
+
+Comunico que, por {{motivo_renuncia}}, RENUNCIO, nesta data, ao mandato que me foi outorgado para atuar em: {{processo_titulo}} {{processo_numero}}.
+
+Nos termos do art. 112 do Código de Processo Civil e do art. 5º, § 3º, da Lei nº 8.906/94, continuarei a representá-lo(a) pelo prazo de 10 (dez) dias contados da ciência desta comunicação, a fim de evitar prejuízo. Recomendo a constituição de novo advogado dentro desse prazo.
+
+Coloco-me à disposição para entregar toda a documentação e informações do caso ao novo patrono.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{advogado_nome}} – {{advogado_oab}}
+
+Ciente em ____/____/______: ______________________________________
+{{cliente_nome}}` },
+  { id: 'd_preposto', titulo: 'Carta de preposição (audiência)', corpo: `CARTA DE PREPOSIÇÃO
+
+{{cliente_nome}}, CPF/CNPJ nº {{cliente_cpf}}, nos autos do processo {{processo_titulo}} {{processo_numero}}, em trâmite perante {{processo_orgao}}, nomeia como seu PREPOSTO(A) {{preposto_nome}}, CPF nº {{preposto_cpf}}, para comparecer à audiência designada para {{data_audiencia}}, com poderes para prestar depoimento pessoal, conciliar, transigir e praticar os demais atos necessários à defesa dos interesses do(a) outorgante.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{cliente_nome}}` },
+  { id: 'd_req', titulo: 'Requerimento administrativo', corpo: `REQUERIMENTO ADMINISTRATIVO
+
+Ao(À) Ilmo(a). Sr(a). {{destinatario}}
+{{orgao_destino}}
+
+{{cliente_nome}}, {{cliente_nacionalidade}}, {{cliente_estado_civil}}, {{cliente_profissao}}, CPF nº {{cliente_cpf}}, RG nº {{cliente_rg}}, residente em {{cliente_endereco}}, por intermédio de seu(sua) advogado(a) {{advogado_nome}}, {{advogado_oab}}, vem, respeitosamente, REQUERER:
+
+{{pedido}}
+
+FUNDAMENTOS: {{fundamentos}}.
+
+Requer, ainda, que as comunicações sejam encaminhadas ao e-mail {{advogado_email}}.
+
+Nestes termos, pede deferimento.
+
+{{data_extenso}}.
+
+
+______________________________________
+{{advogado_nome}} – {{advogado_oab}}` }
+);
+const CAT_MOD = { d_proc: 'Procurações e declarações', d_subst: 'Procurações e declarações', d_prev: 'Procurações e declarações', d_decl: 'Procurações e declarações', d_resid: 'Procurações e declarações', d_preposto: 'Procurações e declarações',
+  d_hon: 'Contratos', d_hon_exito: 'Contratos', d_servicos: 'Contratos', d_aditivo: 'Contratos', d_distrato: 'Contratos', d_nda: 'Contratos',
+  d_notif: 'Extrajudicial e cobrança', d_cobranca: 'Extrajudicial e cobrança', d_acordo: 'Extrajudicial e cobrança', d_renuncia: 'Extrajudicial e cobrança', d_req: 'Extrajudicial e cobrança',
+  d_recibo: 'Recibos e quitação', d_quit: 'Recibos e quitação' };
+MOD_PADRAO.forEach(m => { m.cat = CAT_MOD[m.id] || 'Outros'; });
+const CATS_MOD = ['Procurações e declarações', 'Contratos', 'Extrajudicial e cobrança', 'Recibos e quitação'];
+
+/* ---- timbre e marca d'água do escritório ---- */
+const okImgD = s => typeof s === 'string' && /^data:image\//.test(s);
+const getMarca = () => { const a = S.aju || {}, s = S.assoc || {};
+  return { esc: a.escNome || '', adv: s.nome || '', oab: s.oab ? `OAB/${s.seccional || ''} nº ${s.oab}`.replace('/ ', '/') : '', rodape: a.escRodape ?? [S.site?.contato?.endereco, s.telefone, S.user?.email].filter(Boolean).join(' · '),
+    wm: a.wmAtivo !== false, wmTipo: a.wmTipo || 'texto', wmTexto: a.wmTexto || a.escNome || s.nome || 'PAB', wmLogo: a.wmLogo || '', wmOpac: a.wmOpac || 8, timbre: a.timbre !== false }; };
+const marcaSnap = () => { const m = getMarca(); return { esc: m.esc.slice(0, 120), adv: m.adv.slice(0, 120), oab: m.oab.slice(0, 60), rodape: String(m.rodape || '').slice(0, 220), wm: m.wm, wmTipo: 'texto', wmTexto: String(m.wmTexto).slice(0, 80), wmOpac: m.wmOpac, timbre: m.timbre }; };
+function marcaHtml(mk) { if (!mk.wm) return ''; const o = Math.max(3, Math.min(30, +mk.wmOpac || 8)) / 100; return `<div class="wm">${mk.wmTipo === 'logo' && okImgD(mk.wmLogo) ? `<img src="${esc(mk.wmLogo)}" alt="" style="opacity:${o}">` : `<span style="opacity:${o}">${esc(mk.wmTexto || '')}</span>`}</div>`; }
+const timbreHd = mk => mk.timbre ? `<div class="hd"><b>${esc(mk.esc || mk.adv)}</b>${mk.esc && mk.adv ? `<br>${esc(mk.adv)}` : ''}${mk.oab ? ` · ${esc(mk.oab)}` : ''}</div>` : '';
+const timbreFt = mk => mk.timbre && mk.rodape ? `<div class="ft">${esc(mk.rodape)}</div>` : '';
+const CSS_DOC = `@page{size:A4;margin:2cm 2.2cm}*{box-sizing:border-box}body{margin:0;font:12pt/1.7 "Times New Roman",serif;color:#000}.wm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;overflow:hidden}.wm span{font:700 72pt/1.1 Georgia,serif;transform:rotate(-32deg);text-align:center;color:#000;max-width:92%;word-break:break-word}.wm img{max-width:62%;max-height:62%}table.pg{width:100%;height:25.4cm;border-collapse:collapse;position:relative;z-index:1}table.pg td{padding:0}table.pg tbody td{vertical-align:top}table.pg thead td,table.pg tfoot td{height:1px}.hd{border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:16px;font:600 10pt/1.45 Georgia,serif;color:#222;letter-spacing:.05em;text-transform:uppercase}.ft{border-top:1px solid #999;padding-top:5px;margin-top:12px;font:8.5pt/1.4 Arial,sans-serif;color:#444;text-align:center}.tx{white-space:pre-wrap}.ev{margin-top:1.6cm;border-top:1px solid #000;padding-top:.5cm;font:10pt/1.5 Arial,sans-serif;white-space:normal}code{word-break:break-all}.ev img{max-width:7cm;display:block;margin:.4cm 0}`;
+const paginaDoc = (titulo, corpo, mk) => `<!doctype html><html><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>${CSS_DOC}</style></head><body>${marcaHtml(mk)}<table class="pg"><thead><tr><td>${timbreHd(mk)}</td></tr></thead><tfoot><tr><td>${timbreFt(mk)}</td></tr></tfoot><tbody><tr><td>${corpo}</td></tr></tbody></table></body></html>`;
+function logoParaDados(file) {
+  return new Promise((res, rej) => { const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { URL.revokeObjectURL(u); for (const [lado, tp] of [[520, 'image/png'], [360, 'image/png'], [360, 'image/jpeg']]) { const k = Math.min(1, lado / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k)); const g = c.getContext('2d'); if (tp === 'image/jpeg') { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); } g.drawImage(img, 0, 0, c.width, c.height); const d = c.toDataURL(tp, .85); if (d.length <= 260000) return res(d); }
+      rej(new Error('A imagem é muito pesada. Use uma logo mais simples.')); };
+    img.onerror = () => rej(new Error('Não foi possível ler esta imagem.')); img.src = u; });
+}
+function formTimbre() {
+  const a = getMarca(); let logo = a.wmLogo;
+  openModal(`<h2>Timbre e marca d'água</h2><p style="font-size:.8rem;line-height:1.6;margin-bottom:1rem">Aparecem nos documentos que você imprime ou salva em PDF (modelos, assinados e recibos). O cabeçalho e o rodapé também vão no arquivo Word; a marca d'água só na impressão/PDF.</p><form id="tf">
+    <div class="field"><label>Nome do escritório (opcional)</label><input name="en" maxlength="120" value="${esc(S.aju?.escNome)}" placeholder="Ex.: Rebouças & Associados Advocacia"></div>
+    <div class="field"><label>Rodapé (endereço, telefone, site)</label><input name="rp" maxlength="220" value="${esc(a.rodape)}"></div>
+    <label class="check"><input type="checkbox" name="tb" ${a.timbre ? 'checked' : ''}><span>Mostrar cabeçalho com nome e OAB e rodapé em cada página</span></label>
+    <label class="check"><input type="checkbox" name="wa" ${a.wm ? 'checked' : ''}><span>Aplicar marca d'água em cada página</span></label>
+    <div class="row2"><div class="field"><label>Tipo</label><select name="wt"><option value="texto" ${a.wmTipo === 'texto' ? 'selected' : ''}>Texto</option><option value="logo" ${a.wmTipo === 'logo' ? 'selected' : ''}>Logo (imagem)</option></select></div><div class="field"><label>Intensidade</label><select name="wo">${[5, 8, 12, 18, 25].map(n => `<option value="${n}" ${(+a.wmOpac || 8) === n ? 'selected' : ''}>${n}% ${n === 5 ? '(bem suave)' : n === 25 ? '(forte)' : ''}</option>`).join('')}</select></div></div>
+    <div class="field" id="wtx"><label>Texto da marca d'água</label><input name="wx" maxlength="60" value="${esc(S.aju?.wmTexto || a.wmTexto)}" placeholder="Nome do escritório"></div>
+    <div class="field" id="wlg"><label>Logo</label><div class="photo-row"><div id="lp" style="min-width:90px;min-height:50px"></div><div><label class="btn ghost sm" style="cursor:pointer">Escolher imagem<input type="file" id="lf" accept="image/png,image/jpeg,image/webp" hidden></label> <button type="button" class="btn ghost sm" id="lr">Remover</button></div></div><small class="hint">PNG com fundo transparente funciona melhor.</small></div>
+    <div class="field"><label>Prévia</label><div id="pv" style="position:relative;height:190px;background:#fff;border:1px solid var(--border);overflow:hidden;color:#000"></div></div>
+    <p class="msg-err" id="te"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button type="button" class="btn ghost sm" id="tp">Testar impressão</button><button class="btn sm">Salvar</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; const f = $('#tf', m);
+    const cur = () => ({ ...a, esc: f.en.value.trim(), rodape: f.rp.value.trim(), timbre: f.tb.checked, wm: f.wa.checked, wmTipo: f.wt.value, wmOpac: +f.wo.value, wmTexto: f.wx.value.trim() || f.en.value.trim() || a.adv || 'PAB', wmLogo: logo });
+    const draw = () => { const mk = cur(); $('#wtx', m).hidden = mk.wmTipo !== 'texto'; $('#wlg', m).hidden = mk.wmTipo !== 'logo'; $('#lp', m).innerHTML = okImgD(logo) ? `<img src="${esc(logo)}" alt="" style="max-height:60px;max-width:160px;background:#fff;padding:4px;border:1px solid var(--border)">` : '<small class="hint">Sem logo</small>';
+      $('#pv', m).innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">${mk.wm ? (mk.wmTipo === 'logo' && okImgD(logo) ? `<img src="${esc(logo)}" style="max-width:60%;max-height:80%;opacity:${mk.wmOpac / 100}">` : `<span style="font:700 34pt Georgia,serif;transform:rotate(-20deg);opacity:${mk.wmOpac / 100};text-align:center;max-width:90%">${esc(mk.wmTexto)}</span>`) : ''}</div><div style="position:relative;padding:.6rem .8rem;font:8pt/1.5 Georgia,serif">${mk.timbre ? `<div style="border-bottom:2px solid #333;padding-bottom:3px;margin-bottom:6px;text-transform:uppercase;font-weight:600">${esc(mk.esc || mk.adv)}${mk.esc && mk.adv ? '<br>' + esc(mk.adv) : ''}${mk.oab ? ' · ' + esc(mk.oab) : ''}</div>` : ''}Procuração ad judicia et extra<br>OUTORGANTE: Maria da Silva, brasileira, casada…<br>OUTORGADO(A): ${esc(mk.adv)}…</div>${mk.timbre && mk.rodape ? `<div style="position:absolute;bottom:3px;left:8px;right:8px;border-top:1px solid #999;padding-top:2px;font:6pt Arial;color:#444;text-align:center">${esc(mk.rodape)}</div>` : ''}`; };
+    f.addEventListener('input', draw); f.addEventListener('change', draw);
+    $('#lf', m).onchange = async e => { const file = e.target.files[0]; if (!file) return; try { logo = await logoParaDados(file); draw(); } catch (x) { $('#te', m).textContent = x.message; } e.target.value = ''; };
+    $('#lr', m).onclick = () => { logo = ''; draw(); }; draw();
+    $('#tp', m).onclick = () => imprimeDoc('Teste de timbre', 'MODELO DE TESTE\n\nEste é um documento de teste para você conferir o cabeçalho, o rodapé e a marca d\'água do seu escritório.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', cur());
+    f.onsubmit = async e => { e.preventDefault(); const mk = cur();
+      try { if (mk.wm && mk.wmTipo === 'logo' && !okImgD(logo)) throw new Error('Escolha a imagem da logo ou use o tipo Texto.'); await salvaAju({ escNome: mk.esc, escRodape: mk.rodape, timbre: mk.timbre, wmAtivo: mk.wm, wmTipo: mk.wmTipo, wmOpac: mk.wmOpac, wmTexto: f.wx.value.trim(), wmLogo: logo || '' }); close(); toast('Timbre e marca d\'água salvos.'); } catch (x) { $('#te', m).textContent = errMsg(x); } }; });
+}
+
 function dadosModelo(cid, pid) {
   const c = S.cli.find(x => x.id === cid) || {}, fi = S.fic.find(x => x.id === cid) || {}, p = S.proc.find(x => x.id === pid) || {}, a = S.assoc || {}, ct = S.site?.contato || {};
   return { cliente_nome: c.nome, cliente_email: c.email, cliente_telefone: c.telefone, cliente_cpf: fi.cpf, cliente_rg: fi.rg, cliente_nacionalidade: fi.nacionalidade, cliente_estado_civil: fi.estadoCivil, cliente_profissao: fi.profissao, cliente_endereco: fi.endereco,
-    processo_titulo: p.titulo, processo_numero: p.numero ? 'nº ' + p.numero : '', processo_orgao: p.orgao, processo_area: p.area, advogado_nome: a.nome, advogado_oab: a.oab ? `OAB/${a.seccional || ''} nº ${a.oab}`.replace('/ ', '/') : '', advogado_email: S.user?.email, advogado_endereco: ct.endereco, data_extenso: dataExtenso(), data: fmtDia(dayKey()) };
+    processo_titulo: p.titulo, processo_numero: p.numero ? 'nº ' + p.numero : '', processo_orgao: p.orgao, processo_area: p.area, advogado_nome: a.nome, advogado_oab: a.oab ? `OAB/${a.seccional || ''} nº ${a.oab}`.replace('/ ', '/') : '', advogado_email: S.user?.email, advogado_telefone: a.telefone, escritorio_nome: S.aju?.escNome, advogado_endereco: ct.endereco, data_extenso: dataExtenso(), data: fmtDia(dayKey()) };
 }
-const imprimeDoc = (titulo, texto) => { const w = window.open('', '_blank'); if (!w) return toast('Permita pop-ups para imprimir.', true); w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>body{font:12pt/1.7 "Times New Roman",serif;margin:2.5cm;white-space:pre-wrap;color:#000}@page{size:A4;margin:0}</style></head><body>${esc(texto)}</body></html>`); w.document.close(); w.focus(); setTimeout(() => w.print(), 300); };
-const baixaDoc = (titulo, texto) => { const blob = new Blob([`<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(titulo)}</title></head><body style="font-family:'Times New Roman';font-size:12pt;line-height:1.6">${esc(texto).replace(/\n/g, '<br>')}</body></html>`], { type: 'application/msword' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = titulo.replace(/[^\w\-]+/g, '_') + '.doc'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+const imprimeDoc = (titulo, texto, mk) => { const w = window.open('', '_blank'); if (!w) return toast('Permita pop-ups para imprimir.', true); w.document.write(paginaDoc(titulo, `<div class="tx">${esc(texto)}</div>`, mk || getMarca())); w.document.close(); w.focus(); setTimeout(() => w.print(), 400); };
+const baixaDoc = (titulo, texto, mk) => { mk = mk || getMarca(); const blob = new Blob([`<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>.hd{border-bottom:2px solid #333;font:600 10pt Georgia;text-transform:uppercase;padding-bottom:4px;margin-bottom:12px}.ft{border-top:1px solid #999;font:8.5pt Arial;color:#444;text-align:center;padding-top:4px;margin-top:16px}</style></head><body style="font-family:'Times New Roman';font-size:12pt;line-height:1.6">${timbreHd(mk)}${esc(texto).replace(/\n/g, '<br>')}${timbreFt(mk)}</body></html>`], { type: 'application/msword' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = titulo.replace(/[^\w\-]+/g, '_') + '.doc'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
 function usaModelo(mod, cid0) {
   openModal(`<h2>${esc(mod.titulo)}</h2><div id="mb"></div>`, (m, close) => {
     const etapa1 = () => { const cid = cid0 || ''; $('#mb', m).innerHTML = `<div class="row2"><div class="field"><label>Cliente</label><select id="mc">${optCli(cid, 'Selecione…')}</select></div><div class="field"><label>Processo</label><select id="mp"></select></div></div><div id="mx"></div><div class="acts"><button class="btn ghost sm" data-no>Cancelar</button><button class="btn sm" id="mg">Gerar documento</button></div>`;
@@ -1605,11 +1959,11 @@ function formModelo(mod) {
     try { const d = { titulo: f.t.value.trim(), corpo: f.c.value, atualizadoAt: serverTimestamp() }; if (n) await addDoc(collection(db, 'modelos'), { ...d, advogadoUid: S.user.uid, criadoAt: serverTimestamp() }); else await updateDoc(doc(db, 'modelos', mod.id), d); close(); toast('Modelo salvo.'); } catch (x) { $('#me', m).textContent = errMsg(x); } }; });
 }
 function mountModelos(main, cid0) {
-  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Documentos</div><h1>Modelos de <em>documentos</em></h1><p>Escolha o modelo, o cliente e o processo: os dados entram sozinhos. Depois é só revisar, imprimir ou baixar.</p></div><button class="btn" id="nv">＋ Novo modelo</button></div><div class="sec-t">Modelos prontos</div><div class="list" id="lp"></div><div class="sec-t" style="margin-top:2rem">Meus modelos</div><div class="list" id="ls"></div></div>`;
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Documentos</div><h1>Modelos de <em>documentos</em></h1><p>Escolha o modelo, o cliente e o processo: os dados entram sozinhos. Depois é só revisar, imprimir ou baixar.</p></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn ghost" id="tm">🖋 Timbre e marca d'água</button><button class="btn" id="nv">＋ Novo modelo</button></div></div><div id="lp"></div><div class="sec-t" style="margin-top:2rem">Meus modelos</div><div class="list" id="ls"></div></div>`;
   const draw = () => {
-    $('#lp', main).innerHTML = MOD_PADRAO.map(x => `<div class="item"><div class="main"><h3>${esc(x.titulo)}</h3></div><div class="acts" data-u="${x.id}"><button class="btn sm" data-a="us">Usar</button></div></div>`).join('');
+    $('#lp', main).innerHTML = CATS_MOD.map(c => `<div class="sec-t">${c}</div><div class="list">${MOD_PADRAO.filter(x => x.cat === c).map(x => `<div class="item"><div class="main"><h3>${esc(x.titulo)}</h3></div><div class="acts" data-u="${x.id}"><button class="btn sm" data-a="us">Usar</button></div></div>`).join('')}</div>`).join('');
     $('#ls', main).innerHTML = S.mod.map(x => `<div class="item"><div class="main"><h3>${esc(x.titulo)}</h3></div><div class="acts" data-u="${x.id}"><button class="btn sm" data-a="us">Usar</button><button class="btn ghost sm" data-a="ed">Editar</button><button class="btn danger sm" data-a="del">✕</button></div></div>`).join('') || '<div class="empty"><b>Nenhum modelo seu ainda</b>Crie seus próprios modelos com campos automáticos.</div>'; };
-  $('#nv', main).onclick = () => formModelo(null);
+  $('#nv', main).onclick = () => formModelo(null); $('#tm', main).onclick = formTimbre;
   main.onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; const id = b.closest('[data-u]').dataset.u, mod = MOD_PADRAO.find(x => x.id === id) || S.mod.find(x => x.id === id); if (!mod) return;
     try { if (b.dataset.a === 'us') usaModelo(mod, cid0); else if (b.dataset.a === 'ed') formModelo(mod); else if (b.dataset.a === 'del' && await confirmBox(`Excluir o modelo “${esc(mod.titulo)}”?`, 'Excluir')) await deleteDoc(doc(db, 'modelos', id)); } catch (x) { toast(errMsg(x), true); } };
   draw(); if (cid0) setTimeout(() => toast('Escolha um modelo para gerar o documento deste cliente.'), 300); return { refresh: draw };
@@ -1652,8 +2006,10 @@ function padAssin(canvas) {
 const evidencia = a => a.status === 'assinado' ? `<div class="evid"><b>✔ Assinado eletronicamente</b><br>Por: <b>${esc(a.assinaturaNome)}</b><br>Em: ${fmtDT(a.assinadoAt) || 'agora'}<br>Dispositivo: ${esc(a.ua || '—')}<br>Impressão digital (SHA-256) do texto:<br><code>${esc(a.hash || '')}</code>${a.hash && a.hashDoc && a.hash === a.hashDoc ? '<br><span class="s-ok">Texto idêntico ao enviado pelo advogado.</span>' : ''}${a.desenho ? `<br><img alt="Assinatura" src="${esc(a.desenho)}" style="background:#fff;max-width:100%;margin-top:.5rem;border:1px solid var(--border)">` : ''}</div>` : a.status === 'recusado' ? `<div class="evid"><b class="s-bad">Recusado pelo cliente</b>${a.motivo ? '<br>Motivo: ' + esc(a.motivo) : ''}</div>` : '';
 function imprimeAssinado(a) {
   const w = window.open('', '_blank'); if (!w) return toast('Permita pop-ups para imprimir.', true);
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(a.titulo)}</title><style>body{font:12pt/1.7 "Times New Roman",serif;margin:2.5cm;color:#000}pre{white-space:pre-wrap;font:inherit}.ev{margin-top:2cm;border-top:1px solid #000;padding-top:.6cm;font:10pt/1.5 Arial,sans-serif}code{word-break:break-all}img{max-width:7cm;display:block;margin:.4cm 0}</style></head><body><pre>${esc(a.texto)}</pre>${a.status === 'assinado' ? `<div class="ev"><b>REGISTRO DE ASSINATURA ELETRÔNICA</b><br>Documento: ${esc(a.titulo)}<br>Assinado por: ${esc(a.assinaturaNome)}<br>Data e hora: ${fmtDT(a.assinadoAt)}<br>Dispositivo: ${esc(a.ua || '')}<br>SHA-256 do texto: <code>${esc(a.hash || '')}</code>${a.desenho ? `<br><img alt="Assinatura" src="${esc(a.desenho)}">` : ''}<br><small>Assinatura eletrônica simples (Lei nº 14.063/2020), realizada no PAB – Portal dos Advogados do Brasil.</small></div>` : ''}</body></html>`);
-  w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  const mk = a.marca ? { wmTipo: 'texto', wmOpac: 8, ...a.marca } : (S.assoc ? getMarca() : { wm: true, wmTexto: 'PAB', wmOpac: 8, wmTipo: 'texto', timbre: false });
+  const ev = a.status === 'assinado' ? `<div class="ev"><b>REGISTRO DE ASSINATURA ELETRÔNICA</b><br>Documento: ${esc(a.titulo)}<br>Assinado por: ${esc(a.assinaturaNome)}<br>Data e hora: ${fmtDT(a.assinadoAt)}<br>Dispositivo: ${esc(a.ua || '')}<br>SHA-256 do texto: <code>${esc(a.hash || '')}</code>${a.desenho ? `<br><img alt="Assinatura" src="${esc(a.desenho)}">` : ''}<br><small>Assinatura eletrônica simples (Lei nº 14.063/2020), realizada no PAB – Portal dos Advogados do Brasil.</small></div>` : '';
+  w.document.write(paginaDoc(a.titulo, `<div class="tx">${esc(a.texto)}</div>${ev}`, mk));
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 400);
 }
 function verAssin(a) {
   openModal(`<h2>${esc(a.titulo)} <span class="chip ${ASST[a.status][1]}">${ASST[a.status][0]}</span></h2><p style="font-size:.76rem;color:var(--muted);margin:.3rem 0 .8rem">${esc(a.clienteNome || '')} · enviado em ${fmtDT(a.criadoAt)}</p><div class="doc-box">${esc(a.texto)}</div>${evidencia(a)}<div class="acts"><button class="btn ghost sm" data-no>Fechar</button>${a.status === 'assinado' ? '<button class="btn sm" id="ip">Imprimir / PDF</button>' : ''}</div>`,
@@ -1661,7 +2017,7 @@ function verAssin(a) {
 }
 function enviaParaAssinatura(mod, cid, pid, texto, close) {
   const cl = S.cli.find(c => c.id === cid); if (!cl) return toast('Selecione o cliente para enviar.', true);
-  const go = async () => { try { await addDoc(collection(db, 'assinaturas'), { advogadoUid: S.user.uid, clienteUid: cid, clienteNome: cl.nome, processoId: pid || '', titulo: mod.titulo, texto, hashDoc: await sha256(texto), status: 'pendente', criadoAt: serverTimestamp() }); close(); toast('Enviado para assinatura. O cliente vê na área dele.'); location.hash = '#/painel/assinaturas'; } catch (x) { toast(errMsg(x), true); } };
+  const go = async () => { try { await addDoc(collection(db, 'assinaturas'), { advogadoUid: S.user.uid, clienteUid: cid, clienteNome: cl.nome, processoId: pid || '', titulo: mod.titulo, texto, hashDoc: await sha256(texto), marca: marcaSnap(), status: 'pendente', criadoAt: serverTimestamp() }); close(); toast('Enviado para assinatura. O cliente vê na área dele.'); location.hash = '#/painel/assinaturas'; } catch (x) { toast(errMsg(x), true); } };
   if (texto.includes('[__________]')) confirmBox('O texto ainda tem campos em branco <b>[__________]</b>. Enviar mesmo assim?', 'Enviar').then(ok => { if (ok) go(); }); else go();
 }
 function mountAssinaturas(main) {
@@ -1922,14 +2278,14 @@ function modalPixCli(x, i) {
 }
 function reciboCli(x, i) {
   const pc = x.parcelas[i], oab = x.advOab ? ` — OAB ${x.advOab}` : '';
-  imprimeDoc('Recibo — parcela ' + pc.n, `RECIBO\n\nValor: ${brl(pc.valor)}\n\nRecebi de ${S.cliente.nome} a quantia de ${brl(pc.valor)} (${extenso(pc.valor)}), referente à parcela ${pc.n}/${x.parcelas.length} dos honorários advocatícios — ${x.descricao}, paga em ${fmtDia(pc.pagoEm)}${pc.forma ? ' (' + pc.forma + ')' : ''}.\n\nPor ser verdade, firmo o presente recibo.\n\n${dataExtenso()}\n\n\n______________________________\n${x.advNome || S.cliente.advogadoNome || 'Advogado(a)'}${oab}\n\n\nDocumento gerado pelo PAB a partir do registro de pagamento feito pelo(a) advogado(a).`);
+  imprimeDoc('Recibo — parcela ' + pc.n, `RECIBO\n\nValor: ${brl(pc.valor)}\n\nRecebi de ${S.cliente.nome} a quantia de ${brl(pc.valor)} (${extenso(pc.valor)}), referente à parcela ${pc.n}/${x.parcelas.length} dos honorários advocatícios — ${x.descricao}, paga em ${fmtDia(pc.pagoEm)}${pc.forma ? ' (' + pc.forma + ')' : ''}.\n\nPor ser verdade, firmo o presente recibo.\n\n${dataExtenso()}\n\n\n______________________________\n${x.advNome || S.cliente.advogadoNome || 'Advogado(a)'}${oab}\n\n\nDocumento gerado pelo PAB a partir do registro de pagamento feito pelo(a) advogado(a).`, x.marca ? { wmTipo: 'texto', wmOpac: 8, ...x.marca } : { wm: true, wmTexto: 'PAB', wmOpac: 8, wmTipo: 'texto', timbre: false });
 }
 function viewClientePag(main) {
   main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Área do cliente</div><h1><em>Pagamentos</em></h1><p>Parcelas dos seus honorários. Pague por Pix e baixe o recibo depois que o advogado confirmar o pagamento.</p></div></div><div id="ls"></div></div>`;
   const draw = () => { if (clienteOff(main)) return; const l = [...S.hon].sort((a, b) => ms(b.criadoAt) - ms(a.criadoAt));
     $('#ls', main).innerHTML = l.length ? l.map(x => { const ps = x.parcelas || [], pago = ps.filter(p => p.pago).reduce((s, p) => s + p.valor, 0), tot = ps.reduce((s, p) => s + p.valor, 0) || 1;
       return `<div class="card" style="margin-bottom:1rem" data-h="${x.id}"><h3 style="font-size:1rem;margin-bottom:.2rem">${esc(x.descricao)}</h3><p class="hint" style="margin-bottom:.6rem">${x.processoId ? esc(procNome(x.processoId)) + ' · ' : ''}Pago ${brl(pago)} de ${brl(tot)}</p><div class="pbar"><i style="width:${Math.round(pago / tot * 100)}%"></i></div>
-        <div class="parcs">${ps.map((pc, i) => { const st = parcStatus(pc); return `<div class="parc"><div><b>Parcela ${pc.n}/${ps.length}</b> · ${brl(pc.valor)}<br><small>${pc.pago ? 'Paga em ' + fmtDia(pc.pagoEm) + (pc.forma ? ' · ' + esc(pc.forma) : '') : 'Vencimento ' + fmtDia(pc.venc)}</small></div><span class="chip ${st === 'pago' ? 's-ok' : st === 'atraso' ? 's-bad' : 's-info'}">${st === 'pago' ? 'Paga' : st === 'atraso' ? 'Vencida' : 'A vencer'}</span>${pc.pago ? `<button class="btn ghost sm" data-r="${i}">Recibo</button>` : `<button class="btn sm" data-p="${i}">Pagar por Pix</button>`}</div>`; }).join('')}</div></div>`; }).join('')
+        ${!ps.length ? `<p class="hint" style="margin-top:.8rem;line-height:1.6">Honorários de êxito: ${pctTxt(x.percentual)} do valor obtido ao final do processo. As parcelas aparecem aqui quando o resultado for definido.</p>` : ''}<div class="parcs">${ps.map((pc, i) => { const st = parcStatus(pc); return `<div class="parc"><div><b>Parcela ${pc.n}/${ps.length}</b> · ${brl(pc.valor)}<br><small>${pc.pago ? 'Paga em ' + fmtDia(pc.pagoEm) + (pc.forma ? ' · ' + esc(pc.forma) : '') : 'Vencimento ' + fmtDia(pc.venc)}</small></div><span class="chip ${st === 'pago' ? 's-ok' : st === 'atraso' ? 's-bad' : 's-info'}">${st === 'pago' ? 'Paga' : st === 'atraso' ? 'Vencida' : 'A vencer'}</span>${pc.pago ? `<button class="btn ghost sm" data-r="${i}">Recibo</button>` : `<button class="btn sm" data-p="${i}">Pagar por Pix</button>`}</div>`; }).join('')}</div></div>`; }).join('')
       : '<div class="empty"><b>Nenhum pagamento por aqui</b>Quando o advogado liberar os honorários para você, as parcelas aparecem nesta tela.</div>'; };
   main.onclick = e => { const b = e.target.closest('[data-p],[data-r]'); if (!b) return; const x = S.hon.find(h => h.id === b.closest('[data-h]').dataset.h); if (!x) return; if (b.dataset.p !== undefined) modalPixCli(x, +b.dataset.p); else reciboCli(x, +b.dataset.r); };
   draw(); return { refresh: draw };
@@ -2316,7 +2672,7 @@ function route() {
     S.view = a === 'processo' && b2 ? viewClienteProc(main, b2) : a === 'agenda' ? viewClienteAgenda(main) : a === 'mensagens' ? viewClienteMsgs(main) : a === 'documentos' ? viewClienteDocs(main) : a === 'assinaturas' ? viewClienteAssin(main) : a === 'pagamentos' ? viewClientePag(main) : a === 'agendar' ? viewClienteAgendar(main) : a === 'perfil' ? viewClientePerfil(main) : viewClienteHome(main);
   } else if (r === 'admin') {
     if (!S.admin) return location.replace(S.user ? '#/painel' : '#/entrar');
-    S.view = a === 'associados' ? viewAdminAssoc(main) : a === 'comunicados' ? viewAdminCom(main) : a === 'publicacoes' ? viewAdminPub(main) : a === 'acessos' ? viewAdminAcessos(main) : a === 'config' ? viewAdminConfig(main) : viewAdminHome(main);
+    S.view = a === 'associados' ? viewAdminAssoc(main) : a === 'comunicados' ? viewAdminCom(main) : a === 'publicacoes' ? viewAdminPub(main) : a === 'acessos' ? viewAdminAcessos(main) : a === 'config' ? viewAdminConfig(main) : a === 'perfil' ? viewAdminPerfil(main) : viewAdminHome(main);
   } else S.view = S.user ? viewHome(main) : viewAuth(main, 'login');
   renderHeader();
 }
@@ -2348,7 +2704,7 @@ function attach(user) {
   listen(S.admin ? collection(db, 'publicacoes') : query(collection(db, 'publicacoes'), where('ativo', '==', true), where('vPainel', '==', true)), s => { S.pub = docs(s); onData(); });
   listen(S.admin ? collection(db, 'interesses') : query(collection(db, 'interesses'), where('uid', '==', uid)), s => { S.int = docs(s); onData(); });
   if (S.admin) {
-    listen(collection(db, 'associados'), s => { S.associados = docs(s); onData(); }); S.hb = setInterval(() => onData(), 20e3);
+    listen(collection(db, 'associados'), s => { S.associados = docs(s); onData(); }); S.hb = setInterval(() => onData(), 20e3); listen(doc(db, 'perfis', uid), s => { S.adminFoto = s.exists() ? (s.data().foto || '') : ''; onData(); });
     listen(collection(db, 'sites'), s => { S.sites = docs(s); onData(); });
     listen(query(collection(db, 'logins'), where('em', '>=', Timestamp.fromMillis(Date.now() - 30 * 864e5)), orderBy('em', 'desc'), limit(1500)), s => { S.logins = docs(s); onData(); });
   } else {
@@ -2383,7 +2739,7 @@ async function boot() {
   try { const c = await withTimeout(getDoc(doc(db, 'config', 'portal')), 4000); if (c.exists()) { S.config = { ...DEF, ...c.data() }; ['heroTitulo', 'heroTexto', 'termos'].forEach(k => { if (/AAB|Associação dos Advogados/.test(S.config[k] || '')) S.config[k] = DEF[k]; }); } } catch { /* usa o padrão */ }
   publicListeners();
   onAuthStateChanged(auth, user => {
-    stopAll(); S.user = user; S.admin = false; S.assoc = null; S.site = null; S.msgs = []; S.arts = []; S.insc = []; S.cli = []; S.proc = []; S.ev = []; S.tar = []; S.prz = []; S.asn = []; S.hon = []; S.hor = []; S.mod = []; S.nts = []; S.fic = []; S.aju = {}; S.presOn = false; S.pub = []; S.int = []; S.reu = []; S.avl = []; S.agl = null; S.alertaMostrado = false; S.dc = []; S.chats = []; S.chat = null; S.cliente = null; S.roleLoading = false; S.associados = []; S.logins = []; S.sites = []; S.com = [];
+    stopAll(); S.user = user; S.admin = false; S.assoc = null; S.site = null; S.msgs = []; S.arts = []; S.insc = []; S.cli = []; S.proc = []; S.ev = []; S.tar = []; S.prz = []; S.asn = []; S.hon = []; S.hor = []; S.mod = []; S.nts = []; S.fic = []; S.aju = {}; S.presOn = false; S.adminFoto = ''; S.pub = []; S.int = []; S.reu = []; S.avl = []; S.agl = null; S.alertaMostrado = false; S.dc = []; S.chats = []; S.chat = null; S.cliente = null; S.roleLoading = false; S.associados = []; S.logins = []; S.sites = []; S.com = [];
     S.popupPending = false;
     if (user) { S.admin = (user.email || '').toLowerCase() === ADMIN_EMAIL; if (S.admin) attach(user); else S.roleLoading = true; }
     else { listen(query(collection(db, 'comunicados'), where('ativo', '==', true), where('publico', '==', true)), s => { S.com = docs(s); onData(); }); listen(query(collection(db, 'publicacoes'), where('ativo', '==', true), where('vHome', '==', true)), s => { S.pub = docs(s); onData(); }); }
