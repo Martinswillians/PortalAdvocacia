@@ -378,6 +378,13 @@ body.light[data-mode=dark] .check input:checked::after{color:var(--on-gold)}
 .instbar{position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:90;max-width:460px;margin:auto;display:flex;gap:.7rem;align-items:center;background:var(--navy2);border:1px solid var(--gold);padding:.7rem .8rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .instbar img{width:40px;height:40px;border-radius:8px}.instbar>div{flex:1;font-size:.8rem;line-height:1.4}.instbar small{display:block;color:var(--muted);font-size:.7rem}.instbar .x{background:none;border:0;color:var(--muted);font-size:1rem;cursor:pointer}
 .nota-site{display:inline-block;margin:.2rem 0 .9rem;padding:.3rem .8rem;border:1px solid var(--sa);color:var(--sa);font-size:.78rem;letter-spacing:.08em}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.pcard{border:1px solid var(--border);background:var(--navy2);display:flex;flex-direction:column;overflow:hidden}.pcard.dest{border-color:var(--gold)}
+.pcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--border)}.pcard .pb{padding:1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.pcard .pt{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}.pcard h3{font-size:1.05rem;line-height:1.25}.pcard .pp{color:var(--muted);font-size:.72rem}.pcard .pm{font-size:.78rem;color:var(--gold)}.pcard .px{font-size:.82rem;line-height:1.65;color:var(--muted)}
+.pcard .pa{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto;padding-top:.5rem}.off{display:inline-block;background:var(--gold);color:var(--on-gold,#0a0a0a);font-weight:700;padding:.15rem .6rem;font-size:.78rem;letter-spacing:.04em}
+.cupom{border:2px dashed var(--gold);text-align:center;padding:1rem;margin:.6rem 0;font-size:1.6rem;letter-spacing:.18em;font-weight:700;color:var(--gold);user-select:all;word-break:break-all}
+.pbox{border:1px solid var(--border);padding:.8rem;margin-bottom:.9rem}.pbox[hidden]{display:none}.ondeg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}.ondeg b{display:block;font-size:.84rem;margin-bottom:.15rem}.ondeg small{color:var(--muted);font-size:.74rem;line-height:1.5}
 </style>
 </head>
 <body>
@@ -467,7 +474,7 @@ const errMsg = e => ({
 const docs = snap => snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }));
 
 /* ---------- estado ---------- */
-const S = { user: null, admin: false, assoc: null, site: null, config: { ...DEF }, com: [], dirSites: [], associados: [], logins: [], sites: [], msgs: [], arts: [], insc: [], cli: [], proc: [], ev: [], tar: [], prz: [], asn: [], hon: [], hor: [], mod: [], nts: [], fic: [], aju: {}, reu: [], avl: [], agl: null, dc: [], chats: [], chat: null, cliente: null, roleLoading: false, unsubs: [], pubUnsub: null, view: null, pending: null, popupPending: false, hb: 0, comLoaded: false };
+const S = { user: null, admin: false, assoc: null, site: null, config: { ...DEF }, com: [], dirSites: [], associados: [], logins: [], sites: [], msgs: [], arts: [], insc: [], cli: [], proc: [], ev: [], tar: [], prz: [], asn: [], hon: [], hor: [], mod: [], nts: [], fic: [], aju: {}, reu: [], avl: [], agl: null, pub: [], int: [], dc: [], chats: [], chat: null, cliente: null, roleLoading: false, unsubs: [], pubUnsub: null, view: null, pending: null, popupPending: false, hb: 0, comLoaded: false };
 const listen = (q, fn) => { const u = onSnapshot(q, fn, e => console.warn('listen', e.code)); S.unsubs.push(u); return u; };
 function stopAll() { S.unsubs.forEach(u => u()); S.unsubs = []; clearInterval(S.hb); S.comLoaded = false; }
 
@@ -516,6 +523,7 @@ async function logAccess(user) {
 
 /* ---------- casca com menu lateral (painel claro) ---------- */
 const ICO = {
+  gift:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
   grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
   users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
   mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
@@ -558,11 +566,12 @@ function sideItems() {
   const un = S.msgs.filter(m => !m.lida).length;
   if (S.admin) return [
     ['Painel', [['#/admin', 'Visão geral', 'grid', ''], ['#/admin/associados', 'Advogados', 'users', 'associados', S.associados.filter(a => a.status === 'pendente').length]]],
-    ['Portal', [['#/admin/comunicados', 'Comunicados', 'megaphone', 'comunicados'], ['#/admin/acessos', 'Acessos', 'activity', 'acessos'], ['#/admin/config', 'Configurações', 'settings', 'config']]]];
+    ['Portal', [['#/admin/comunicados', 'Comunicados', 'megaphone', 'comunicados'], ['#/admin/publicacoes', 'Publicações', 'gift', 'publicacoes'], ['#/admin/acessos', 'Acessos', 'activity', 'acessos'], ['#/admin/config', 'Configurações', 'settings', 'config']]]];
   return [
     ['Painel', [['#/painel', 'Visão geral', 'grid', '']]],
     ['Gestão', [['#/painel/clientes', 'Clientes', 'users', 'clientes'], ['#/painel/processos', 'Processos', 'scale', 'processo'], ['#/painel/prazos', 'Prazos', 'clock', 'prazos', S.prz.filter(p => p.status !== 'cumprido' && diasAte(p.venc) <= 7).length], ['#/painel/conversas', 'Conversas', 'chat', 'conversas', S.chats.filter(advUnread).length], ['#/painel/agenda', 'Agenda', 'cal', 'agenda', S.reu.filter(r => r.status === 'pendente').length], ['#/painel/tarefas', 'Tarefas', 'check', 'tarefas']]],
     ['Escritório', [['#/painel/financeiro', 'Financeiro', 'cash', 'financeiro', S.hon.flatMap(x => x.parcelas || []).filter(p => parcStatus(p) === 'atraso').length], ['#/painel/horas', 'Horas', 'timer', 'horas'], ['#/painel/modelos', 'Modelos', 'file', 'modelos'], ['#/painel/assinaturas', 'Assinaturas', 'sign', 'assinaturas', S.asn.filter(a => a.status === 'pendente').length], ['#/painel/relatorios', 'Relatórios', 'chart', 'relatorios']]],
+    ['Portal PAB', [['#/painel/beneficios', 'Benefícios', 'gift', 'beneficios', pubNovos(['parceria', 'cupom'])], ['#/painel/programacao', 'Agenda do portal', 'cal', 'programacao', pubNovos(['evento'])]]],
     ['Site pessoal', [['#/painel/site', 'Meu site', 'globe', 'site'], ['#/painel/artigos', 'Artigos', 'file', 'artigos'], ['#/painel/mensagens', 'Mensagens', 'mail', 'mensagens', un]]],
     ['Conta', [['#/painel/perfil', 'Meu perfil', 'user', 'perfil']]]];
 }
@@ -641,7 +650,7 @@ function renderHeader() {
   const un = S.msgs.filter(m => !m.lida).length;
   if (S.cliente && p[0] === 'cliente') sn.innerHTML = `<div class="sub-nav">${[['#/cliente', 'Meus processos', ''], ['#/cliente/agenda', 'Agenda', 'agenda'], ['#/cliente/mensagens', 'Mensagens', 'mensagens'], ['#/cliente/documentos', 'Documentos', 'documentos'], ['#/cliente/assinaturas', 'Assinar', 'assinaturas'], ['#/cliente/pagamentos', 'Pagamentos', 'pagamentos'], ['#/cliente/perfil', 'Meu perfil', 'perfil']].map(([hr, t, k]) => `<a class="${(p[1] || '') === k || (k === '' && p[1] === 'processo') || (k === 'agenda' && p[1] === 'agendar') ? 'on' : ''}" href="${hr}">${t}${k === 'mensagens' && cliUnread() ? '<span class="dot"></span>' : ''}${k === 'documentos' && S.dc.some(d => d.status === 'pedido') ? '<span class="dot"></span>' : ''}${k === 'assinaturas' && S.asn.some(a => a.status === 'pendente') ? '<span class="dot"></span>' : ''}${k === 'pagamentos' && S.hon.some(x => (x.parcelas || []).some(pc => !pc.pago && diasAte(pc.venc) <= 3)) ? '<span class="dot"></span>' : ''}</a>`).join('')}</div>`;
   else if (S.user && !S.admin && !S.cliente && p[0] === 'painel') sn.innerHTML = `<div class="sub-nav">${[['#/painel', 'Início', ''], ['#/painel/clientes', 'Clientes', 'clientes'], ['#/painel/processos', 'Processos', 'processo'], ['#/painel/conversas', 'Conversas', 'conversas'], ['#/painel/agenda', 'Agenda', 'agenda'], ['#/painel/tarefas', 'Tarefas', 'tarefas'], ['#/painel/site', 'Meu site', 'site'], ['#/painel/artigos', 'Artigos', 'artigos'], ['#/painel/mensagens', 'Mensagens', 'mensagens'], ['#/painel/perfil', 'Meu perfil', 'perfil']].map(([hr, t, k]) => `<a class="${((p[1] || '') === k || (k === 'processo' && p[1] === 'processos')) ? 'on' : ''}" href="${hr}">${t}${k === 'mensagens' && un ? '<span class="dot"></span>' : ''}${k === 'conversas' && S.chats.some(advUnread) ? '<span class="dot"></span>' : ''}</a>`).join('')}</div>`;
-  else if (S.admin && p[0] === 'admin') sn.innerHTML = `<div class="sub-nav">${[['#/admin', 'Resumo', ''], ['#/admin/associados', 'Advogados', 'associados'], ['#/admin/comunicados', 'Comunicados', 'comunicados'], ['#/admin/acessos', 'Acessos', 'acessos'], ['#/admin/config', 'Configurações', 'config']].map(([hr, t, k]) => `<a class="${(p[1] || '') === k ? 'on' : ''}" href="${hr}">${t}${k === 'associados' && S.associados.some(a => a.status === 'pendente') ? '<span class="dot"></span>' : ''}</a>`).join('')}</div>`;
+  else if (S.admin && p[0] === 'admin') sn.innerHTML = `<div class="sub-nav">${[['#/admin', 'Resumo', ''], ['#/admin/associados', 'Advogados', 'associados'], ['#/admin/comunicados', 'Comunicados', 'comunicados'], ['#/admin/publicacoes', 'Publicações', 'publicacoes'], ['#/admin/acessos', 'Acessos', 'acessos'], ['#/admin/config', 'Configurações', 'config']].map(([hr, t, k]) => `<a class="${(p[1] || '') === k ? 'on' : ''}" href="${hr}">${t}${k === 'associados' && S.associados.some(a => a.status === 'pendente') ? '<span class="dot"></span>' : ''}</a>`).join('')}</div>`;
   else sn.innerHTML = '';
 }
 function formConta() {
@@ -660,7 +669,7 @@ function viewHome(main) {
   <div class="sec-t" style="margin-top:3rem">O que você recebe</div>
   <div class="feat"><div><span>🌐</span><h3>Site pessoal</h3><p>Uma página profissional com seu perfil, áreas de atuação, contato e formulário de mensagens, no ar em minutos.</p></div><div><span>📣</span><h3>Comunicados oficiais</h3><p>Avisos, alertas, publicações e atualizações do portal direto no seu acesso.</p></div><div><span>🛡️</span><h3>Gestão pelo portal</h3><p>Cadastro validado pelo PAB e controle de acesso para manter a rede de advogados confiável.</p></div></div>
   <div class="sec-t" style="margin-top:3rem">Advogados cadastrados</div><div class="dir" id="dr"></div></div>`;
-  const draw = () => { $('#bd', main).innerHTML = boardHtml(visiveis().filter(x => x.publico || S.user)); $('#dr', main).innerHTML = S.dirSites.slice(0, 6).map(dirCard).join('') || '<div class="empty" style="grid-column:1/-1">Em breve, os sites dos advogados aparecerão aqui.</div>'; };
+  const draw = () => { $('#bd', main).innerHTML = boardHtml(visiveis().filter(x => x.publico || S.user)) + pubHomeHtml(); $('#dr', main).innerHTML = S.dirSites.slice(0, 6).map(dirCard).join('') || '<div class="empty" style="grid-column:1/-1">Em breve, os sites dos advogados aparecerão aqui.</div>'; };
   draw(); return { refresh: draw };
 }
 const dirCard = s => `<a class="dcard" href="#/a/${esc(s.id)}"><div class="top">${s.foto ? `<img class="ph" src="${esc(s.foto)}" alt="">` : `<div class="ph">${esc(initials(s.nome))}</div>`}<div><h3>${esc(s.nome)}</h3><small>${esc(s.titulo || '')}</small></div></div><div class="tags">${(s.areas || []).slice(0, 3).map(a => `<span>${esc(a.nome)}</span>`).join('')}</div></a>`;
@@ -687,7 +696,7 @@ function viewAuth(main, mode) {
     <p class="msg-err" id="ae"></p><button class="btn" style="width:100%" id="ab">${mode === 'reg' ? 'Criar minha conta' : 'Entrar'}</button>
     ${mode === 'login' ? '<p style="text-align:center;margin-top:1rem"><button type="button" id="fg" style="background:none;border:none;color:var(--muted);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase">Esqueci minha senha</button></p>' : ''}</form>
   ${mode === 'reg' ? `<p class="hint" style="margin-top:1rem">${S.config.aprovacaoAuto ? 'Seu acesso é liberado assim que a conta é criada.' : 'Após o cadastro, o PAB valida seus dados e libera o seu site pessoal.'}</p>` : ''}</div></div></div></div>`;
-  const dr = () => { $('#bd', main).innerHTML = boardHtml(visiveis().filter(x => x.publico || S.user)); $('#dr', main).innerHTML = S.dirSites.slice(0, 4).map(dirCard).join('') || '<div class="empty" style="grid-column:1/-1">Em breve, os sites dos advogados aparecerão aqui.</div>'; }; dr();
+  const dr = () => { $('#bd', main).innerHTML = boardHtml(visiveis().filter(x => x.publico || S.user)) + pubHomeHtml(); $('#dr', main).innerHTML = S.dirSites.slice(0, 4).map(dirCard).join('') || '<div class="empty" style="grid-column:1/-1">Em breve, os sites dos advogados aparecerão aqui.</div>'; }; dr();
   $$('.tabs [data-m]', main).forEach(b => b.onclick = () => { location.hash = b.dataset.m === 'reg' ? '#/cadastro' : '#/entrar'; });
   const err = (m, ok) => { const e = $('#ae', main); e.textContent = m || ''; e.className = ok ? 'msg-ok' : 'msg-err'; };
   $('#gBtn', main).onclick = async () => { try { S.pending = null; await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { err(errMsg(e)); } };
@@ -844,7 +853,7 @@ function viewPainel(main) {
       <a class="stat" href="#/painel/site"><b>${S.site ? (S.site.publicado ? 'No ar' : 'Rascunho') : 'Não criado'}</b><span>Meu site</span></a>
       <a class="stat" href="#/painel/mensagens"><b>${S.msgs.filter(m => !m.lida).length}</b><span>Mensagens novas</span></a><a class="stat" href="#/painel/artigos"><b>${S.arts.filter(x => x.publicado).length}</b><span>Artigos publicados</span></a><a class="stat" href="#/painel/mensagens"><b>${S.insc.length}</b><span>Inscritos newsletter</span></a></div>
       ${S.site?.publicado ? `<p class="hint" style="margin-bottom:1rem">Seu site: <a href="#/a/${esc(S.site.slug)}">${esc(siteUrl(S.site.slug))}</a></p>` : ''}`;
-    $('#bd', main).innerHTML = boardHtml(visiveis()); $('#dx', main).innerHTML = resumoAdv();
+    $('#bd', main).innerHTML = boardHtml(visiveis()); $('#dx', main).innerHTML = resumoAdv() + pubDash();
   };
   draw(); return { refresh: draw };
 }
@@ -1744,7 +1753,7 @@ function viewClienteHome(main) {
     const h = dayKey(), ev = S.ev.filter(e => e.data >= h).sort(cmpEv), ps = [...S.proc].filter(p => !p.arquivado).sort((a, b) => ms(b.atualizadoAt) - ms(a.atualizadoAt)), ativos = ps.filter(p => p.status !== 'encerrado').length;
     $('#bx', main).innerHTML = pendHtml() + `<div class="cards"><a class="stat" href="#/cliente"><b>${ativos}</b><span>Processos ativos</span></a><a class="stat" href="#/cliente/agenda"><b>${ev.length}</b><span>Próximos compromissos</span></a><div class="stat"><b>${novidades().length}</b><span>Novidades</span></div><a class="stat" href="#/cliente/mensagens"><b>${cliUnread() ? '●' : 0}</b><span>Mensagens novas</span></a><a class="stat" href="#/cliente/documentos"><b>${S.dc.filter(d => d.status === 'pedido').length}</b><span>Documentos pedidos</span></a></div>
       <div class="sec-t" style="margin-top:0">Meus processos</div><div class="list">${ps.map(p => { const s = PSTATUS[p.status] || PSTATUS.andamento; return `<a class="item" href="#/cliente/processo/${p.id}" style="text-decoration:none;color:inherit"><div class="main"><h3>${esc(p.titulo)} <span class="chip ${s[1]}">${s[0]}</span></h3><p>${esc(p.numero || '')}${p.area ? ' · ' + esc(p.area) : ''}${p.orgao ? ' · ' + esc(p.orgao) : ''}${p.ultimoVisivel ? ' · atualizado em ' + fmtDia(p.ultimoVisivel) : ''}</p></div><span style="color:var(--gold)">→</span></a>`; }).join('') || '<div class="empty"><b>Nenhum processo por enquanto</b>Quando o seu advogado cadastrar um processo, ele aparece aqui.</div>'}</div>
-      <div class="sec-t">Próximos compromissos</div><div class="list">${ev.slice(0, 3).map(e => evHtml(e, false)).join('') || '<div class="empty">Nenhum compromisso agendado.</div>'}</div>`; };
+      <div class="sec-t">Próximos compromissos</div><div class="list">${ev.slice(0, 3).map(e => evHtml(e, false)).join('') || '<div class="empty">Nenhum compromisso agendado.</div>'}</div>${(() => { const l = pubLista('cliente', ['anuncio', 'parceria', 'evento']).slice(0, 3); return l.length ? `<div class="sec-t">Novidades e parcerias</div>${pubGrid(l, 'cliente', '')}` : ''; })()}`; };
   draw(); return { refresh: draw };
 }
 function viewClienteMsgs(main) {
@@ -2037,6 +2046,144 @@ function instalaAviso() {
   $('#instNo').onclick = fecha; const g = $('#instGo'); if (g) g.onclick = async () => { try { deferredInstall.prompt(); await deferredInstall.userChoice; } catch { /* ok */ } deferredInstall = null; fecha(); };
 }
 
+/* ===================== PUBLICAÇÕES DO PORTAL (anúncios, parcerias, cupons, agenda) ===================== */
+const PTIPOS = { anuncio: ['📣', 'Anúncio'], parceria: ['🤝', 'Parceria'], cupom: ['🏷️', 'Cupom'], evento: ['📅', 'Agenda'] };
+const PMODO = { online: 'Online', presencial: 'Presencial', hibrido: 'Híbrido' };
+const pubHoje = () => dayKey();
+const pubEstado = p => { const h = pubHoje(); if (p.ativo === false) return ['Pausada', 's-mute']; if (p.inicio && p.inicio > h) return ['Agendada', 's-info']; if ((p.fim && p.fim < h) || (p.tipo === 'evento' && p.data && p.data < h && !(p.fim && p.fim >= h))) return ['Encerrada', 's-mute']; return ['No ar', 's-ok']; };
+const pubVigente = p => pubEstado(p)[0] === 'No ar';
+const pubOrd = (a, b) => (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0) || ms(b.criadoAt) - ms(a.criadoAt);
+const pubLista = (ctx, tipos) => S.pub.filter(p => pubVigente(p) && (!tipos || tipos.includes(p.tipo)) && (ctx === 'painel' || p.tipo !== 'cupom')).sort(pubOrd);
+const pubOnde = p => [p.vHome ? 'Página inicial' : '', p.vPainel ? 'Painel dos advogados' : '', p.vCliente ? 'Área do cliente' : ''].filter(Boolean);
+const intDe = p => S.int.find(i => i.pubId === p.id);
+const intCount = p => S.int.filter(i => i.pubId === p.id).length;
+function pubCard(p, ctx) {
+  const t = PTIPOS[p.tipo] || PTIPOS.anuncio, ev = p.tipo === 'evento', dt = ev && p.data ? new Date(p.data + 'T12:00:00') : null, ja = ctx === 'painel' && intDe(p);
+  const lk = safeUrl(p.link) ? `<a class="btn ghost sm" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkTexto || (p.tipo === 'parceria' ? 'Conhecer a parceria' : ev ? 'Mais informações' : 'Saiba mais'))} →</a>` : '';
+  let acts = lk;
+  if (ctx === 'painel') {
+    if (p.tipo === 'cupom') acts = `<button class="btn sm" data-pa="cupom">${ja ? 'Ver meu cupom' : 'Ver cupom'}</button>` + lk;
+    else if (p.tipo === 'parceria') acts = `<button class="btn sm ${ja ? 'ghost' : ''}" data-pa="quero">${ja ? '✓ Interesse enviado' : 'Quero este benefício'}</button>` + lk;
+    else if (ev) acts = `<button class="btn sm ${ja ? 'ghost' : ''}" data-pa="vou">${ja ? '✓ Presença confirmada' : 'Vou participar'}</button>` + lk;
+  }
+  if (ev) acts += `<button class="btn ghost sm" data-pa="ics">Adicionar ao calendário</button>`;
+  return `<div class="pcard ${p.destaque ? 'dest' : ''}" data-pid="${p.id}">${safeUrl(p.imagem) ? `<img src="${esc(p.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+    <div class="pb"><div class="pt"><span class="chip s-info">${t[0]} ${t[1]}</span>${p.destaque ? '<span class="chip s-warn">destaque</span>' : ''}${p.tipo === 'cupom' && p.desconto ? `<span class="off">${esc(p.desconto)}</span>` : ''}</div>
+    <h3>${esc(p.titulo)}</h3>${p.parceiro ? `<small class="pp">${p.tipo === 'anuncio' ? 'Patrocinado por ' : ''}${esc(p.parceiro)}</small>` : ''}
+    ${dt ? `<p class="pm">📅 ${fmtDia(p.data)}${p.hora ? ' às ' + esc(p.hora) : ''}${p.modo ? ' · ' + (PMODO[p.modo] || '') : ''}${p.local && ctx === 'painel' ? ' · ' + esc(p.local) : ''}</p>` : ''}
+    ${p.texto ? `<p class="px">${nl(p.texto)}</p>` : ''}${p.tipo === 'cupom' && p.fim ? `<p class="pm">Válido até ${fmtDia(p.fim)}</p>` : ''}<div class="pa">${acts}</div></div></div>`;
+}
+const pubGrid = (l, ctx, vazio) => l.length ? `<div class="pgrid">${l.map(p => pubCard(p, ctx)).join('')}</div>` : `<div class="empty">${vazio}</div>`;
+function pubHomeHtml() {
+  const l = pubLista('home', ['anuncio', 'parceria', 'evento']).slice(0, 6); if (!l.length) return '';
+  return `<div class="sec-t" style="margin-top:2.4rem">Parcerias, eventos e novidades</div>${pubGrid(l, 'home', '')}`;
+}
+const pubDash = () => { const ev = pubLista('painel', ['evento']).slice(0, 2), an = pubLista('painel', ['anuncio']).slice(0, 2), bn = pubLista('painel', ['parceria', 'cupom']).length;
+  if (!ev.length && !an.length && !bn) return '';
+  return `<div class="sec-t">Do portal para você</div>${an.length || ev.length ? pubGrid([...an, ...ev], 'painel', '') : ''}${bn ? `<p style="margin-top:.8rem"><a class="btn ghost sm" href="#/painel/beneficios">🎁 Ver benefícios e cupons (${bn})</a></p>` : ''}`; };
+function pubClick(e) {
+  const b = e.target.closest('[data-pa]'); if (!b) return false;
+  const p = S.pub.find(x => x.id === b.closest('[data-pid]').dataset.pid); if (!p) return true; const a = b.dataset.pa;
+  if (a === 'ics') baixaIcs({ id: p.id, titulo: p.titulo, data: p.data, hora: p.hora, local: p.local || '', notas: (p.texto || '').slice(0, 300) });
+  else if (a === 'cupom') abreCupom(p); else if (a === 'quero' || a === 'vou') alternaInt(p, a);
+  return true;
+}
+async function registraInt(p) {
+  if (intDe(p)) return;
+  await setDoc(doc(db, 'interesses', p.id + '_' + S.user.uid), { pubId: p.id, uid: S.user.uid, nome: (S.assoc?.nome || S.user.displayName || '').slice(0, 150), email: (S.user.email || '').toLowerCase(), tipo: p.tipo, titulo: (p.titulo || '').slice(0, 140), em: serverTimestamp() });
+}
+async function alternaInt(p, a) {
+  try { const ja = intDe(p);
+    if (ja && a === 'vou') { if (await confirmBox(`Cancelar a sua presença em <b>${esc(p.titulo)}</b>?`, 'Cancelar presença')) { await deleteDoc(doc(db, 'interesses', ja.id)); toast('Presença cancelada.'); } return; }
+    if (ja) return toast('Você já enviou o seu interesse. O PAB entrará em contato.');
+    await registraInt(p); toast(a === 'vou' ? 'Presença confirmada! Adicione ao seu calendário.' : 'Interesse enviado ao PAB.');
+  } catch (x) { toast(errMsg(x), true); }
+}
+async function abreCupom(p) {
+  try { await registraInt(p); } catch { /* o código aparece mesmo assim */ }
+  openModal(`<div class="eyebrow">Cupom de desconto</div><h2>${esc(p.titulo)}</h2>${p.parceiro ? `<p style="margin-bottom:.8rem">${esc(p.parceiro)}</p>` : ''}<div class="cupom"><span>${esc(p.codigo)}</span></div>${p.desconto ? `<p style="text-align:center;margin:.6rem 0"><span class="off">${esc(p.desconto)}</span></p>` : ''}${p.regras ? `<p style="font-size:.8rem;line-height:1.7;margin:.8rem 0">${nl(p.regras)}</p>` : ''}${p.fim ? `<p class="hint">Válido até ${fmtDia(p.fim)}.</p>` : ''}<div class="acts"><button class="btn ghost sm" data-no>Fechar</button>${safeUrl(p.link) ? `<a class="btn ghost sm" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkTexto || 'Usar agora')} →</a>` : ''}<button class="btn sm" id="cpk">Copiar código</button></div>`,
+    (m, close) => { $('[data-no]', m).onclick = close; $('#cpk', m).onclick = async () => { try { await navigator.clipboard.writeText(p.codigo); toast('Código copiado.'); } catch { toast('Selecione e copie o código.', true); } }; });
+}
+document.addEventListener('click', pubClick);
+const pubSeenKey = k => `pab_pubseen_${S.user?.uid}_${k}`;
+const pubNovos = tipos => { let v = 0; try { v = +localStorage.getItem(pubSeenKey(tipos[0] === 'evento' ? 'e' : 'b')) || 0; } catch { /* ok */ } return S.pub.filter(p => pubVigente(p) && tipos.includes(p.tipo) && ms(p.criadoAt) > v).length; };
+const pubVisto = tipos => { try { localStorage.setItem(pubSeenKey(tipos[0] === 'evento' ? 'e' : 'b'), String(Date.now())); } catch { /* ok */ } };
+function mountBeneficios(main) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Portal PAB</div><h1><em>Benefícios</em> e cupons</h1><p>Parcerias e descontos negociados pelo PAB para os advogados associados.</p></div></div><div class="chips" id="fl"></div><div id="ls"></div></div>`;
+  let f = ''; pubVisto(['parceria', 'cupom']);
+  const draw = () => { const todos = pubLista('painel', ['parceria', 'cupom']), l = todos.filter(p => !f || p.tipo === f);
+    $('#fl', main).innerHTML = [['', 'Todos', todos.length], ['parceria', 'Parcerias', todos.filter(p => p.tipo === 'parceria').length], ['cupom', 'Cupons', todos.filter(p => p.tipo === 'cupom').length]].map(([k, n, c]) => `<button class="${f === k ? 'on' : ''}" data-f="${k}">${n} (${c})</button>`).join('').replace(/^/, '<div class="fchips">') + '</div>';
+    $('#ls', main).innerHTML = pubGrid(l, 'painel', '<b>Nada por aqui ainda</b>Quando o PAB fechar novas parcerias e cupons, eles aparecem nesta tela.'); };
+  main.onclick = e => { const b = e.target.closest('[data-f]'); if (b) { f = b.dataset.f; draw(); } };
+  draw(); return { refresh: draw };
+}
+function mountProgramacao(main) {
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Portal PAB</div><h1>Agenda do <em>portal</em></h1><p>Cursos, webinars e encontros promovidos pelo PAB. Confirme a sua presença e adicione ao seu calendário.</p></div></div><div id="ls"></div></div>`;
+  pubVisto(['evento']);
+  const draw = () => { const l = pubLista('painel', ['evento']).sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')));
+    $('#ls', main).innerHTML = pubGrid(l, 'painel', '<b>Sem eventos programados</b>Os próximos eventos do PAB aparecem aqui.'); };
+  draw(); return { refresh: draw };
+}
+
+/* ---- administração das publicações ---- */
+function formPub(p, tipoIni) {
+  const n = !p, tp = p?.tipo || tipoIni || 'anuncio';
+  openModal(`<h2>${n ? 'Nova publicação' : 'Editar publicação'}</h2><form id="pf">
+    <div class="row2"><div class="field"><label>Tipo</label><select name="tipo" id="ptp">${Object.entries(PTIPOS).map(([k, v]) => `<option value="${k}" ${tp === k ? 'selected' : ''}>${v[0]} ${v[1]}</option>`).join('')}</select></div><div class="field"><label id="plbl">Parceiro / anunciante</label><input name="parceiro" maxlength="120" value="${esc(p?.parceiro)}" placeholder="Nome da empresa"></div></div>
+    <div class="field"><label>Título</label><input name="t" required maxlength="140" value="${esc(p?.titulo)}"></div>
+    <div class="field"><label>Texto</label><textarea name="x" maxlength="2000" style="min-height:80px">${esc(p?.texto)}</textarea></div>
+    <div class="field"><label>Imagem ou logo (link https, opcional)</label><input name="img" maxlength="400" value="${esc(p?.imagem)}" placeholder="https://…/banner.jpg"></div>
+    <div class="row2"><div class="field"><label>Link (opcional)</label><input name="l" maxlength="300" value="${esc(p?.link)}" placeholder="https://…"></div><div class="field"><label>Texto do botão</label><input name="lt" maxlength="40" value="${esc(p?.linkTexto)}" placeholder="Saiba mais"></div></div>
+    <div data-for="cupom" class="pbox"><div class="row2"><div class="field"><label>Código do cupom</label><input name="cod" maxlength="40" value="${esc(p?.codigo)}" placeholder="PAB20"></div><div class="field"><label>Desconto (texto)</label><input name="desc" maxlength="40" value="${esc(p?.desconto)}" placeholder="20% OFF"></div></div><div class="field"><label>Regras de uso</label><textarea name="reg" maxlength="800" style="min-height:60px">${esc(p?.regras)}</textarea></div></div>
+    <div data-for="evento" class="pbox"><div class="row3"><div class="field"><label>Data</label><input type="date" name="dt" value="${esc(p?.data)}"></div><div class="field"><label>Hora</label><input type="time" name="hr" value="${esc(p?.hora)}"></div><div class="field"><label>Formato</label><select name="modo">${Object.entries(PMODO).map(([k, v]) => `<option value="${k}" ${(p?.modo || 'online') === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div></div><div class="field"><label>Local ou link da sala (aparece só para associados)</label><input name="loc" maxlength="200" value="${esc(p?.local)}"></div></div>
+    <div class="row2"><div class="field"><label>Começa a aparecer em (opcional)</label><input type="date" name="ini" value="${esc(p?.inicio)}"></div><div class="field"><label>Deixa de aparecer em (opcional)</label><input type="date" name="fim" value="${esc(p?.fim)}"></div></div>
+    <div class="field"><label>Onde publicar</label><div class="pbox" style="margin:0">
+      <label class="check" data-nc><input type="checkbox" name="vh" ${p?.vHome ? 'checked' : ''}><span><b style="color:var(--cream)">Página inicial</b> — visível para qualquer visitante</span></label>
+      <label class="check"><input type="checkbox" name="vp" ${!p || p.vPainel ? 'checked' : ''}><span><b style="color:var(--cream)">Painel dos advogados</b> — só associados ativos</span></label>
+      <label class="check" data-nc><input type="checkbox" name="vc" ${p?.vCliente ? 'checked' : ''}><span><b style="color:var(--cream)">Área do cliente</b> — clientes dos advogados</span></label></div><small class="hint">Cupons aparecem somente no painel dos advogados.</small></div>
+    <label class="check"><input type="checkbox" name="dest" ${p?.destaque ? 'checked' : ''}><span>Destacar (aparece primeiro)</span></label>
+    <label class="check"><input type="checkbox" name="ativo" ${!p || p.ativo !== false ? 'checked' : ''}><span>Ativa (desmarque para pausar)</span></label>
+    <p class="msg-err" id="pe"></p><div class="acts"><button type="button" class="btn ghost sm" data-no>Cancelar</button><button class="btn sm">${n ? 'Publicar' : 'Salvar'}</button></div></form>`,
+  (m, close) => { $('[data-no]', m).onclick = close; const f = $('#pf', m), sync = () => { const t = f.tipo.value; $$('[data-for]', m).forEach(x => { x.hidden = x.dataset.for !== t; }); $$('[data-nc]', m).forEach(x => { x.hidden = t === 'cupom'; }); $('#plbl', m).textContent = t === 'anuncio' ? 'Anunciante (patrocinador)' : t === 'cupom' ? 'Empresa do cupom' : t === 'evento' ? 'Organizador' : 'Parceiro'; };
+    f.tipo.onchange = sync; sync();
+    f.onsubmit = async e => { e.preventDefault(); const t = f.tipo.value;
+      try { const l = f.l.value.trim(), img = f.img.value.trim(); if (l && !safeUrl(l)) throw new Error('O link precisa começar com https://'); if (img && !safeUrl(img)) throw new Error('A imagem precisa ser um link https://');
+        if (t === 'cupom' && !f.cod.value.trim()) throw new Error('Informe o código do cupom.'); if (t === 'evento' && !f.dt.value) throw new Error('Informe a data do evento.');
+        if (f.ini.value && f.fim.value && f.fim.value < f.ini.value) throw new Error('A data final precisa ser depois da inicial.');
+        const d = { tipo: t, titulo: f.t.value.trim(), parceiro: f.parceiro.value.trim(), texto: f.x.value.trim(), imagem: img, link: l, linkTexto: f.lt.value.trim(), codigo: t === 'cupom' ? f.cod.value.trim() : '', desconto: t === 'cupom' ? f.desc.value.trim() : '', regras: t === 'cupom' ? f.reg.value.trim() : '', data: t === 'evento' ? f.dt.value : '', hora: t === 'evento' ? f.hr.value : '', modo: t === 'evento' ? f.modo.value : '', local: t === 'evento' ? f.loc.value.trim() : '', inicio: f.ini.value, fim: f.fim.value, vHome: t !== 'cupom' && f.vh.checked, vPainel: f.vp.checked, vCliente: t !== 'cupom' && f.vc.checked, destaque: f.dest.checked, ativo: f.ativo.checked, atualizadoAt: serverTimestamp() };
+        if (!d.vHome && !d.vPainel && !d.vCliente) throw new Error('Escolha ao menos um lugar para publicar.');
+        if (n) await addDoc(collection(db, 'publicacoes'), { ...d, criadoAt: serverTimestamp() }); else await updateDoc(doc(db, 'publicacoes', p.id), d);
+        close(); toast(n ? 'Publicação criada.' : 'Publicação atualizada.'); } catch (x) { $('#pe', m).textContent = errMsg(x); } }; });
+}
+function modalParticipantes(p) {
+  const l = S.int.filter(i => i.pubId === p.id).sort((a, b) => ms(a.em) - ms(b.em)), rot = p.tipo === 'evento' ? 'Presenças confirmadas' : p.tipo === 'cupom' ? 'Cupons resgatados' : 'Interessados';
+  openModal(`<h2>${rot}</h2><p style="font-size:.85rem;margin-bottom:.8rem">${esc(p.titulo)} · ${l.length}</p><div class="list" style="max-height:50vh;overflow:auto">${l.map(i => `<div class="item"><div class="main"><h3>${esc(i.nome || '—')}</h3><p>${esc(i.email)}</p></div><span style="font-size:.7rem;color:var(--muted)">${fmtDT(i.em)}</span></div>`).join('') || '<div class="empty">Ninguém ainda.</div>'}</div><div class="acts"><button class="btn ghost sm" data-no>Fechar</button>${l.length ? '<button class="btn ghost sm" id="pcs">Baixar planilha (CSV)</button><button class="btn sm" id="pcp">Copiar e-mails</button>' : ''}</div>`,
+    (m, close) => { $('[data-no]', m).onclick = close; const cp = $('#pcp', m), cs = $('#pcs', m);
+      if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(l.map(i => i.email).join('; ')); toast('E-mails copiados.'); } catch { toast('Não foi possível copiar.', true); } };
+      if (cs) cs.onclick = () => { const q = v => '"' + String(v || '').replace(/"/g, '""') + '"', txt = '﻿nome;e-mail;data\r\n' + l.map(i => [q(i.nome), q(i.email), q(fmtDT(i.em))].join(';')).join('\r\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'participantes.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); }; });
+}
+function viewAdminPub(main) {
+  let f = '';
+  main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Comunicação e receita</div><h1><em>Publicações</em> do portal</h1><p>Anúncios, parcerias, cupons de desconto e agenda de eventos. Você escolhe onde cada publicação aparece e acompanha quem demonstrou interesse.</p></div><button class="btn" id="nv">＋ Nova publicação</button></div>
+    <div class="pnl" style="margin-bottom:1.4rem"><h3>Onde cada tipo pode aparecer</h3><div class="ondeg"><div><b>📣 Anúncio</b><small>Página inicial · Painel · Área do cliente. Ideal para patrocinadores.</small></div><div><b>🤝 Parceria</b><small>Página inicial · Painel · Área do cliente. Benefícios de empresas parceiras.</small></div><div><b>🏷️ Cupom</b><small>Só no painel dos advogados (o código não fica público). Você vê quem resgatou.</small></div><div><b>📅 Agenda</b><small>Página inicial · Painel · Área do cliente. Os associados confirmam presença.</small></div></div></div>
+    <div class="chips" id="fl"></div><div id="ls"></div></div>`;
+  const draw = () => { const todos = [...S.pub].sort((a, b) => pubOrd(a, b)), l = todos.filter(p => !f || p.tipo === f);
+    $('#fl', main).innerHTML = [['', 'Todas', todos.length], ...Object.entries(PTIPOS).map(([k, v]) => [k, v[1], todos.filter(p => p.tipo === k).length])].map(([k, n, c]) => `<button class="${f === k ? 'on' : ''}" data-f="${k}">${n} (${c})</button>`).join('').replace(/^/, '<div class="fchips">') + '</div>';
+    $('#ls', main).innerHTML = l.length ? l.map(p => { const t = PTIPOS[p.tipo] || PTIPOS.anuncio, es = pubEstado(p), c = intCount(p);
+      return `<div class="item" data-pid="${p.id}"><div class="main"><h3>${t[0]} ${esc(p.titulo)} <span class="chip ${es[1]}">${es[0]}</span>${p.destaque ? '<span class="chip s-warn">destaque</span>' : ''}</h3>
+        <p>${esc(t[1])}${p.parceiro ? ' · ' + esc(p.parceiro) : ''}${p.tipo === 'evento' && p.data ? ' · ' + fmtDia(p.data) + (p.hora ? ' ' + esc(p.hora) : '') : ''}${p.tipo === 'cupom' ? ' · código ' + esc(p.codigo) : ''}${p.inicio || p.fim ? ' · ' + (p.inicio ? 'de ' + fmtDia(p.inicio) : '') + (p.fim ? ' até ' + fmtDia(p.fim) : '') : ''}</p>
+        <p style="margin-top:.3rem">${pubOnde(p).map(o => `<span class="chip s-ok">${o}</span>`).join(' ')}${c ? ` <span class="chip s-info">${c} ${p.tipo === 'evento' ? 'confirmado(s)' : p.tipo === 'cupom' ? 'resgate(s)' : 'interessado(s)'}</span>` : ''}</p></div>
+        <div class="acts"><button class="btn ghost sm" data-x="ed">Editar</button>${c ? '<button class="btn ghost sm" data-x="pp">Participantes</button>' : ''}<button class="btn ghost sm" data-x="ps">${p.ativo === false ? 'Reativar' : 'Pausar'}</button><button class="btn ghost sm" data-x="dp">Duplicar</button><button class="btn danger sm" data-x="rm">Excluir</button></div></div>`; }).join('')
+      : '<div class="empty"><b>Nenhuma publicação</b>Clique em “Nova publicação” para criar um anúncio, parceria, cupom ou evento.</div>'; };
+  $('#nv', main).onclick = () => formPub(null, f);
+  main.onclick = async e => { const fb = e.target.closest('[data-f]'); if (fb) { f = fb.dataset.f; draw(); return; }
+    const b = e.target.closest('[data-x]'); if (!b) return; const p = S.pub.find(x => x.id === b.closest('[data-pid]').dataset.pid); if (!p) return;
+    try { if (b.dataset.x === 'ed') formPub(p); else if (b.dataset.x === 'pp') modalParticipantes(p); else if (b.dataset.x === 'ps') { await updateDoc(doc(db, 'publicacoes', p.id), { ativo: p.ativo === false, atualizadoAt: serverTimestamp() }); toast(p.ativo === false ? 'Publicação reativada.' : 'Publicação pausada.'); }
+      else if (b.dataset.x === 'dp') { const { id, criadoAt, atualizadoAt, ...r } = p; await addDoc(collection(db, 'publicacoes'), { ...r, titulo: (p.titulo + ' (cópia)').slice(0, 140), ativo: false, criadoAt: serverTimestamp(), atualizadoAt: serverTimestamp() }); toast('Cópia criada como pausada.'); }
+      else if (b.dataset.x === 'rm' && await confirmBox(`Excluir <b>${esc(p.titulo)}</b>? Os registros de interessados também serão apagados.`, 'Excluir')) { for (const i of S.int.filter(i => i.pubId === p.id)) await deleteDoc(doc(db, 'interesses', i.id)).catch(() => {}); await deleteDoc(doc(db, 'publicacoes', p.id)); toast('Excluída.'); } } catch (x) { toast(errMsg(x), true); } };
+  draw(); return { refresh: draw };
+}
+
 /* ---------- administração ---------- */
 function viewAdminHome(main) {
   main.innerHTML = `<div class="wrap pad"><div class="page-h"><div><div class="eyebrow">Administração</div><h1>Visão <em>geral</em></h1><p>Acompanhe os advogados, os sites e a atividade do portal em tempo real.</p></div><a class="btn" href="#/admin/comunicados">＋ Novo comunicado</a></div><div id="cs"></div><div class="dgrid" id="dg"></div></div>`;
@@ -2163,13 +2310,13 @@ function route() {
   else if (r === 'advogados') S.view = viewDirectory(main);
   else if (r === 'painel') {
     if (!S.user) return location.replace('#/entrar'); if (S.admin) return location.replace('#/admin'); if (S.cliente) return location.replace('#/cliente');
-    S.view = a === 'clientes' ? guarded(main, mountClientes) : a === 'processos' ? guarded(main, mountProcessos) : a === 'processo' && b2 ? guarded(main, m => mountProcesso(m, b2)) : a === 'agenda' ? guarded(main, mountAgenda) : a === 'conversas' ? guarded(main, m => mountConversas(m, b2)) : a === 'tarefas' ? guarded(main, mountTarefas) : a === 'prazos' ? guarded(main, mountPrazos) : a === 'assinaturas' ? guarded(main, mountAssinaturas) : a === 'financeiro' ? guarded(main, mountFinanceiro) : a === 'horas' ? guarded(main, mountHoras) : a === 'relatorios' ? guarded(main, mountRelatorios) : a === 'modelos' ? guarded(main, m => mountModelos(m, b2)) : a === 'ficha' && b2 ? guarded(main, m => mountFicha(m, b2)) : a === 'site' ? viewSiteEditor(main) : a === 'mensagens' ? viewMsgs(main) : a === 'artigos' ? viewArtigos(main) : a === 'perfil' ? viewPerfil(main) : viewPainel(main);
+    S.view = a === 'clientes' ? guarded(main, mountClientes) : a === 'processos' ? guarded(main, mountProcessos) : a === 'processo' && b2 ? guarded(main, m => mountProcesso(m, b2)) : a === 'agenda' ? guarded(main, mountAgenda) : a === 'conversas' ? guarded(main, m => mountConversas(m, b2)) : a === 'tarefas' ? guarded(main, mountTarefas) : a === 'beneficios' ? guarded(main, mountBeneficios) : a === 'programacao' ? guarded(main, mountProgramacao) : a === 'prazos' ? guarded(main, mountPrazos) : a === 'assinaturas' ? guarded(main, mountAssinaturas) : a === 'financeiro' ? guarded(main, mountFinanceiro) : a === 'horas' ? guarded(main, mountHoras) : a === 'relatorios' ? guarded(main, mountRelatorios) : a === 'modelos' ? guarded(main, m => mountModelos(m, b2)) : a === 'ficha' && b2 ? guarded(main, m => mountFicha(m, b2)) : a === 'site' ? viewSiteEditor(main) : a === 'mensagens' ? viewMsgs(main) : a === 'artigos' ? viewArtigos(main) : a === 'perfil' ? viewPerfil(main) : viewPainel(main);
   } else if (r === 'cliente') {
     if (!S.user) return location.replace('#/entrar'); if (!S.cliente) return location.replace(S.admin ? '#/admin' : '#/painel');
     S.view = a === 'processo' && b2 ? viewClienteProc(main, b2) : a === 'agenda' ? viewClienteAgenda(main) : a === 'mensagens' ? viewClienteMsgs(main) : a === 'documentos' ? viewClienteDocs(main) : a === 'assinaturas' ? viewClienteAssin(main) : a === 'pagamentos' ? viewClientePag(main) : a === 'agendar' ? viewClienteAgendar(main) : a === 'perfil' ? viewClientePerfil(main) : viewClienteHome(main);
   } else if (r === 'admin') {
     if (!S.admin) return location.replace(S.user ? '#/painel' : '#/entrar');
-    S.view = a === 'associados' ? viewAdminAssoc(main) : a === 'comunicados' ? viewAdminCom(main) : a === 'acessos' ? viewAdminAcessos(main) : a === 'config' ? viewAdminConfig(main) : viewAdminHome(main);
+    S.view = a === 'associados' ? viewAdminAssoc(main) : a === 'comunicados' ? viewAdminCom(main) : a === 'publicacoes' ? viewAdminPub(main) : a === 'acessos' ? viewAdminAcessos(main) : a === 'config' ? viewAdminConfig(main) : viewAdminHome(main);
   } else S.view = S.user ? viewHome(main) : viewAuth(main, 'login');
   renderHeader();
 }
@@ -2190,6 +2337,7 @@ function attachCliente(user) {
   listen(query(collection(db, 'honorarios'), where('clienteUid', '==', uid), where('visivelCliente', '==', true)), s => { S.hon = docs(s); onData(); });
   listen(query(collection(db, 'reunioes'), where('clienteUid', '==', uid)), s => { S.reu = docs(s); onData(); });
   listen(query(collection(db, 'avaliacoes'), where('clienteUid', '==', uid)), s => { S.avl = docs(s); onData(); });
+  listen(query(collection(db, 'publicacoes'), where('ativo', '==', true), where('vCliente', '==', true)), s => { S.pub = docs(s); onData(); });
   listen(doc(db, 'chats', uid), s => { S.chat = s.exists() ? { id: s.id, ...s.data({ serverTimestamps: 'estimate' }) } : null; onData(); });
 }
 function attach(user) {
@@ -2197,6 +2345,8 @@ function attach(user) {
   if (S.cliente) { attachCliente(user); return; }
   const comQ = S.admin ? collection(db, 'comunicados') : query(collection(db, 'comunicados'), where('ativo', '==', true));
   listen(comQ, s => { S.com = docs(s); S.comLoaded = true; if (S.popupPending) { S.popupPending = false; showPopups(); } onData(); });
+  listen(S.admin ? collection(db, 'publicacoes') : query(collection(db, 'publicacoes'), where('ativo', '==', true), where('vPainel', '==', true)), s => { S.pub = docs(s); onData(); });
+  listen(S.admin ? collection(db, 'interesses') : query(collection(db, 'interesses'), where('uid', '==', uid)), s => { S.int = docs(s); onData(); });
   if (S.admin) {
     listen(collection(db, 'associados'), s => { S.associados = docs(s); onData(); }); S.hb = setInterval(() => onData(), 20e3);
     listen(collection(db, 'sites'), s => { S.sites = docs(s); onData(); });
@@ -2233,10 +2383,10 @@ async function boot() {
   try { const c = await withTimeout(getDoc(doc(db, 'config', 'portal')), 4000); if (c.exists()) { S.config = { ...DEF, ...c.data() }; ['heroTitulo', 'heroTexto', 'termos'].forEach(k => { if (/AAB|Associação dos Advogados/.test(S.config[k] || '')) S.config[k] = DEF[k]; }); } } catch { /* usa o padrão */ }
   publicListeners();
   onAuthStateChanged(auth, user => {
-    stopAll(); S.user = user; S.admin = false; S.assoc = null; S.site = null; S.msgs = []; S.arts = []; S.insc = []; S.cli = []; S.proc = []; S.ev = []; S.tar = []; S.prz = []; S.asn = []; S.hon = []; S.hor = []; S.mod = []; S.nts = []; S.fic = []; S.aju = {}; S.presOn = false; S.reu = []; S.avl = []; S.agl = null; S.alertaMostrado = false; S.dc = []; S.chats = []; S.chat = null; S.cliente = null; S.roleLoading = false; S.associados = []; S.logins = []; S.sites = []; S.com = [];
+    stopAll(); S.user = user; S.admin = false; S.assoc = null; S.site = null; S.msgs = []; S.arts = []; S.insc = []; S.cli = []; S.proc = []; S.ev = []; S.tar = []; S.prz = []; S.asn = []; S.hon = []; S.hor = []; S.mod = []; S.nts = []; S.fic = []; S.aju = {}; S.presOn = false; S.pub = []; S.int = []; S.reu = []; S.avl = []; S.agl = null; S.alertaMostrado = false; S.dc = []; S.chats = []; S.chat = null; S.cliente = null; S.roleLoading = false; S.associados = []; S.logins = []; S.sites = []; S.com = [];
     S.popupPending = false;
     if (user) { S.admin = (user.email || '').toLowerCase() === ADMIN_EMAIL; if (S.admin) attach(user); else S.roleLoading = true; }
-    else listen(query(collection(db, 'comunicados'), where('ativo', '==', true), where('publico', '==', true)), s => { S.com = docs(s); onData(); });
+    else { listen(query(collection(db, 'comunicados'), where('ativo', '==', true), where('publico', '==', true)), s => { S.com = docs(s); onData(); }); listen(query(collection(db, 'publicacoes'), where('ativo', '==', true), where('vHome', '==', true)), s => { S.pub = docs(s); onData(); }); }
     clearTimeout(watchdog); S.routed = true;
     try { route(); } catch (e) { console.error(e); $('#root').innerHTML = '<div class="wrap pad"><div class="empty"><b>Erro ao carregar</b>Atualize a página. Se persistir, limpe os dados do site no navegador.</div></div>'; }
     if (user) (async () => {

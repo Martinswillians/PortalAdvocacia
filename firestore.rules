@@ -30,6 +30,28 @@ service cloud.firestore {
     }
 
     // ---------- comunicados (avisos, alertas, publicações, atualizações) ----------
+    // anúncios, parcerias, cupons e agenda publicados pelo administrador
+    match /publicacoes/{id} {
+      allow read: if isAdmin()
+        || (resource.data.ativo == true && resource.data.vHome == true)
+        || (signed() && resource.data.ativo == true && resource.data.vPainel == true && lawyerOk())
+        || (signed() && resource.data.ativo == true && resource.data.vCliente == true && clientOk(request.auth.uid));
+      allow write: if isAdmin();
+    }
+
+    // interesse dos associados: cupom resgatado, presença em evento, "quero este benefício"
+    match /interesses/{iid} {
+      allow read: if isAdmin() || (signed() && resource.data.uid == request.auth.uid);
+      allow create: if lawyerOk()
+        && request.resource.data.uid == request.auth.uid
+        && iid == request.resource.data.pubId + '_' + request.auth.uid
+        && str(request.resource.data.nome, 150) && str(request.resource.data.email, 200) && str(request.resource.data.titulo, 150)
+        && request.resource.data.tipo in ['parceria', 'cupom', 'evento']
+        && get(/databases/$(database)/documents/publicacoes/$(request.resource.data.pubId)).data.ativo == true;
+      allow update: if false;
+      allow delete: if isAdmin() || (signed() && resource.data.uid == request.auth.uid);
+    }
+
     match /comunicados/{id} {
       allow read: if isAdmin()
         || (signed() && resource.data.ativo == true)

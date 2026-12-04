@@ -1,5 +1,5 @@
 // Service worker do portal PAB (funciona em subpasta, ex.: /advocacia/)
-const CACHE = 'pab-portal-v5';
+const CACHE = 'pab-portal-v6';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
